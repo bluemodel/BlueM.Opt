@@ -6,6 +6,7 @@ Version 2.7.0
 NEW:
 * Talsim5: the path to the timeseries folder is now guessed automatically and checked before acceptance
 * Added NDND test problem
+* Added legend checboxes to monitor diagram
 
 CHANGED:
 * Updated TeeChart to v6.2026.11.11

@@ -129,6 +129,7 @@ Partial Public Class Monitor
             '.Legend.Visible = False
             .Legend.Alignment = Steema.TeeChart.LegendAlignments.Bottom
             .Legend.LegendStyle = Steema.TeeChart.LegendStyles.Series
+            .Legend.ActiveStyle = Steema.TeeChart.LegendActiveStyles.CheckBox
             .Location = New System.Drawing.Point(0, 0)
             .Panel.Brush.Color = Color.Transparent
             .Panel.Color = Drawing.Color.White
