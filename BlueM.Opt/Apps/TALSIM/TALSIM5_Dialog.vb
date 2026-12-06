@@ -77,7 +77,7 @@ Friend Class TALSIM5_Dialog
 
         'read scenarios from database
         Dim scenarios As New List(Of Talsim5.Scenario)
-        Using connection As New SqliteConnection($"Data Source={dbPath}")
+        Using connection As New SqliteConnection($"Data Source={dbPath};Pooling=False")
             connection.Open()
             Using command As SqliteCommand = connection.CreateCommand()
                 command.CommandText = "
@@ -117,7 +117,7 @@ Friend Class TALSIM5_Dialog
     Private Sub ComboBox_Scenario_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox_Scenario.SelectedIndexChanged
         'read simulations of currently selected scenario from database
         Dim simulations As New List(Of Talsim5.Simulation)
-        Using connection As New SqliteConnection($"Data Source={dbPath}")
+        Using connection As New SqliteConnection($"Data Source={dbPath};Pooling=False")
             connection.Open()
             Using command As SqliteCommand = connection.CreateCommand()
                 command.CommandText = "

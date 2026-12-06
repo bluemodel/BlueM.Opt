@@ -8,6 +8,9 @@ NEW:
 * Added NDND test problem
 * Added legend checboxes to monitor diagram
 
+FIXED:
+* Fixed Talsim5 database connections sometimes not being closed properly
+
 CHANGED:
 * Updated TeeChart to v6.2026.11.11
 * Updated BlueM.Wave to v2.17.1

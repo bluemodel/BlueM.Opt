@@ -189,7 +189,7 @@ Public Class Talsim5
         Log.AddMessage(levels.info, $"Selected timeseries path: {Me.timeseriesPath}")
 
         'read simulation start and end from database
-        Using connection As New SqliteConnection($"Data Source={Me.DBFile}")
+        Using connection As New SqliteConnection($"Data Source={Me.DBFile};Pooling=False")
             connection.Open()
             Using command As SqliteCommand = connection.CreateCommand()
                 command.CommandText = "
@@ -408,7 +408,7 @@ Public Class Talsim5
         Call MyBase.OptParameter_to_ModellParameter()
 
         Try
-            Using connection As New SqliteConnection($"Data Source={Me.DBFile}")
+            Using connection As New SqliteConnection($"Data Source={Me.DBFile};Pooling=False")
                 connection.Open()
                 Dim i As Integer = 0
                 Using transaction As SqliteTransaction = connection.BeginTransaction()
