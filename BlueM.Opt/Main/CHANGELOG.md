@@ -6,7 +6,7 @@ Version 2.7.0
 NEW:
 * Talsim5: the path to the timeseries folder is now guessed automatically and checked before acceptance
 * Added NDND test problem
-* Added legend checboxes to monitor diagram
+* Added legend checkboxes to monitor diagram
 
 FIXED:
 * Fixed Talsim5 database connections sometimes not being closed properly
@@ -14,6 +14,9 @@ FIXED:
 CHANGED:
 * Updated TeeChart to v6.2026.11.11
 * Updated BlueM.Wave to v2.17.1
+
+REMOVED:
+* Removed *Tools - Reset dataset* menu item (has not been needed since v1.8.5)
 
 Version 2.6.0
 -------------

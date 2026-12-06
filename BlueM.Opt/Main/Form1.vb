@@ -378,9 +378,6 @@ Partial Public Class Form1
             'Start Button deaktivieren
             Me.Button_Start.Enabled = False
 
-            'Datensatz-Reset deaktivieren
-            Me.MenuItem_DatensatzZurücksetzen.Enabled = False
-
             'Methodenauswahl deaktivieren
             Me.Label_Methode.Enabled = False
             Me.ComboBox_Methode.Enabled = False
@@ -620,16 +617,6 @@ Partial Public Class Form1
 
     End Sub
 
-    'Sim-Datensatz zurücksetzen
-    '**************************
-    Private Sub Datensatz_reset(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MenuItem_DatensatzZurücksetzen.Click
-
-        Call Sim1.resetDatensatz()
-
-        MsgBox("The starting values of the optimization parameters were written to the dataset.", MsgBoxStyle.Information, "Info")
-
-    End Sub
-
     'Datensatz wurde ausgewählt
     '**************************
     Private Sub Combo_Datensatz_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ComboBox_Datensatz.SelectedIndexChanged
@@ -651,9 +638,6 @@ Partial Public Class Form1
 
             'Tooltip
             Me.ToolTip1.SetToolTip(Me.ComboBox_Datensatz, "")
-
-            'Datensatz-Reset
-            Me.MenuItem_DatensatzZurücksetzen.Enabled = False
 
             'gewählten Datensatz an Anwendung übergeben
             '------------------------------------------
@@ -855,11 +839,6 @@ Partial Public Class Form1
 
             'IniMethod OK -> Start Button aktivieren
             Me.Button_Start.Enabled = True
-
-            If (Me.Anwendung <> ANW_TESTPROBLEMS) Then
-                'Datensatz-Reset aktivieren
-                Me.MenuItem_DatensatzZurücksetzen.Enabled = True
-            End If
 
             'Multithreading-Option (de)aktivieren (Kombination ist maßgebend!)
             Me.mSettings.General.MultithreadingAllowed = (Me.mSettings.General.MultithreadingAllowed And Me.controller.MultithreadingSupported)

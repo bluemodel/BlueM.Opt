@@ -915,42 +915,6 @@ Public MustInherit Class Sim
 
 #End Region  'Multithreading
 
-#Region "Misc"
-
-    ''' <summary>
-    ''' Setzt den Datensatz zurück, 
-    ''' indem die Startwerte der OptParameter 
-    ''' in die Eingabedateien des Original-Datensatzordners
-    ''' geschrieben werden
-    ''' </summary>
-    Public Sub resetDatensatz()
-
-        Dim tmp As String
-        Dim i As Integer
-
-        'Aktuelles Arbeitsverzeichnis merken
-        tmp = Me.WorkDir_Current
-
-        'Arbeitsverzeichnis auf Original-Verzeichnis setzen
-        Me.WorkDir_Current = Me.WorkDir_Original
-
-        'Startwerte der OptParameter setzen
-        For i = 0 To Me.mProblem.NumOptParams - 1
-            Me.Akt.OptPara(i) = Me.mProblem.List_OptParameter(i).StartWert
-        Next
-
-        'Modellparameter berechnen
-        Call Me.OptParameter_to_ModellParameter()
-
-        'Modellparameter schreiben
-        Call Me.Write_ModellParameter()
-
-        'Arbeitsverzeichnis zurücksetzen
-        Me.WorkDir_Current = tmp
-
-    End Sub
-
-#End Region 'Misc
-
 #End Region 'Methoden
+
 End Class
