@@ -77,15 +77,15 @@ Friend Class TALSIM5_Dialog
 
         'read scenarios from database
         Dim scenarios As New List(Of Talsim5.Scenario)
-        Using connection As New SQLiteConnection($"Data Source={dbPath}")
+        Using connection As New SqliteConnection($"Data Source={dbPath}")
             connection.Open()
-            Using command As SQLiteCommand = connection.CreateCommand()
+            Using command As SqliteCommand = connection.CreateCommand()
                 command.CommandText = "
                     SELECT Id, Name
                     FROM Scenario
                     ORDER BY id
                 "
-                Using reader As SQLiteDataReader = command.ExecuteReader()
+                Using reader As SqliteDataReader = command.ExecuteReader()
                     While reader.Read()
                         Dim id As Integer = reader.GetInt32(0)
                         Dim name As String = reader.GetString(1)
@@ -117,9 +117,9 @@ Friend Class TALSIM5_Dialog
     Private Sub ComboBox_Scenario_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox_Scenario.SelectedIndexChanged
         'read simulations of currently selected scenario from database
         Dim simulations As New List(Of Talsim5.Simulation)
-        Using connection As New SQLiteConnection($"Data Source={dbPath}")
+        Using connection As New SqliteConnection($"Data Source={dbPath}")
             connection.Open()
-            Using command As SQLiteCommand = connection.CreateCommand()
+            Using command As SqliteCommand = connection.CreateCommand()
                 command.CommandText = "
                     SELECT Id, Description
                     FROM Simulation
@@ -127,7 +127,7 @@ Friend Class TALSIM5_Dialog
                     ORDER BY id
                 "
                 command.Parameters.AddWithValue("@ScenarioId", Me.SelectedScenario.Id)
-                Using reader As SQLiteDataReader = command.ExecuteReader()
+                Using reader As SqliteDataReader = command.ExecuteReader()
                     While reader.Read()
                         Dim id As Integer = reader.GetInt32(0)
                         Dim name As String = reader.GetString(1)
