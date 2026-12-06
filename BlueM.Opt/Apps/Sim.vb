@@ -272,8 +272,6 @@ Public MustInherit Class Sim
 
         Dim isOK As Boolean
 
-        isOK = False
-
         'Simulation vorbereiten
         '----------------------
         Call Me.PREPARE_Evaluation_PES(ind.OptParameter)
