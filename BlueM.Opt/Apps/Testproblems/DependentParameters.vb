@@ -116,7 +116,7 @@ Public Class DependentParameters
 
         n = 0
         For i = 0 To surfaceRes - 1
-            For j = 0 To (surfaceRes - 1)
+            For j = 0 To surfaceRes - 1
                 ArrayX(n) = i * (1.1 / surfaceRes)
                 ArrayZ(n) = j * (2.1 / surfaceRes)
                 ArrayY(n) = ArrayX(n)

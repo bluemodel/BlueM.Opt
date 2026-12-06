@@ -87,7 +87,7 @@ Public Class Diagramm
 
         'Überprüfen, ob Serie bereits existiert
         For i = 0 To Me.Chart.Series.Count - 1
-            If (Me.Chart.Series(i).Title = title) Then
+            If Me.Chart.Series(i).Title = title Then
                 serie = Me.Chart.Series(i)
                 Return serie
             End If
@@ -101,7 +101,7 @@ Public Class Diagramm
         serie.Pointer.Style = style
         serie.Pointer.HorizSize = size
         serie.Pointer.VertSize = size
-        If (Not colorName = "") Then
+        If Not colorName = "" Then
             baseColor = Color.FromName(colorName)
             serie.Pointer.Color = baseColor
             'Border-Color etwas dunkler
@@ -127,7 +127,7 @@ Public Class Diagramm
 
         'Überprüfen, ob Serie bereits existiert
         For i = 0 To Me.Chart.Series.Count - 1
-            If (Me.Chart.Series(i).Title = title) Then
+            If Me.Chart.Series(i).Title = title Then
                 serie = Me.Chart.Series(i)
                 Return serie
             End If
@@ -137,7 +137,7 @@ Public Class Diagramm
         serie = New Steema.TeeChart.Styles.Line(Me.Chart) With {
             .Title = title
         }
-        If (Not colorName = "") Then
+        If Not colorName = "" Then
             serie.Color = Color.FromName(colorName)
         End If
 
@@ -162,7 +162,7 @@ Public Class Diagramm
 
         'Überprüfen, ob Serie bereits existiert
         For i = 0 To Me.Chart.Series.Count - 1
-            If (Me.Chart.Series(i).Title = title) Then
+            If Me.Chart.Series(i).Title = title Then
                 serie = Me.Chart.Series(i)
                 Return serie
             End If
@@ -179,7 +179,7 @@ Public Class Diagramm
         serie.Pointer.VertSize = size
         serie.Pointer.Draw3D = True
         serie.LinePen.Visible = False
-        If (Not colorName = "") Then
+        If Not colorName = "" Then
             baseColor = Color.FromName(colorName)
             serie.Color = baseColor
             'Border-Color etwas dunkler

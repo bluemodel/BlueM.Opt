@@ -91,7 +91,7 @@ Public Class Functions
             Call Pareto_Non_Dominated_Result(Temp, NDSResult, NFrontMember_aktuell, NFrontMember_gesamt)
             'Rang ist hier die Nummer der Front
             rang += 1
-        Loop While Not (NFrontMember_gesamt = NEltern + NNachf)
+        Loop While Not NFrontMember_gesamt = NEltern + NNachf
 
         '3. Der Bestwertspeicher wird entsprechend der Fronten oder der sekundären Population gefüllt
         '--------------------------------------------------------------------------------------------
@@ -130,7 +130,7 @@ Public Class Functions
 
             aktuelle_Front += 1
 
-        Loop While Not (NFrontMember_gesamt = NEltern)
+        Loop While Not NFrontMember_gesamt = NEltern
 
         '4: Sekundäre Population wird aktualisiert
         '-----------------------------------------
@@ -162,7 +162,7 @@ Public Class Functions
         Dim isDominated As Boolean
         Dim Summe_Constrain(1) As Double
 
-        If (Me.mProblem.NumConstraints > 0) Then
+        If Me.mProblem.NumConstraints > 0 Then
             'Mit Constraints
             '===============
             For i = 0 To NDSorting.GetUpperBound(0)
@@ -170,13 +170,13 @@ Public Class Functions
 
                     'Überpüfen, ob NDSorting(j) von NDSorting(i) dominiert wird
                     '----------------------------------------------------------
-                    If (NDSorting(i).Is_Feasible And Not NDSorting(j).Is_Feasible) Then
+                    If NDSorting(i).Is_Feasible And Not NDSorting(j).Is_Feasible Then
 
                         'i gültig und j ungültig
                         '-----------------------
                         NDSorting(j).dominated = True
 
-                    ElseIf ((Not NDSorting(i).Is_Feasible) And (Not NDSorting(j).Is_Feasible)) Then
+                    ElseIf (Not NDSorting(i).Is_Feasible) And (Not NDSorting(j).Is_Feasible) Then
 
                         'beide ungültig
                         '--------------
@@ -184,19 +184,19 @@ Public Class Functions
                         Summe_Constrain(1) = 0
 
                         For k = 0 To Me.mProblem.NumConstraints - 1
-                            If (NDSorting(i).Constraints(k) < 0) Then
+                            If NDSorting(i).Constraints(k) < 0 Then
                                 Summe_Constrain(0) += NDSorting(i).Constraints(k)
                             End If
-                            If (NDSorting(j).Constraints(k) < 0) Then
+                            If NDSorting(j).Constraints(k) < 0 Then
                                 Summe_Constrain(1) += NDSorting(j).Constraints(k)
                             End If
                         Next k
 
-                        If (Summe_Constrain(0) > Summe_Constrain(1)) Then
+                        If Summe_Constrain(0) > Summe_Constrain(1) Then
                             NDSorting(j).dominated = True
                         End If
 
-                    ElseIf (NDSorting(i).Is_Feasible And NDSorting(j).Is_Feasible) Then
+                    ElseIf NDSorting(i).Is_Feasible And NDSorting(j).Is_Feasible Then
 
                         'beide gültig
                         '------------
@@ -210,7 +210,7 @@ Public Class Functions
                             isDominated = isDominated And (NDSorting(i).PrimObjectives(k) <= NDSorting(j).PrimObjectives(k))
                         Next k
 
-                        If (isDominated) Then
+                        If isDominated Then
                             NDSorting(j).dominated = True
                         End If
 
@@ -234,7 +234,7 @@ Public Class Functions
                         isDominated = isDominated And (NDSorting(i).PrimObjectives(k) <= NDSorting(j).PrimObjectives(k))
                     Next k
 
-                    If (isDominated) Then
+                    If isDominated Then
                         NDSorting(j).dominated = True
                     End If
                 Next j
@@ -267,7 +267,7 @@ Public Class Functions
         'Nicht-dominierte Individuen zählen
         NFrontMembers = 0
         For Each ind As Individuum In inds
-            If (ind.Dominated = False)
+            If ind.Dominated = False
                 NFrontMembers += 1
             Else
                 Exit For
@@ -295,7 +295,7 @@ Public Class Functions
         Next i
 
         'Die bereits klassifizierten Member werden aus dem Temp Array gelöscht
-        If (NNachf + NEltern - NFrontMember_gesamt > 0) Then
+        If NNachf + NEltern - NFrontMember_gesamt > 0 Then
             ReDim Preserve Temp(NNachf + NEltern - NFrontMember_gesamt - 1)
             'Der Flag wird zur klassifizierung in der nächsten Runde zurückgesetzt
             For i = 0 To Temp.GetUpperBound(0)
@@ -313,7 +313,7 @@ Public Class Functions
         Pareto_Count_Front_Members = 0
 
         For i = 0 To _Individ.GetUpperBound(0)
-            If (_Individ(i).Front = aktuell_Front) Then
+            If _Individ(i).Front = aktuell_Front Then
                 Pareto_Count_Front_Members += 1
             End If
         Next i
@@ -335,7 +335,7 @@ Public Class Functions
         For k = 0 To Me.mProblem.NumPrimObjective - 1
             For i = StartIndex To EndIndex
                 For j = StartIndex To EndIndex
-                    If (_Individ(i).PrimObjectives(k) < _Individ(j).PrimObjectives(k)) Then
+                    If _Individ(i).PrimObjectives(k) < _Individ(j).PrimObjectives(k) Then
                         swap = _Individ(i).Clone()
                         _Individ(i) = _Individ(j).Clone()
                         _Individ(j) = swap.Clone()
@@ -356,7 +356,7 @@ Public Class Functions
 
         For i = StartIndex To EndIndex
             For j = StartIndex To EndIndex
-                If (_Individ(i).Distance > _Individ(j).Distance) Then
+                If _Individ(i).Distance > _Individ(j).Distance Then
                     swap = _Individ(i).Clone()
                     _Individ(i) = _Individ(j).Clone()
                     _Individ(j) = swap.Clone()
@@ -389,7 +389,7 @@ Public Class Functions
         For k = 0 To Me.mProblem.NumPrimObjective - 1
             For i = StartIndex To EndIndex
                 For j = StartIndex To EndIndex
-                    If (_Individ(i).PrimObjectives(k) < _Individ(j).PrimObjectives(k)) Then
+                    If _Individ(i).PrimObjectives(k) < _Individ(j).PrimObjectives(k) Then
                         swap = _Individ(i).Clone()
                         _Individ(i) = _Individ(j).Clone()
                         _Individ(j) = swap.Clone()
@@ -440,7 +440,7 @@ Public Class Functions
         ReDim Preserve SekundärQb(NFrontMember_aktuell - 1)
 
         'SekPop ggf. auf Maximalanzahl Mitglieder begrenzen (mit Crowding Distance)
-        If (Me.isSekPopBegrenzung And SekundärQb.GetLength(0) > Me.NMaxMemberSekPop) Then
+        If Me.isSekPopBegrenzung And SekundärQb.GetLength(0) > Me.NMaxMemberSekPop Then
             Call Pareto_Crowding_Distance_Sort(SekundärQb, 0, SekundärQb.GetUpperBound(0))
             ReDim Preserve SekundärQb(Me.NMaxMemberSekPop - 1)
         End If
@@ -460,7 +460,7 @@ Public Class Functions
                 For k = 0 To Me.mProblem.NumPrimObjective - 1
                     Logical = Logical And (SekundärQb(i).PrimObjectives(k) = SekundärQb(j).PrimObjectives(k))
                 Next k
-                If (Logical) Then
+                If Logical Then
                     'Duplikat gefunden: als dominiert markieren
                     SekundärQb(i).Dominated = True
                 End If

@@ -168,7 +168,7 @@ Public Class Problem
 
             n = 0
             For Each objective As ObjectiveFunction In Me.List_ObjectiveFunctions
-                If (objective.isPrimObjective) Then n += 1
+                If objective.isPrimObjective Then n += 1
             Next
 
             Return n
@@ -188,7 +188,7 @@ Public Class Problem
 
             i = 0
             For Each objective As ObjectiveFunction In Me.List_ObjectiveFunctions
-                If (objective.isPrimObjective) Then
+                If objective.isPrimObjective Then
                     array(i) = objective
                     i += 1
                 End If
@@ -335,7 +335,7 @@ Public Class Problem
             List_OptParameter(i).Max = Convert.ToDouble(array(5).Trim(), Provider.FortranProvider)
 
             'liegt eine Beziehung vor?
-            If (i > 0 And array.GetUpperBound(0) > 6) Then
+            If i > 0 And array.GetUpperBound(0) > 6 Then
                 If Not array(6).Trim() = "" Then
                     Me.List_OptParameter(i).Beziehung = Constants.getRelationship(array(6).Trim())
                 End If
@@ -477,7 +477,7 @@ Public Class Problem
                         '===============
 
                         'Kontrolle
-                        If (WerteArray.GetUpperBound(0) <> AnzSpalten_ObjFSeries + 1) Then
+                        If WerteArray.GetUpperBound(0) <> AnzSpalten_ObjFSeries + 1 Then
                             Throw New Exception("The block ""Series"" in the OBF input file has the wrong number of columns!")
                         End If
 
@@ -489,7 +489,7 @@ Public Class Problem
 
                         'Restliche Spalten einlesen
                         With Objective_Series
-                            If (WerteArray(9).Trim() <> "") Then
+                            If WerteArray(9).Trim() <> "" Then
                                 .EvalStart = WerteArray(9).Trim()
                             Else
                                 .EvalStart = SimStart
@@ -505,7 +505,7 @@ Public Class Problem
                             End If
                             .RefName = WerteArray(11).Trim()
                             .RefSeriesFile = WerteArray(12).Trim()
-                            If (WerteArray(13).Trim() <> "") Then
+                            If WerteArray(13).Trim() <> "" Then
                                 .hasCurrentValue = True
                                 .CurrentValue = Convert.ToDouble(WerteArray(13).Trim(), Provider.FortranProvider)
                                 'Reverse the sign for objective functions that should be maximized (#198)
@@ -532,7 +532,7 @@ Public Class Problem
                         '====================
 
                         'Kontrolle
-                        If (WerteArray.GetUpperBound(0) <> AnzSpalten_ObjFValueFromSeries + 1) Then
+                        If WerteArray.GetUpperBound(0) <> AnzSpalten_ObjFValueFromSeries + 1 Then
                             Throw New Exception("The block ""ValueFromSeries"" in the OBF input file has the wrong number of columns!")
                         End If
 
@@ -544,7 +544,7 @@ Public Class Problem
 
                         'Restliche Spalten einlesen
                         With Objective_ValueFromSeries
-                            If (WerteArray(9).Trim() <> "") Then
+                            If WerteArray(9).Trim() <> "" Then
                                 .EvalStart = WerteArray(9).Trim()
                             Else
                                 .EvalStart = SimStart
@@ -559,10 +559,10 @@ Public Class Problem
                                 .EvalEnd = SimEnde
                             End If
                             .ValueFunction = WerteArray(11).Trim()
-                            If (WerteArray(12).Trim() <> "") Then
+                            If WerteArray(12).Trim() <> "" Then
                                 .RefValue = Convert.ToDouble(WerteArray(12).Trim(), Provider.FortranProvider)
                             End If
-                            If (WerteArray(13).Trim() <> "") Then
+                            If WerteArray(13).Trim() <> "" Then
                                 .hasCurrentValue = True
                                 .CurrentValue = Convert.ToDouble(WerteArray(13).Trim(), Provider.FortranProvider)
                                 'Reverse the sign for objective functions that should be maximized (#198)
@@ -585,7 +585,7 @@ Public Class Problem
                         '=================
 
                         'Kontrolle
-                        If (WerteArray.GetUpperBound(0) <> AnzSpalten_ObjFAggregate + 1) Then
+                        If WerteArray.GetUpperBound(0) <> AnzSpalten_ObjFAggregate + 1 Then
                             Throw New Exception("The block ""Aggregate"" in the OBF input file has the wrong number of columns!")
                         End If
 
@@ -594,19 +594,19 @@ Public Class Problem
 
                         'Spalten einlesen
                         With Objective_Aggregate
-                            If (WerteArray(1).Trim().ToUpper() = "P") Then
+                            If WerteArray(1).Trim().ToUpper() = "P" Then
                                 .isPrimObjective = True
                             Else
                                 .isPrimObjective = False
                             End If
                             .Description = WerteArray(2).Trim()
                             .Group = WerteArray(3).Trim()
-                            If (WerteArray(4).Trim() = "+") Then
+                            If WerteArray(4).Trim() = "+" Then
                                 .Direction = Constants.EVO_DIRECTION.Maximization
                             Else
                                 .Direction = Constants.EVO_DIRECTION.Minimization
                             End If
-                            If (WerteArray(5).Trim() <> "") Then
+                            If WerteArray(5).Trim() <> "" Then
                                 .hasCurrentValue = True
                                 .CurrentValue = Convert.ToDouble(WerteArray(5).Trim(), Provider.FortranProvider)
                                 'Reverse the sign for objective functions that should be maximized (#198)
@@ -660,24 +660,24 @@ Public Class Problem
         WerteArray = zeile.Split("|")
 
         With objective
-            If (WerteArray(1).Trim().ToUpper() = "P") Then
+            If WerteArray(1).Trim().ToUpper() = "P" Then
                 .isPrimObjective = True
             Else
                 .isPrimObjective = False
             End If
             .Description = WerteArray(2).Trim()
             .Group = WerteArray(3).Trim()
-            If (WerteArray(4).Trim() = "+") Then
+            If WerteArray(4).Trim() = "+" Then
                 .Direction = Constants.EVO_DIRECTION.Maximization
             Else
                 .Direction = Constants.EVO_DIRECTION.Minimization
             End If
 
-            If (WerteArray(5).Trim() = "+") Then
+            If WerteArray(5).Trim() = "+" Then
                 .Factor = 1
-            ElseIf (WerteArray(5).Trim() = "-") Then
+            ElseIf WerteArray(5).Trim() = "-" Then
                 .Factor = -1
-            ElseIf Not (WerteArray(5).Trim() = "") Then
+            ElseIf Not WerteArray(5).Trim() = "" Then
                 .Factor = Convert.ToDouble(WerteArray(5).Trim())
             End If
             .FileExtension = WerteArray(6).Trim()
@@ -712,7 +712,7 @@ Public Class Problem
         End Try
 
         'Zeitraum der Referenzreihe überprüfen
-        If (refSeries.StartDate > EvalStart Or refSeries.EndDate < EvalEnde) Then
+        If refSeries.StartDate > EvalStart Or refSeries.EndDate < EvalEnde Then
             'Referenzreihe deckt Evaluierungszeitraum nicht ab
             Throw New Exception($"The reference series '{filePath}' does not cover the evaluation period!")
         End If
@@ -756,7 +756,7 @@ Public Class Problem
 
         Dim Datei As String = IO.Path.Combine(Me.mWorkDir, Me.Datensatz & "." & FILEEXT_CON)
 
-        If (IO.File.Exists(Datei)) Then
+        If IO.File.Exists(Datei) Then
 
             Dim FiStr As New IO.FileStream(Datei, IO.FileMode.Open, IO.FileAccess.Read)
             Dim StrRead As New IO.StreamReader(FiStr, Text.Encoding.GetEncoding("iso8859-1"))
@@ -770,7 +770,7 @@ Public Class Problem
                 End If
                 WerteArray = Zeile.Split("|")
                 'Kontrolle
-                If (WerteArray.GetUpperBound(0) <> AnzSpalten + 1) Then
+                If WerteArray.GetUpperBound(0) <> AnzSpalten + 1 Then
                     Throw New Exception("The CON input file has the wrong number of columns!")
                 End If
                 'Neues Constraint anlegen
@@ -784,7 +784,7 @@ Public Class Problem
                     .SimGr = WerteArray(4).Trim()
                     .GrenzPos = WerteArray(5).Trim()
                     .WertFunktion = WerteArray(6).Trim()
-                    If (WerteArray(7).Trim() <> "") Then
+                    If WerteArray(7).Trim() <> "" Then
                         .GrenzWert = Convert.ToDouble(WerteArray(7).Trim(), Provider.FortranProvider)
                     End If
                     .GrenzGr = WerteArray(8).Trim()
@@ -800,9 +800,9 @@ Public Class Problem
             '---------
             For i = 0 To Me.NumConstraints - 1
                 With Me.List_Constraintfunctions(i)
-                    If (Not {"VALUE", "SERIES", "WERT", "REIHE"}.Contains(.Typ.ToUpper())) Then Throw New Exception("Constraints: ThreshType must be either 'Value' or 'Series'!")
-                    If (Not .Datei = "WEL") Then Throw New Exception("Constraints: Only 'WEL' file format is currently supported!")
-                    If (Not {"UPPER", "LOWER", "OBERGRENZE", "UNTERGRENZE"}.Contains(.GrenzPos.ToUpper())) Then Throw New Exception("Constraints: Bound must be either 'Upper' or 'Lower'!")
+                    If Not {"VALUE", "SERIES", "WERT", "REIHE"}.Contains(.Typ.ToUpper()) Then Throw New Exception("Constraints: ThreshType must be either 'Value' or 'Series'!")
+                    If Not .Datei = "WEL" Then Throw New Exception("Constraints: Only 'WEL' file format is currently supported!")
+                    If Not {"UPPER", "LOWER", "OBERGRENZE", "UNTERGRENZE"}.Contains(.GrenzPos.ToUpper()) Then Throw New Exception("Constraints: Bound must be either 'Upper' or 'Lower'!")
                 End With
             Next
 
@@ -812,7 +812,7 @@ Public Class Problem
 
             For i = 0 To Me.NumConstraints - 1
                 With Me.List_Constraintfunctions(i)
-                    If ({"SERIES", "REIHE"}.Contains(.Typ.ToUpper())) Then
+                    If {"SERIES", "REIHE"}.Contains(.Typ.ToUpper()) Then
 
                         'Read threshold series from file
                         Dim fileInstance As Wave.TimeSeriesFile = Wave.TimeSeriesFile.getInstance(IO.Path.Combine(Me.mWorkDir, .GrenzReiheDatei))
@@ -827,7 +827,7 @@ Public Class Problem
                         GrenzStart = .GrenzReihe.StartDate
                         GrenzEnde = .GrenzReihe.EndDate
 
-                        If (GrenzStart > SimStart Or GrenzEnde < SimEnde) Then
+                        If GrenzStart > SimStart Or GrenzEnde < SimEnde Then
                             'Grenzwertreihe deckt Simulationszeitraum nicht ab
                             Throw New Exception($"Constraints: The threshold series '{ .GrenzReiheDatei}' does not cover the simulation period!")
                         Else

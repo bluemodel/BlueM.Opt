@@ -60,7 +60,7 @@ Partial Public Class Monitor
     ''' </summary>
     ''' <returns>Instanz des Monitors</returns>
     Public Shared Function getInstance() As Monitor
-        If (IsNothing(Monitor.myInstance)) Then
+        If IsNothing(Monitor.myInstance) Then
             Monitor.myInstance = New Monitor()
         End If
 
@@ -158,7 +158,7 @@ Partial Public Class Monitor
         ' InvokeRequired required compares the thread ID of the
         ' calling thread to the thread ID of the creating thread.
         ' If these threads are different, it returns true.
-        If (Me.TextBox_Log.InvokeRequired) Then
+        If Me.TextBox_Log.InvokeRequired Then
             Dim d As New LogAppendTextCallback(AddressOf LogAppendText)
             Me.Invoke(d, New Object() {[text]})
         Else

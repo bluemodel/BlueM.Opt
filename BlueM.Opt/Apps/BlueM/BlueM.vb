@@ -98,7 +98,7 @@ Public Class BlueMSim
         '---------------------------
         dll_path = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "BlueM\BlueM.Sim.dll")
 
-        If (Not IO.File.Exists(dll_path)) Then
+        If Not IO.File.Exists(dll_path) Then
             Throw New Exception("BlueM.Sim.dll nicht gefunden!")
         End If
 
@@ -180,23 +180,23 @@ Public Class BlueMSim
             Zeile = StrRead.ReadLine.ToString()
 
             'Simulationszeitraum auslesen
-            If (Zeile.StartsWith(" SimBeginn - SimEnde ............:")) Then
+            If Zeile.StartsWith(" SimBeginn - SimEnde ............:") Then
                 SimStart_str = Zeile.Substring(35, 16)
                 SimEnde_str = Zeile.Substring(54, 16)
             End If
 
             'Zeitschrittweite auslesen
-            If (Zeile.StartsWith(" Zeitschrittlaenge [min] ........:")) Then
+            If Zeile.StartsWith(" Zeitschrittlaenge [min] ........:") Then
                 SimDT_str = Zeile.Substring(35).Trim
             End If
 
             'Überprüfen ob die Ganglinien (.WEL Datei) ausgegeben wird
-            If (Zeile.StartsWith(" Ganglinienausgabe ....... [J/N] :")) Then
+            If Zeile.StartsWith(" Ganglinienausgabe ....... [J/N] :") Then
                 Ganglinie = Zeile.Substring(35).Trim
             End If
 
             'Überprüfen ob CSV Format eingeschaltet ist
-            If (Zeile.StartsWith(" ... CSV-Format .......... [J/N] :")) Then
+            If Zeile.StartsWith(" ... CSV-Format .......... [J/N] :") Then
                 CSV_Format = Zeile.Substring(35).Trim
             End If
 
@@ -275,7 +275,7 @@ Public Class BlueMSim
             Dim SimEnde As DateTime = BlueM_EngineDotNetAccess.BlueMDate2DateTime(bluem_dll(0).GetSimulationEndDate())
 
             'Simulationszeitraum 
-            Do While (BlueM_EngineDotNetAccess.BlueMDate2DateTime(bluem_dll(0).GetCurrentTime) <= SimEnde)
+            Do While BlueM_EngineDotNetAccess.BlueMDate2DateTime(bluem_dll(0).GetCurrentTime) <= SimEnde
                 Call bluem_dll(0).PerformTimeStep()
             Loop
 
@@ -372,7 +372,7 @@ Public Class BlueMSim
 
         'ggf. KWL-Datei einlesen
         '-----------------------
-        If (Me.useKWL) Then
+        If Me.useKWL Then
 
             Dim KWLpath As String = IO.Path.Combine(Me.WorkDir_Current, Me.Datensatz & ".KWL")
             Dim KWLtmp As New Wave.Fileformats.WEL(KWLpath)
@@ -480,7 +480,7 @@ Public Class BlueMSim
         'Anfangszeile suchen
         Do
             Zeile = StrRead.ReadLine.ToString
-            If (Zeile.Contains("+ Wahrscheinlichkeitskeitsverteilung: " & ZielGr)) Then
+            If Zeile.Contains("+ Wahrscheinlichkeitskeitsverteilung: " & ZielGr) Then
                 Exit Do
             End If
         Loop Until StrRead.Peek() = -1
@@ -503,7 +503,7 @@ Public Class BlueMSim
         Dim stuetz As Integer = 0
         Dim P_vorher As Double = -99
         For j = 0 To PRB.GetUpperBound(0)
-            If (j = 0 Or Not PRB(j, 1) = P_vorher) Then
+            If j = 0 Or Not PRB(j, 1) = P_vorher Then
                 stuetz += 1
                 P_vorher = PRB(j, 1)
             End If
@@ -512,7 +512,7 @@ Public Class BlueMSim
         Dim PRBtmp(stuetz - 1, 1) As Object
         stuetz = 0
         For j = 0 To PRB.GetUpperBound(0)
-            If (j = 0 Or Not PRB(j, 1) = P_vorher) Then
+            If j = 0 Or Not PRB(j, 1) = P_vorher Then
                 PRBtmp(stuetz, 0) = PRB(j, 0)
                 PRBtmp(stuetz, 1) = PRB(j, 1)
                 P_vorher = PRB(j, 1)

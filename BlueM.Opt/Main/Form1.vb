@@ -60,7 +60,7 @@ Partial Public Class Form1
         End Get
         Set(ByVal value As Boolean)
             _isrun = value
-            If (Me.isRun) Then
+            If Me.isRun Then
                 Me.Button_Start.Text = "Pause"
                 Me.Button_Stop.Enabled = True
             Else
@@ -79,7 +79,7 @@ Partial Public Class Form1
         End Get
         Set(ByVal value As Boolean)
             _ispause = value
-            If (Me.isPause) Then
+            If Me.isPause Then
                 Me.Button_Start.Text = "Continue"
             Else
                 Me.Button_Start.Text = "Pause"
@@ -191,7 +191,7 @@ Partial Public Class Form1
         Call Me.Hauptdiagramm1.Reset()
 
         'SolutionDialog
-        If (Not IsNothing(Me.solutionDialog)) Then
+        If Not IsNothing(Me.solutionDialog) Then
             Me.solutionDialog.Close()
             Me.solutionDialog = Nothing
         End If
@@ -221,7 +221,7 @@ Partial Public Class Form1
     ''' </summary>
     Private Sub Button_New_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton_New.Click
         'Controller stoppen
-        If (Me.STOPPEN()) Then
+        If Me.STOPPEN() Then
             'Formular zurücksetzen
             Call Me.INI()
         End If
@@ -231,7 +231,7 @@ Partial Public Class Form1
     '****************
     Private Sub Button_Monitor_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton_Monitor.Click
 
-        If (Me.ToolStripButton_Monitor.Checked) Then
+        If Me.ToolStripButton_Monitor.Checked Then
             Me.Monitor1.Show()
         Else
             Me.Monitor1.Hide()
@@ -292,14 +292,14 @@ Partial Public Class Form1
         'Dialog einrichten
         OpenFileDialog1.Filter = "XML files (*.xml)|*.xml"
         OpenFileDialog1.Title = "Select settings file"
-        If (Not IsNothing(Sim1)) Then
+        If Not IsNothing(Sim1) Then
             OpenFileDialog1.InitialDirectory = Sim1.WorkDir_Original
         Else
             OpenFileDialog1.InitialDirectory = CurDir()
         End If
 
         'Dialog anzeigen
-        If (OpenFileDialog1.ShowDialog() = Windows.Forms.DialogResult.OK) Then
+        If OpenFileDialog1.ShowDialog() = Windows.Forms.DialogResult.OK Then
 
             Try
                 'Settings aus Datei laden
@@ -333,7 +333,7 @@ Partial Public Class Form1
         Me.mSettings = settings
         Me.EVO_Einstellungen1.setSettings(Me.mSettings)
         Me.Hauptdiagramm1.setSettings(Me.mSettings)
-        If (Not IsNothing(Me.Sim1)) Then
+        If Not IsNothing(Me.Sim1) Then
             Me.Sim1.setSettings(Me.mSettings)
         End If
 
@@ -349,7 +349,7 @@ Partial Public Class Form1
     'Anwendung wurde ausgewählt
     '**************************
     Private Sub Combo_App_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ComboBox_Anwendung.SelectedIndexChanged
-        If (Not Me.IsInitializing) Then
+        If Not Me.IsInitializing Then
             Call Me.INI_App(ComboBox_Anwendung.SelectedItem)
         End If
     End Sub
@@ -453,12 +453,12 @@ Partial Public Class Form1
             End Select
 
             'Bei Sim-Anwendungen
-            If (Not IsNothing(Me.Sim1)) Then
+            If Not IsNothing(Me.Sim1) Then
                 'Settings an Sim1 übergeben
                 Call Me.Sim1.setSettings(Me.mSettings)
 
                 'ggf. Multithreading-Option aktivieren
-                If (Me.Sim1.MultithreadingSupported) Then
+                If Me.Sim1.MultithreadingSupported Then
                     Me.mSettings.General.MultithreadingAllowed = True
                 End If
             End If
@@ -558,15 +558,15 @@ Partial Public Class Form1
 
                 'Mit Benutzer-MRUSimDatensätze füllen
                 Try
-                    If (My.Settings.MRUSimDatensaetze.Count > 0) Then
+                    If My.Settings.MRUSimDatensaetze.Count > 0 Then
 
                         'Combobox rückwärts füllen
                         For i = My.Settings.MRUSimDatensaetze.Count - 1 To 0 Step -1
 
                             'nur existierende, zur Anwendung passende Datensätze anzeigen
                             pfad = My.Settings.MRUSimDatensaetze(i)
-                            If (IO.File.Exists(pfad) _
-                                And IO.Path.GetExtension(pfad).ToUpper() = Me.Sim1.DatensatzExtension) Then
+                            If IO.File.Exists(pfad) _
+                                And IO.Path.GetExtension(pfad).ToUpper() = Me.Sim1.DatensatzExtension Then
                                 Me.ComboBox_Datensatz.Items.Add(My.Settings.MRUSimDatensaetze(i))
                             End If
                         Next
@@ -602,7 +602,7 @@ Partial Public Class Form1
         DiagResult = OpenFileDialog1.ShowDialog()
 
         'Neuen Datensatz speichern
-        If (DiagResult = Windows.Forms.DialogResult.OK) Then
+        If DiagResult = Windows.Forms.DialogResult.OK Then
 
             pfad = OpenFileDialog1.FileName
 
@@ -620,7 +620,7 @@ Partial Public Class Form1
     'Datensatz wurde ausgewählt
     '**************************
     Private Sub Combo_Datensatz_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ComboBox_Datensatz.SelectedIndexChanged
-        If (Not Me.IsInitializing) Then
+        If Not Me.IsInitializing Then
             Call Me.INI_Datensatz(Me.ComboBox_Datensatz.SelectedItem)
         End If
     End Sub
@@ -657,7 +657,7 @@ Partial Public Class Form1
                     'Benutzereinstellungen aktualisieren
                     Try
                         'place selected dataset at the end of the list
-                        If (My.Settings.MRUSimDatensaetze.Contains(selectedDatensatz)) Then
+                        If My.Settings.MRUSimDatensaetze.Contains(selectedDatensatz) Then
                             My.Settings.MRUSimDatensaetze.Remove(selectedDatensatz)
                         End If
                         My.Settings.MRUSimDatensaetze.Add(selectedDatensatz)
@@ -706,7 +706,7 @@ Partial Public Class Form1
     'Methode wurde ausgewählt
     '************************
     Private Sub Combo_Method_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ComboBox_Methode.SelectedIndexChanged
-        If (Not Me.IsInitializing) Then
+        If Not Me.IsInitializing Then
             INI_Method(Me.ComboBox_Methode.SelectedItem)
         End If
     End Sub
@@ -779,7 +779,7 @@ Partial Public Class Form1
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
                     'Kontrolle: Nur SO möglich!
-                    If (Me.mProblem.Modus = EVO_MODE.Multi_Objective) Then
+                    If Me.mProblem.Modus = EVO_MODE.Multi_Objective Then
                         Throw New Exception("The method Hooke and Jeeves is only usable for single-objective optimization problems!")
                     End If
 
@@ -796,7 +796,7 @@ Partial Public Class Form1
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
                     'Kontrolle: Nur SO möglich!
-                    If (Me.mProblem.Modus = EVO_MODE.Multi_Objective) Then
+                    If Me.mProblem.Modus = EVO_MODE.Multi_Objective Then
                         Throw New Exception("The method DDS is only usable for single-objective optimization problems!")
                     End If
 
@@ -841,7 +841,7 @@ Partial Public Class Form1
             Me.Button_Start.Enabled = True
 
             'Multithreading-Option (de)aktivieren (Kombination ist maßgebend!)
-            Me.mSettings.General.MultithreadingAllowed = (Me.mSettings.General.MultithreadingAllowed And Me.controller.MultithreadingSupported)
+            Me.mSettings.General.MultithreadingAllowed = Me.mSettings.General.MultithreadingAllowed And Me.controller.MultithreadingSupported
             Call Me.EVO_Einstellungen1.refreshForm()
 
         Catch ex As Exception
@@ -934,7 +934,7 @@ Partial Public Class Form1
 
     Private Sub Button_Start_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles Button_Start.Click
 
-        If (Me.isRun) Then
+        If Me.isRun Then
             'Pausieren/weiterlaufen lassen
             Call Me.PAUSE()
         Else
@@ -975,13 +975,13 @@ Partial Public Class Form1
             Me.isRun = True
 
             'Monitor anzeigen
-            If (Me.ToolStripButton_Monitor.Checked) Then
+            If Me.ToolStripButton_Monitor.Checked Then
                 Call Me.Monitor1.Show()
             End If
 
             'Ergebnis-Buttons
             Me.ToolStripMenuItem_ErgebnisDBLoad.Enabled = False
-            If (Not IsNothing(Sim1)) Then
+            If Not IsNothing(Sim1) Then
                 Me.ToolStripButton_Scatterplot.Enabled = True
                 Me.ToolStripButton_CustomPlot.Enabled = True
                 Me.ToolStripButton_SelectedSolutions.Enabled = True
@@ -1024,7 +1024,7 @@ Partial Public Class Form1
 
                     'Startwerte evaluieren
                     blnSimWeiter = True
-                    If (Me.mProblem.Method <> METH_SENSIPLOT) Then
+                    If Me.mProblem.Method <> METH_SENSIPLOT Then
                         isOK = Me.evaluateStartwerte()
                         If Not isOK Then
                             Throw New Exception($"Evaluation of start values failed! Please check the dataset in {Me.Sim1.WorkDir_Current} and the log!")
@@ -1081,21 +1081,21 @@ Partial Public Class Form1
     Private Sub PAUSE()
 
         'nur wenn Optimierung läuft
-        If (Me.isRun) Then
+        If Me.isRun Then
 
-            If (Not Me.isPause) Then
+            If Not Me.isPause Then
 
                 'Optimierung pausieren
                 '---------------------
                 Me.isPause = True
 
                 'Bei Multithreading muss Sim explizit pausiert werden
-                If (Me.mSettings.General.UseMultithreading) Then
+                If Me.mSettings.General.UseMultithreading Then
                     Me.Sim1.isPause = True
                 End If
 
                 'Pausen Magic :-)
-                Do While (Me.isPause)
+                Do While Me.isPause
                     Threading.Thread.Sleep(20)
                     Application.DoEvents()
                 Loop
@@ -1107,7 +1107,7 @@ Partial Public Class Form1
                 Me.isPause = False
 
                 'Bei Multithreading muss Sim explizit wieder gestartet werden
-                If (Me.mSettings.General.UseMultithreading) Then
+                If Me.mSettings.General.UseMultithreading Then
                     Me.Sim1.isPause = False
                 End If
 
@@ -1132,18 +1132,18 @@ Partial Public Class Form1
     Private Function STOPPEN() As Boolean
 
         Dim res As MsgBoxResult
-        If (Me.isRun And Not IsNothing(Me.controller)) Then
+        If Me.isRun And Not IsNothing(Me.controller) Then
 
             res = MsgBox("Are you sure you want to abort the optimization?", MsgBoxStyle.YesNo)
 
-            If (res = MsgBoxResult.Yes) Then
+            If res = MsgBoxResult.Yes Then
                 'Pause ausschalten, sonst läuft die immer weiter
                 Me.isPause = False
                 'Controller stoppen
                 Call Me.controller.Stoppen()
                 Me.controller = Nothing
                 'bei Multithreading Sim explizit stoppen
-                If (Me.mSettings.General.UseMultithreading) Then
+                If Me.mSettings.General.UseMultithreading Then
                     Me.Sim1.isStopped = True
                 End If
 
@@ -1183,7 +1183,7 @@ Partial Public Class Form1
         SaveFileDialog1.DefaultExt = Me.Hauptdiagramm1.Export.Data.Excel.FileExtension
         SaveFileDialog1.FileName = Me.Hauptdiagramm1.Name + "." + SaveFileDialog1.DefaultExt
         SaveFileDialog1.Filter = "Excel files (*.xls)|*.xls"
-        If (Me.SaveFileDialog1.ShowDialog() = DialogResult.OK) Then
+        If Me.SaveFileDialog1.ShowDialog() = DialogResult.OK Then
             Me.Hauptdiagramm1.Export.Data.Excel.Series = Nothing 'export all series
             Me.Hauptdiagramm1.Export.Data.Excel.IncludeLabels = True
             Me.Hauptdiagramm1.Export.Data.Excel.IncludeIndex = True
@@ -1199,7 +1199,7 @@ Partial Public Class Form1
         SaveFileDialog1.DefaultExt = Me.Hauptdiagramm1.Export.Image.PNG.FileExtension
         SaveFileDialog1.FileName = Me.Hauptdiagramm1.Name + "." + SaveFileDialog1.DefaultExt
         SaveFileDialog1.Filter = "PNG files (*.png)|*.png"
-        If (Me.SaveFileDialog1.ShowDialog() = DialogResult.OK) Then
+        If Me.SaveFileDialog1.ShowDialog() = DialogResult.OK Then
             Me.Hauptdiagramm1.Export.Image.PNG.GrayScale = False
             Me.Hauptdiagramm1.Export.Image.PNG.Save(Me.SaveFileDialog1.FileName)
         End If
@@ -1211,7 +1211,7 @@ Partial Public Class Form1
         SaveFileDialog1.DefaultExt = Me.Hauptdiagramm1.Export.Template.FileExtension
         SaveFileDialog1.FileName = Me.Hauptdiagramm1.Name + "." + SaveFileDialog1.DefaultExt
         SaveFileDialog1.Filter = "TeeChart files (*.ten)|*.ten"
-        If (Me.SaveFileDialog1.ShowDialog() = DialogResult.OK) Then
+        If Me.SaveFileDialog1.ShowDialog() = DialogResult.OK Then
             Me.Hauptdiagramm1.Export.Template.IncludeData = True
             Me.Hauptdiagramm1.Export.Template.Save(Me.SaveFileDialog1.FileName)
         End If
@@ -1248,7 +1248,7 @@ Partial Public Class Form1
                     Case METH_SENSIPLOT 'SensiPlot
                         'XXXXXXXXXXXXXXXXXXXXXXXXX
 
-                        If (Me.mSettings.SensiPlot.Selected_OptParameters.Count = 1) Then
+                        If Me.mSettings.SensiPlot.Selected_OptParameters.Count = 1 Then
 
                             '1 OptParameter:
                             '---------------
@@ -1309,7 +1309,7 @@ Partial Public Class Form1
 
                         'Achsen:
                         '-------
-                        If (Me.mProblem.NumPrimObjective = 1) Then
+                        If Me.mProblem.NumPrimObjective = 1 Then
 
                             'Single-Objective
                             '================
@@ -1318,23 +1318,23 @@ Partial Public Class Form1
                             '----------------------------------------
                             Achse.Title = "Simulation"
                             Achse.Automatic = False
-                            If (Me.mProblem.Method = METH_PES) Then
+                            If Me.mProblem.Method = METH_PES Then
                                 'Bei PES:
-                                If (Me.mSettings.PES.Pop.Is_POPUL) Then
+                                If Me.mSettings.PES.Pop.Is_POPUL Then
                                     Achse.Maximum = Me.mSettings.PES.N_Gen * Me.mSettings.PES.N_Nachf * Me.mSettings.PES.Pop.N_Runden + 1
                                 Else
                                     Achse.Maximum = Me.mSettings.PES.N_Gen * Me.mSettings.PES.N_Nachf + 1
                                 End If
 
-                            ElseIf (Me.mProblem.Method = METH_METAEVO) Then
+                            ElseIf Me.mProblem.Method = METH_METAEVO Then
                                 'Bei MetaEvo:
                                 Achse.Maximum = Me.mSettings.MetaEvo.NumberGenerations * Me.mSettings.MetaEvo.ChildrenPerParent * Me.mSettings.MetaEvo.PopulationSize
 
-                            ElseIf (Me.mProblem.Method = METH_HOOKEJEEVES) Then
+                            ElseIf Me.mProblem.Method = METH_HOOKEJEEVES Then
                                 'Bei Hooke & Jeeves:
                                 Achse.Automatic = True
 
-                            ElseIf (Me.mProblem.Method = METH_DDS) Then
+                            ElseIf Me.mProblem.Method = METH_DDS Then
                                 'Bei DDS:
                                 Achse.Automatic = True
 
@@ -1345,7 +1345,7 @@ Partial Public Class Form1
                             'Y-Achse: erste (und einzige) Zielfunktion
                             '-----------------------------------------
                             For i = 0 To Me.mProblem.NumObjectives - 1
-                                If (Me.mProblem.List_ObjectiveFunctions(i).isPrimObjective) Then
+                                If Me.mProblem.List_ObjectiveFunctions(i).isPrimObjective Then
                                     Achse.Title = Me.mProblem.List_ObjectiveFunctions(i).Description
                                     Achse.Automatic = True
                                     Achse.Maximum = 0
@@ -1369,14 +1369,14 @@ Partial Public Class Form1
                             'für jedes OptZiel eine Achse hinzufügen
                             j = 0
                             For i = 0 To Me.mProblem.NumObjectives - 1
-                                If (Me.mProblem.List_ObjectiveFunctions(i).isPrimObjective) Then
+                                If Me.mProblem.List_ObjectiveFunctions(i).isPrimObjective Then
                                     Achse.Title = Me.mProblem.List_ObjectiveFunctions(i).Description
                                     Achse.Automatic = True
                                     Achse.Maximum = 0
                                     Achsen.Add(Achse)
                                     tmpZielindex(j) = i
                                     j += 1
-                                    If (j > 2) Then Exit For 'Maximal 3 Achsen
+                                    If j > 2 Then Exit For 'Maximal 3 Achsen
                                 End If
                             Next
 
@@ -1387,7 +1387,7 @@ Partial Public Class Form1
                             Me.Hauptdiagramm1.ZielIndexZ = tmpZielindex(2)
 
                             'Warnung bei mehr als 3 OptZielen
-                            If (Me.mProblem.NumPrimObjective > 3) Then
+                            If Me.mProblem.NumPrimObjective > 3 Then
                                 MsgBox("The number of primary objectives is more than 3!" & Constants.eol _
                                         & "Only the first three primary objectives will be displayed in the main chart!", MsgBoxStyle.Information)
                             End If
@@ -1416,9 +1416,9 @@ Partial Public Class Form1
         Cursor = Cursors.WaitCursor
 
         'gucken, welches Scatterplot noch frei ist
-        If (IsNothing(Me.scatterplot1) OrElse Not Me.scatterplot1.Visible) Then
+        If IsNothing(Me.scatterplot1) OrElse Not Me.scatterplot1.Visible Then
             Me.scatterplot1 = New BlueM.Opt.Diagramm.Scatterplot(Me.mProblem, Sim1.OptResult, Sim1.OptResultRef)
-        ElseIf (IsNothing(Me.scatterplot2) OrElse Not Me.scatterplot2.Visible) Then
+        ElseIf IsNothing(Me.scatterplot2) OrElse Not Me.scatterplot2.Visible Then
             Me.scatterplot2 = New BlueM.Opt.Diagramm.Scatterplot(Me.mProblem, Sim1.OptResult, Sim1.OptResultRef)
         Else
             Cursor = Cursors.Default
@@ -1460,7 +1460,7 @@ Partial Public Class Form1
     ''' <remarks></remarks>
     Private Sub ToolStripButton_SelectedSolutions_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton_SelectedSolutions.Click
         'Lösungsdialog initialisieren
-        If (IsNothing(Me.solutionDialog)) Then
+        If IsNothing(Me.solutionDialog) Then
             Me.solutionDialog = New SolutionDialog(Me.mProblem)
         End If
 
@@ -1476,7 +1476,7 @@ Partial Public Class Form1
 
         'Notwendige Bedingungen überprüfen
         '---------------------------------
-        If (IsNothing(Sim1)) Then
+        If IsNothing(Sim1) Then
             'Anwendung != Sim
             MsgBox("Selecting solutions currently only works with simulation-based applications!", MsgBoxStyle.Information, "Info")
             Exit Sub
@@ -1529,10 +1529,10 @@ Partial Public Class Form1
         'Lösung zu ausgewählten Lösungen hinzufügen
         isOK = Sim1.OptResult.selectSolution(ind.ID)
 
-        If (isOK) Then
+        If isOK Then
 
             'Lösungsdialog initialisieren
-            If (IsNothing(Me.solutionDialog)) Then
+            If IsNothing(Me.solutionDialog) Then
                 Me.solutionDialog = New SolutionDialog(Me.mProblem)
             End If
 
@@ -1546,15 +1546,15 @@ Partial Public Class Form1
             Call Me.Hauptdiagramm1.DrawSelectedSolution(ind)
 
             'Lösung in den Scatterplots anzeigen
-            If (Not IsNothing(Me.scatterplot1)) Then
+            If Not IsNothing(Me.scatterplot1) Then
                 Call Me.scatterplot1.showSelectedSolution(ind)
             End If
-            If (Not IsNothing(Me.scatterplot2)) Then
+            If Not IsNothing(Me.scatterplot2) Then
                 Call Me.scatterplot2.showSelectedSolution(ind)
             End If
 
             'select solution in the custom plot
-            If (Not IsNothing(Me.customPlot)) Then
+            If Not IsNothing(Me.customPlot) Then
                 Call Me.customPlot.showSelectedSolution(ind)
             End If
         End If
@@ -1577,16 +1577,16 @@ Partial Public Class Form1
 
         'In den Scatterplot-Matrizen
         '---------------------------
-        If (Not IsNothing(Me.scatterplot1)) Then
+        If Not IsNothing(Me.scatterplot1) Then
             Call scatterplot1.clearSelection()
         End If
 
-        If (Not IsNothing(Me.scatterplot2)) Then
+        If Not IsNothing(Me.scatterplot2) Then
             Call scatterplot2.clearSelection()
         End If
 
         'In the custom plot
-        If (Not IsNothing(Me.customPlot)) Then
+        If Not IsNothing(Me.customPlot) Then
             Call Me.customPlot.clearSelection()
         End If
 
@@ -1616,14 +1616,14 @@ Partial Public Class Form1
         Next
 
         'In den Scatterplot-Matrizen neu zeichnen
-        If (Not IsNothing(Me.scatterplot1)) Then
+        If Not IsNothing(Me.scatterplot1) Then
             Call scatterplot1.clearSelection()
             For Each ind As Individuum In Me.Sim1.OptResult.getSelectedSolutions
                 Call Me.scatterplot1.showSelectedSolution(ind)
             Next
         End If
 
-        If (Not IsNothing(Me.scatterplot2)) Then
+        If Not IsNothing(Me.scatterplot2) Then
             Call scatterplot2.clearSelection()
             For Each ind As Individuum In Me.Sim1.OptResult.getSelectedSolutions
                 Call Me.scatterplot2.showSelectedSolution(ind)
@@ -1631,7 +1631,7 @@ Partial Public Class Form1
         End If
 
         'Im CustomPlot neu zeichnen
-        If (Not IsNothing(Me.customPlot)) Then
+        If Not IsNothing(Me.customPlot) Then
             Call Me.customPlot.clearSelection()
             For Each ind As Individuum In Me.Sim1.OptResult.getSelectedSolutions
                 Call Me.customPlot.showSelectedSolution(ind)
@@ -1652,7 +1652,7 @@ Partial Public Class Form1
         Dim RefSeries As New Collection                 'zu zeichnende Referenzreihen
 
         'Optimierung muss pausiert sein! (#220)
-        If (Me.isRun And Not Me.isPause) Then
+        If Me.isRun And Not Me.isPause Then
             MsgBox("Please pause the optimization first in order to evaluate the selected solutions!", MsgBoxStyle.Exclamation, "BlueM.Opt")
             Exit Sub
         End If
@@ -1673,7 +1673,7 @@ Partial Public Class Form1
 
             'Lösung per Checkbox ausgewählt?
             '-------------------------------
-            If (Not checkedSolution_IDs.Contains(ind.ID)) Then
+            If Not checkedSolution_IDs.Contains(ind.ID) Then
                 Continue For
             End If
 
@@ -1701,20 +1701,20 @@ Partial Public Class Form1
             '----------------------------------------------------
             For Each objective As ObjectiveFunction In Me.mProblem.List_ObjectiveFunctions
 
-                If (objective.GetObjType = ObjectiveFunction.ObjectiveType.Series _
-                    Or objective.GetObjType = ObjectiveFunction.ObjectiveType.ValueFromSeries) Then
+                If objective.GetObjType = ObjectiveFunction.ObjectiveType.Series _
+                    Or objective.GetObjType = ObjectiveFunction.ObjectiveType.ValueFromSeries Then
 
                     With objective
 
                         'Referenzreihe in Wave laden
                         '---------------------------
-                        If (objective.GetObjType = ObjectiveFunction.ObjectiveType.Series) Then
+                        If objective.GetObjType = ObjectiveFunction.ObjectiveType.Series Then
                             With CType(objective, ObjectiveFunction_Series)
                                 'Referenzreihen nur jeweils ein Mal zeichnen
                                 'TODO: Dieselbe Referenzreihe könnte aber mehrfach mit jeweils 
                                 '      unterschiedlichen Evaluierungszeiträumen definiert sein.
                                 '      Dann sollte sie auch mehrfach gezeichnet werden.
-                                If (Not RefSeries.Contains(.RefSeriesFile & .RefName)) Then
+                                If Not RefSeries.Contains(.RefSeriesFile & .RefName) Then
                                     RefSeries.Add(.RefName, .RefSeriesFile & .RefName)
                                     'Referenzreihe in Wave laden
                                     Wave1.Import_Series(.RefSeries)
@@ -1725,7 +1725,7 @@ Partial Public Class Form1
                         'Simulationsergebnis in Wave laden
                         '---------------------------------
                         'Simulationsreihen nur jeweils ein Mal zeichnen
-                        If (Not SimSeries.Contains(.SimResultName)) Then
+                        If Not SimSeries.Contains(.SimResultName) Then
                             Call SimSeries.Add(.SimResultName, .SimResultName)
                             zre = Sim1.SimResult.Series(.SimResultName).Clone()
                             'Lösungsnummer an Titel anhängen
@@ -1780,7 +1780,7 @@ Partial Public Class Form1
             Me.OpenFileDialog1.InitialDirectory = Sim1.WorkDir_Original
             diagresult = Me.OpenFileDialog1.ShowDialog()
 
-            If (diagresult = Windows.Forms.DialogResult.OK) Then
+            If diagresult = Windows.Forms.DialogResult.OK Then
 
                 sourceFile = Me.OpenFileDialog1.FileName
 
@@ -1790,7 +1790,7 @@ Partial Public Class Form1
 
                 diagresult = importDialog.ShowDialog()
 
-                If (diagresult = Windows.Forms.DialogResult.OK) Then
+                If diagresult = Windows.Forms.DialogResult.OK Then
 
                     'Cursor Wait
                     Cursor = Cursors.WaitCursor
@@ -1814,7 +1814,7 @@ Partial Public Class Form1
                     Dim Achsen As New Collection
                     Dim tmpAchse As BlueM.Opt.Diagramm.Diagramm.Achse
                     tmpAchse.Automatic = True
-                    If (Me.Hauptdiagramm1.ZielIndexZ = -1 And Me.Hauptdiagramm1.ZielIndexY = -1) Then
+                    If Me.Hauptdiagramm1.ZielIndexZ = -1 And Me.Hauptdiagramm1.ZielIndexY = -1 Then
                         'Single-objective
                         '----------------
                         'X-Achse
@@ -1832,7 +1832,7 @@ Partial Public Class Form1
                         'Y-Achse
                         tmpAchse.Title = Me.mProblem.List_ObjectiveFunctions(Me.Hauptdiagramm1.ZielIndexY).Description
                         Achsen.Add(tmpAchse)
-                        If (Not Me.Hauptdiagramm1.ZielIndexZ = -1) Then
+                        If Not Me.Hauptdiagramm1.ZielIndexZ = -1 Then
                             'Z-Achse
                             tmpAchse.Title = Me.mProblem.List_ObjectiveFunctions(Me.Hauptdiagramm1.ZielIndexZ).Description
                             Achsen.Add(tmpAchse)
@@ -1856,26 +1856,26 @@ Partial Public Class Form1
 
                     'Lösungen
                     '========
-                    If (importDialog.ComboBox_SekPop.SelectedItem <> "exclusively") Then
+                    If importDialog.ComboBox_SekPop.SelectedItem <> "exclusively" Then
 
                         For Each ind As Individuum In Sim1.OptResult.Solutions
 
-                            If (Me.Hauptdiagramm1.ZielIndexZ = -1 And Me.Hauptdiagramm1.ZielIndexY = -1) Then
+                            If Me.Hauptdiagramm1.ZielIndexZ = -1 And Me.Hauptdiagramm1.ZielIndexY = -1 Then
                                 '1D
                                 '--
                                 'Constraintverletzung prüfen
-                                If (ind.Is_Feasible) Then
+                                If ind.Is_Feasible Then
                                     serie = Me.Hauptdiagramm1.getSeriesPoint("Population", "red")
                                 Else
                                     serie = Me.Hauptdiagramm1.getSeriesPoint("Population (invalid)", "Gray")
                                 End If
                                 'Zeichnen
                                 serie.Add(ind.ID, ind.Objectives(Me.Hauptdiagramm1.ZielIndexX) * Me.mProblem.List_ObjectiveFunctions(Me.Hauptdiagramm1.ZielIndexX).Direction, ind.ID.ToString())
-                            ElseIf (Me.Hauptdiagramm1.ZielIndexZ = -1) Then
+                            ElseIf Me.Hauptdiagramm1.ZielIndexZ = -1 Then
                                 '2D
                                 '--
                                 'Constraintverletzung prüfen
-                                If (ind.Is_Feasible) Then
+                                If ind.Is_Feasible Then
                                     serie = Me.Hauptdiagramm1.getSeriesPoint("Population", "Orange")
                                 Else
                                     serie = Me.Hauptdiagramm1.getSeriesPoint("Population (invalid)", "Gray")
@@ -1886,7 +1886,7 @@ Partial Public Class Form1
                                 '3D
                                 '--
                                 'Constraintverletzung prüfen
-                                If (ind.Is_Feasible) Then
+                                If ind.Is_Feasible Then
                                     serie3D = Me.Hauptdiagramm1.getSeries3DPoint("Population", "Orange")
                                 Else
                                     serie3D = Me.Hauptdiagramm1.getSeries3DPoint("Population (invalid)", "Gray")
@@ -1903,10 +1903,10 @@ Partial Public Class Form1
 
                     'Sekundärpopulation
                     '==================
-                    If (importDialog.ComboBox_SekPop.SelectedItem <> "none") Then
+                    If importDialog.ComboBox_SekPop.SelectedItem <> "none" Then
 
                         For Each sekpopind As Individuum In Sim1.OptResult.getSekPop()
-                            If (Me.Hauptdiagramm1.ZielIndexZ = -1) Then
+                            If Me.Hauptdiagramm1.ZielIndexZ = -1 Then
                                 '2D
                                 '--
                                 serie = Me.Hauptdiagramm1.getSeriesPoint("Secondary population", "Green")
@@ -1925,7 +1925,7 @@ Partial Public Class Form1
 
                     'Hypervolumen
                     '============
-                    If (importDialog.CheckBox_Hypervol.Checked) Then
+                    If importDialog.CheckBox_Hypervol.Checked Then
 
                         'Hypervolumen instanzieren
                         Dim Hypervolume As BlueM.Opt.MO_Indicators.Indicators
@@ -1942,7 +1942,7 @@ Partial Public Class Form1
                             nadir = Hypervolume.nadir
 
                             'Nadirpunkt in Hauptdiagramm eintragen
-                            If (Me.mProblem.NumPrimObjective = 2) Then
+                            If Me.mProblem.NumPrimObjective = 2 Then
                                 '2D
                                 '--
                                 Dim serie2 As Steema.TeeChart.Styles.Points
@@ -2013,7 +2013,7 @@ Partial Public Class Form1
             Me.OpenFileDialog1.InitialDirectory = Sim1.WorkDir_Original
             diagresult = Me.OpenFileDialog1.ShowDialog()
 
-            If (diagresult = Windows.Forms.DialogResult.OK) Then
+            If diagresult = Windows.Forms.DialogResult.OK Then
 
                 sourceFile = Me.OpenFileDialog1.FileName
 
@@ -2021,7 +2021,7 @@ Partial Public Class Form1
                 diagresult = MsgBox("Should the optimization parameters of the comparison result be loaded as well?" & Constants.eol _
                                 & "(This requires that the optimization parameter definition of both results are identical!)", MsgBoxStyle.YesNo)
 
-                If (diagresult = Windows.Forms.DialogResult.Yes) Then
+                If diagresult = Windows.Forms.DialogResult.Yes Then
                     loadOptparameters = True
                 Else
                     loadOptparameters = False
@@ -2041,7 +2041,7 @@ Partial Public Class Form1
                 Dim serie3D As Steema.TeeChart.Styles.Points3D
 
                 For Each sekpopind As Individuum In Sim1.OptResultRef.getSekPop()
-                    If (Me.Hauptdiagramm1.ZielIndexZ = -1) Then
+                    If Me.Hauptdiagramm1.ZielIndexZ = -1 Then
                         '2D
                         '--
                         serie = Me.Hauptdiagramm1.getSeriesPoint("Comparison result", "Blue")
@@ -2075,7 +2075,7 @@ Partial Public Class Form1
 
                 'Hypervolumendifferenz
                 '---------------------
-                If (sekpopvalues.Length > 0) Then
+                If sekpopvalues.Length > 0 Then
 
                     'Instanzierung
                     HypervolumeDiff = BlueM.Opt.MO_Indicators.MO_IndicatorFabrik.GetInstance(MO_Indicators.MO_IndicatorFabrik.IndicatorsType.Hypervolume, minmax, nadir, sekpopvalues, sekpopvaluesRef)
@@ -2138,7 +2138,7 @@ Partial Public Class Form1
         startind = Me.mProblem.getIndividuumStart()
 
         isOK = Sim1.Evaluate(startind) 'hier ohne multithreading
-        If (isOK) Then
+        If isOK Then
             Call Me.Hauptdiagramm1.ZeichneStartWert(startind)
             My.Application.DoEvents()
         End If
@@ -2152,7 +2152,7 @@ Partial Public Class Form1
     ''' </summary>
     Private Sub Form1_FormClosing(ByVal sender As System.Object, ByVal e As System.Windows.Forms.FormClosingEventArgs) Handles MyBase.FormClosing
         'Optimierung stoppen
-        If (Not Me.STOPPEN()) Then
+        If Not Me.STOPPEN() Then
             'FormClosing abbrechen
             e.Cancel = True
         End If

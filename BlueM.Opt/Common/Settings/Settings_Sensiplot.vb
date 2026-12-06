@@ -64,10 +64,10 @@ Public Class Settings_Sensiplot
     <XmlIgnore()>
     Public Property ModeEvenDistribution() As Boolean
         Get
-            Return (Me.Selected_Mode = SensiType.evenDistribution)
+            Return Me.Selected_Mode = SensiType.evenDistribution
         End Get
         Set(ByVal value As Boolean)
-            If (value = True) Then
+            If value = True Then
                 Me.Selected_Mode = SensiType.evenDistribution
             End If
         End Set
@@ -76,10 +76,10 @@ Public Class Settings_Sensiplot
     <XmlIgnore()>
     Public Property ModeRandomDistribution() As Boolean
         Get
-            Return (Me.Selected_Mode = SensiType.randomDistribution)
+            Return Me.Selected_Mode = SensiType.randomDistribution
         End Get
         Set(ByVal value As Boolean)
-            If (value = True) Then
+            If value = True Then
                 Me.Selected_Mode = SensiType.randomDistribution
             End If
         End Set
@@ -88,10 +88,10 @@ Public Class Settings_Sensiplot
     <XmlIgnore()>
     Public Property ModeLatinHypercube() As Boolean
         Get
-            Return (Me.Selected_Mode = SensiType.latinHypercube)
+            Return Me.Selected_Mode = SensiType.latinHypercube
         End Get
         Set(ByVal value As Boolean)
-            If (value = True) Then
+            If value = True Then
                 Me.Selected_Mode = SensiType.latinHypercube
             End If
         End Set
@@ -130,7 +130,7 @@ Public Class Settings_Sensiplot
 
     Public ReadOnly Property ModeRandomDistributionEnabled As Boolean
         Get
-            Return (Me.Selected_OptParameters.Count < 2)
+            Return Me.Selected_OptParameters.Count < 2
         End Get
     End Property
 

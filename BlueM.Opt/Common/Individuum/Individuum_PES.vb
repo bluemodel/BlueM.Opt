@@ -68,7 +68,7 @@ Public Class Individuum_PES
         Call Array.Copy(Me.Objectives, Clone.Objectives, Me.Objectives.Length)
 
         'Constraint-Werte
-        If (Not Me.Constraints.GetLength(0) = -1) Then
+        If Not Me.Constraints.GetLength(0) = -1 Then
             Array.Copy(Me.Constraints, Clone.Constraints, Me.Constraints.Length)
         End If
 

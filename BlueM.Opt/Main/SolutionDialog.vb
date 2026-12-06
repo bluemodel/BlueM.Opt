@@ -33,7 +33,7 @@ Partial Public Class SolutionDialog
             Dim solution_IDs As Integer()
             ReDim solution_IDs(-1)
             For Each row As DataGridViewRow In Me.DataGridView1.Rows
-                If (row.Cells(0).Value = "True") Then
+                If row.Cells(0).Value = "True" Then
                     ReDim Preserve solution_IDs(solution_IDs.Length)
                     solution_IDs(solution_IDs.Length - 1) = row.HeaderCell.Value
                 End If
@@ -82,7 +82,7 @@ Partial Public Class SolutionDialog
                 .Name = feature.Description,
                 .ReadOnly = True
             }
-            If (feature.isPrimObjective) Then
+            If feature.isPrimObjective Then
                 cellstyle.BackColor = Color.LightGreen
                 column.HeaderText = feature.Description & " (*)"
                 column.HeaderCell.ToolTipText = "Primary objective function"
@@ -186,7 +186,7 @@ Partial Public Class SolutionDialog
     '********************************************
     Private Sub dataGridView1_CurrentCellDirtyStateChanged(ByVal sender As Object, ByVal e As EventArgs) Handles DataGridView1.CurrentCellDirtyStateChanged
 
-        If (DataGridView1.IsCurrentCellDirty) Then
+        If DataGridView1.IsCurrentCellDirty Then
             DataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit)
         End If
 
@@ -198,7 +198,7 @@ Partial Public Class SolutionDialog
 
         'Zeilen löschen
         For Each row As DataGridViewRow In Me.DataGridView1.Rows
-            If (row.Cells(0).Value = "False") Then
+            If row.Cells(0).Value = "False" Then
                 Me.DataGridView1.Rows.Remove(row)
             End If
         Next

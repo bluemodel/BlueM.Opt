@@ -73,7 +73,7 @@ Public Class Settings_MetaEvo
     End Property
 
     ''' <summary>
-    ''' Populationsgrösse
+    ''' PopulationsgrÃ¶sse
     ''' </summary>
     Public Property PopulationSize() As Integer
         Get
@@ -97,7 +97,7 @@ Public Class Settings_MetaEvo
     End Property
 
     ''' <summary>
-    ''' Anzahl der Lösungen nach der Globalen Optimierung und am Ende
+    ''' Anzahl der LÃ¶sungen nach der Globalen Optimierung und am Ende
     ''' </summary>
     Public Property NumberResults() As Integer
         Get
@@ -164,37 +164,37 @@ Public Class Settings_MetaEvo
 
     Public ReadOnly Property OpModeEnabled As Boolean
         Get
-            If (Me.Role = "Network Client") Then Return False
+            If Me.Role = "Network Client" Then Return False
             Return True
         End Get
     End Property
 
     Public ReadOnly Property GlobalOptionsEnabled As Boolean
         Get
-            If (Me.OpMode = "Local Optimizer") Then Return False
-            If (Me.Role = "Network Client") Then Return False
+            If Me.OpMode = "Local Optimizer" Then Return False
+            If Me.Role = "Network Client" Then Return False
             Return True
         End Get
     End Property
 
     Public ReadOnly Property TransferOptionsEnabled As Boolean
         Get
-            If (Me.Role = "Network Client") Then Return False
+            If Me.Role = "Network Client" Then Return False
             Return True
         End Get
     End Property
 
     Public ReadOnly Property LocalOptionsEnabled As Boolean
         Get
-            If (Me.OpMode = "Global Optimizer") Then Return False
-            If (Me.Role = "Network Client") Then Return False
+            If Me.OpMode = "Global Optimizer" Then Return False
+            If Me.Role = "Network Client" Then Return False
             Return True
         End Get
     End Property
 
     Public ReadOnly Property MysqlOptionsEnabled As Boolean
         Get
-            If (Me.Role = "Single PC") Then Return False
+            If Me.Role = "Single PC" Then Return False
             Return True
         End Get
     End Property

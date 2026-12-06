@@ -184,7 +184,7 @@ Public MustInherit Class Sim
     ''' <param name="pfad">Der Pfad</param>
     Public Sub setDatensatz(ByVal pfad As String)
 
-        If (IO.File.Exists(pfad)) Then
+        If IO.File.Exists(pfad) Then
             'Datensatzname bestimmen
             Me.Datensatz = IO.Path.GetFileNameWithoutExtension(pfad)
             'Arbeitsverzeichnis bestimmen
@@ -252,7 +252,7 @@ Public MustInherit Class Sim
     ''' <param name="starttime">start time to use for the database filename</param>
     Public Sub PrepareOptResult(starttime As DateTime)
         'Ergebnisspeicher initialisieren
-        If (Me.StoreIndividuals) Then
+        If Me.StoreIndividuals Then
             Me.OptResult = New BlueM.Opt.OptResult.OptResult(Me.Datensatz, Me.mProblem, True, starttime)
         End If
     End Sub
@@ -282,7 +282,7 @@ Public MustInherit Class Sim
         '--------------------
         isOK = Me.launchSim()
 
-        If (Not isOK) Then Return False
+        If Not isOK Then Return False
 
         'Simulationsergebnis einlesen und verarbeiten
         '--------------------------------------------
@@ -324,7 +324,7 @@ Public MustInherit Class Sim
 
         ReDim isOK(n_individuals - 1)
 
-        If (Me.mSettings.General.UseMultithreading) Then
+        If Me.mSettings.General.UseMultithreading Then
 
             'Mit Multithreading
             '==================
@@ -333,12 +333,12 @@ Public MustInherit Class Sim
 
             Do
                 'Stoppen?
-                If (Me.isStopped) Then Return isOK
+                If Me.isStopped Then Return isOK
 
-                If (Me.ThreadFree(ThreadID_Free) _
+                If Me.ThreadFree(ThreadID_Free) _
                     And (n_ind_Run < n_individuals) _
                     And (n_ind_Ready + Me.n_Threads > n_ind_Run) _
-                    And Me.isPause = False) Then
+                    And Me.isPause = False Then
                     'Falls eine Simulation frei, verarbeitet und nicht Pause
                     '-------------------------------------------------------
 
@@ -354,8 +354,8 @@ Public MustInherit Class Sim
 
                     n_ind_Run += 1
 
-                ElseIf (Me.ThreadReady(ThreadID_Ready, SIM_Eval_is_OK, n_ind_Ready) = True _
-                        And SIM_Eval_is_OK) Then
+                ElseIf Me.ThreadReady(ThreadID_Ready, SIM_Eval_is_OK, n_ind_Ready) = True _
+                        And SIM_Eval_is_OK Then
                     'Falls Simulation fertig und erfolgreich
                     '---------------------------------------
 
@@ -383,31 +383,31 @@ Public MustInherit Class Sim
                     inds(n_ind_Ready) = tmpind
 
                     'Prüfen, ob alle Individuen fertig
-                    If (n_ind_Ready = n_individuals - 1) Then
+                    If n_ind_Ready = n_individuals - 1 Then
                         Ready = True
                     End If
 
                     n_ind_Ready += 1
 
-                ElseIf (Me.ThreadReady(ThreadID_Ready, SIM_Eval_is_OK, n_ind_Ready) = False _
-                        And SIM_Eval_is_OK = False) Then
+                ElseIf Me.ThreadReady(ThreadID_Ready, SIM_Eval_is_OK, n_ind_Ready) = False _
+                        And SIM_Eval_is_OK = False Then
                     'Falls Simulation fertig aber nicht erfolgreich
                     '----------------------------------------------
 
                     isOK(n_ind_Ready) = False
 
-                    If (n_ind_Ready = n_individuals - 1) Then
+                    If n_ind_Ready = n_individuals - 1 Then
                         Ready = True
                     End If
 
                     n_ind_Ready += 1
 
-                ElseIf (n_ind_Ready = n_ind_Run _
-                        And Me.isPause = True) Then
+                ElseIf n_ind_Ready = n_ind_Run _
+                        And Me.isPause = True Then
                     'Falls Pause und alle simulierten auch verarbeitet
                     '-------------------------------------------------
 
-                    Do While (Me.isPause)
+                    Do While Me.isPause
                         Threading.Thread.Sleep(20)
                         Windows.Forms.Application.DoEvents()
                     Loop
@@ -420,7 +420,7 @@ Public MustInherit Class Sim
 
                 End If
 
-            Loop While (Ready = False)
+            Loop While Ready = False
 
         Else
             'Ohne Multithreading
@@ -428,7 +428,7 @@ Public MustInherit Class Sim
             For i = 0 To inds.Length - 1
                 'Evaluieren
                 isOK(i) = Me.Evaluate(inds(i), storeInDB)
-                If (isOK(i)) Then
+                If isOK(i) Then
                     'erfolgreich evaluiertes Individuum per Event zurückgeben
                     RaiseEvent IndividuumEvaluated(inds(i), i)
                 End If
@@ -481,7 +481,7 @@ Public MustInherit Class Sim
 
             With Me.mProblem.List_ObjectiveFunctions(i)
 
-                If (.isGroupLeader) Then
+                If .isGroupLeader Then
                     'Aggregierte Ziele für später aufheben
                     aggregateIndices.Add(i)
                 Else
@@ -505,8 +505,8 @@ Public MustInherit Class Sim
 
                 With Me.mProblem.List_ObjectiveFunctions(k)
 
-                    If (Not .isGroupLeader _
-                        And .Group = aggroziel.Group) Then
+                    If Not .isGroupLeader _
+                        And .Group = aggroziel.Group Then
 
                         'gefundenes Gruppenmitglied hinzuaddieren
                         ind.Objectives(j) += ind.Objectives(k) * .Factor
@@ -525,7 +525,7 @@ Public MustInherit Class Sim
         Next
 
         'Lösung im OptResult abspeichern (und zu DB hinzufügen)
-        If (Me.StoreIndividuals And storeInDB) Then
+        If Me.StoreIndividuals And storeInDB Then
             Call Me.OptResult.addSolution(ind)
         End If
 
@@ -543,7 +543,7 @@ Public MustInherit Class Sim
 
         For i = 0 To Me.mProblem.List_ModellParameter.GetUpperBound(0)
             For j = 0 To Me.mProblem.List_OptParameter.GetUpperBound(0)
-                If (Me.mProblem.List_ModellParameter(i).OptParameter = Me.mProblem.List_OptParameter(j).Bezeichnung) Then
+                If Me.mProblem.List_ModellParameter(i).OptParameter = Me.mProblem.List_OptParameter(j).Bezeichnung Then
                     Me.Akt.ModPara(i) = Me.Akt.OptPara(j) * Me.mProblem.List_ModellParameter(i).Faktor
                     Exit For
                 End If
@@ -604,11 +604,11 @@ Public MustInherit Class Sim
 
             'Zeile einlesen und splitten
             Zeile = Zeilen(Me.mProblem.List_ModellParameter(i).ZeileNr)
-            If (Zeile.Length < Me.mProblem.List_ModellParameter(i).SpVon) Then
+            If Zeile.Length < Me.mProblem.List_ModellParameter(i).SpVon Then
                 Throw New Exception($"Unable to write model parameter '{Me.mProblem.List_ModellParameter(i).Bezeichnung}', there is not enough space at the given line and column!")
             End If
             StrLeft = Zeile.Substring(0, Me.mProblem.List_ModellParameter(i).SpVon - 1)
-            If (Zeile.Length > Me.mProblem.List_ModellParameter(i).SpBis) Then
+            If Zeile.Length > Me.mProblem.List_ModellParameter(i).SpBis Then
                 StrRight = Zeile.Substring(Me.mProblem.List_ModellParameter(i).SpBis)
             Else
                 StrRight = ""
@@ -619,7 +619,7 @@ Public MustInherit Class Sim
             'Auf ganze Zahl runden und zu String konvertieren
             WertStr = Convert.ToString(Convert.ToInt32(Me.Akt.ModPara(i), Provider.FortranProvider))
 
-            If (WertStr.Length > AnzZeichen) Then
+            If WertStr.Length > AnzZeichen Then
                 'Wert zu lang
                 Throw New Exception($"The whole number part of the model parameter '{Me.mProblem.List_ModellParameter(i).Bezeichnung}' ({WertStr}) is longer than the number of available spaces!")
             End If
@@ -657,7 +657,7 @@ Public MustInherit Class Sim
             StrWrite.Close()
         Next
 
-        If (Not WriteCheck) Then
+        If Not WriteCheck Then
             Throw New Exception("Es wurde kein Parameter geschrieben.")
         End If
 
@@ -832,7 +832,7 @@ Public MustInherit Class Sim
         Dim DirInfo, Dirs() As IO.DirectoryInfo
         Dim paths(), subpaths(), ext As String
 
-        If (rootdirectory.LastIndexOf("\") <> rootdirectory.Length - 1) Then
+        If rootdirectory.LastIndexOf("\") <> rootdirectory.Length - 1 Then
             rootdirectory &= "\"
         End If
 
@@ -844,10 +844,10 @@ Public MustInherit Class Sim
         files = DirInfo.GetFiles("*.*")
         For Each file As IO.FileInfo In files
             'Dateiendung bestimmen
-            If (file.Extension.Length > 0) Then
+            If file.Extension.Length > 0 Then
                 ext = file.Extension.Substring(1).ToUpper()
                 'Prüfen, ob es sich ume eine zu kopierende Datei handelt
-                If (Me.DatensatzDateiendungen.Contains(ext)) Then
+                If Me.DatensatzDateiendungen.Contains(ext) Then
                     'Relativen Pfad der Datei zu Array hinzufügen
                     ReDim Preserve paths(paths.Length)
                     paths(paths.Length - 1) = file.Name

@@ -39,7 +39,7 @@ Public Class Settings
             End Get
             Set(ByVal allow As Boolean)
                 Me.mMultithreadingAllowed = allow
-                If (allow) Then
+                If allow Then
                     Me.mMultithreadingAllowed = True
                     Me.UseMultithreading = True
                 Else

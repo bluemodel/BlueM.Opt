@@ -126,7 +126,7 @@ Public Class SensiPlotController
         For i = 0 To parameterCombinations.Count - 1
 
             'Stop?
-            If (Me.stopped) Then Exit Sub
+            If Me.stopped Then Exit Sub
 
             n = i + 1
             Log.AddMessage(Log.levels.info, $"Sensiplot simulation {n}:")
@@ -155,13 +155,13 @@ Public Class SensiPlotController
 
                     Select Case Me.myProblem.List_OptParameter(j).Beziehung
                         Case Relationship.smaller_than
-                            If (wert < ref) Then relationshipSatisfied = True
+                            If wert < ref Then relationshipSatisfied = True
                         Case Relationship.smaller_equal
-                            If (wert <= ref) Then relationshipSatisfied = True
+                            If wert <= ref Then relationshipSatisfied = True
                         Case Relationship.larger_than
-                            If (wert > ref) Then relationshipSatisfied = True
+                            If wert > ref Then relationshipSatisfied = True
                         Case Relationship.larger_equal
-                            If (wert >= ref) Then relationshipSatisfied = True
+                            If wert >= ref Then relationshipSatisfied = True
                     End Select
 
                     If Not relationshipSatisfied Then
@@ -203,8 +203,8 @@ Public Class SensiPlotController
                 'TODO: Verletzte Constraints bei SensiPlot kenntlich machen? (#173)
 
                 'Erfolgreich evaluiertes Individuum in Diagramm eintragen
-                If (isOK) Then
-                    If (NumParams = 1) Then
+                If isOK Then
+                    If NumParams = 1 Then
                         '1 Parameter, x is opt parameter, y is objective function
                         serie = Me.myHauptDiagramm.getSeriesPoint("SensiPlot", "Orange")
                         x = ind.OptParameter_RWerte(Me.mySettings.SensiPlot.Selected_OptParameters(0))
@@ -223,7 +223,7 @@ Public Class SensiPlotController
                     End If
 
                     'Simulationsergebnis in Wave laden
-                    If (Me.mySettings.SensiPlot.Show_Wave) Then
+                    If Me.mySettings.SensiPlot.Show_Wave Then
                         'SimReihe auslesen
                         SimReihe = Sim1.SimResult.Series(Me.myProblem.List_ObjectiveFunctions(Me.mySettings.SensiPlot.Selected_Objective).SimResultName)
                         'Lösungs-ID an Titel anhängen
@@ -242,7 +242,7 @@ Public Class SensiPlotController
         'Wave Diagramm anzeigen:
         'TODO: ggf. Referenzreihe der Objectivefunction anzeigen
         '-----------------------
-        If (Me.mySettings.SensiPlot.Show_Wave) Then
+        If Me.mySettings.SensiPlot.Show_Wave Then
             Wave1 = New Wave.Wave()
             For Each zre As Wave.TimeSeries In SimReihen
                 Wave1.Import_Series(zre)

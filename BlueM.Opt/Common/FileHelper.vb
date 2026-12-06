@@ -29,7 +29,7 @@ Public Module FileHelper
         Dim file As IO.FileInfo
 
         For Each file In fInfo
-            If (file.Attributes And IO.FileAttributes.ReadOnly) Then
+            If file.Attributes And IO.FileAttributes.ReadOnly Then
                 file.Attributes = IO.FileAttributes.Normal
             End If
         Next
@@ -39,7 +39,7 @@ Public Module FileHelper
         Dim dir As IO.DirectoryInfo
 
         For Each dir In dInfo
-            If (dir.Attributes And IO.FileAttributes.ReadOnly) Then
+            If dir.Attributes And IO.FileAttributes.ReadOnly Then
                 dir.Attributes = IO.FileAttributes.Normal
             End If
 

@@ -164,7 +164,7 @@ Public Class Individuum_MetaEvo
 
     'Status setzen
     Public Function set_status(ByVal status_input As String)
-        If (status_input.Contains("false")) Then
+        If status_input.Contains("false") Then
             'Dim stringarray As String(3)
             Me.status = "false"
             Try

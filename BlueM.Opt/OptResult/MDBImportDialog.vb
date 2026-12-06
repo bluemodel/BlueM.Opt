@@ -40,24 +40,24 @@ Public Class MDBImportDialog
         For Each feature As ObjectiveFunction In Me.mProblem.List_ObjectiveFunctions
             bezeichnung = feature.Description
             'Penalty-Funktionen mit Sternchen markieren
-            If (feature.isPrimObjective) Then bezeichnung &= " (*)"
+            If feature.isPrimObjective Then bezeichnung &= " (*)"
             Me.ListBox_ZieleX.Items.Add(bezeichnung)
             Me.ListBox_ZieleY.Items.Add(bezeichnung)
             Me.ListBox_ZieleZ.Items.Add(bezeichnung)
         Next
 
         'Bei weniger als 3 Zielen Z-Achse ausblenden
-        If (Me.mProblem.NumObjectives < 3) Then
+        If Me.mProblem.NumObjectives < 3 Then
             Me.ListBox_ZieleZ.Enabled = False
         End If
         'Bei weniger als 2 Zielen Y-Achse und SekPop-Optionen ausblenden
-        If (Me.mProblem.NumObjectives < 2) Then
+        If Me.mProblem.NumObjectives < 2 Then
             Me.ListBox_ZieleY.Enabled = False
             Me.GroupBox_SekPop.Enabled = False
         End If
 
         'SekPop Combobox
-        If (Me.mProblem.NumPrimObjective < 2) Then
+        If Me.mProblem.NumPrimObjective < 2 Then
             Me.ComboBox_SekPop.SelectedIndex = 1
         Else
             Me.ComboBox_SekPop.SelectedIndex = 0
@@ -67,9 +67,9 @@ Public Class MDBImportDialog
     'Überprüfung der Benutzereingabe
     '*******************************
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
-        If (Me.ListBox_ZieleY.Enabled) Then
+        If Me.ListBox_ZieleY.Enabled Then
             'Mindestens eine X- und Y-Achse ausgewählt?
-            If (Me.ListBox_ZieleX.SelectedIndex = -1 Or Me.ListBox_ZieleY.SelectedIndex = -1) Then
+            If Me.ListBox_ZieleX.SelectedIndex = -1 Or Me.ListBox_ZieleY.SelectedIndex = -1 Then
                 MsgBox("Please select at least one X and Y axis!", MsgBoxStyle.Exclamation)
                 Me.DialogResult = Windows.Forms.DialogResult.None
                 Exit Sub
@@ -77,11 +77,11 @@ Public Class MDBImportDialog
         End If
 
         'Unterschiedliche Achsen ausgewählt?
-        If (Me.ListBox_ZieleY.Enabled) Then
-            If (Me.ListBox_ZieleX.SelectedIndex = Me.ListBox_ZieleY.SelectedIndex Or
+        If Me.ListBox_ZieleY.Enabled Then
+            If Me.ListBox_ZieleX.SelectedIndex = Me.ListBox_ZieleY.SelectedIndex Or
                 (Not Me.ListBox_ZieleZ.SelectedIndex = -1 And
                     (Me.ListBox_ZieleX.SelectedIndex = Me.ListBox_ZieleZ.SelectedIndex Or
-                    Me.ListBox_ZieleY.SelectedIndex = Me.ListBox_ZieleZ.SelectedIndex))) Then
+                    Me.ListBox_ZieleY.SelectedIndex = Me.ListBox_ZieleZ.SelectedIndex)) Then
                 MsgBox("Please select different axes for each objective function!", MsgBoxStyle.Exclamation)
                 Me.DialogResult = Windows.Forms.DialogResult.None
                 Exit Sub

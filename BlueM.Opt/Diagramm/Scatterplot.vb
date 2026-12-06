@@ -77,7 +77,7 @@ Partial Public Class Scatterplot
         Dialog = New ScatterplotDialog(Me.mProblem, refResultExists)
         diagresult = Dialog.ShowDialog()
 
-        If (diagresult = DialogResult.OK) Then
+        If diagresult = DialogResult.OK Then
             'Einstellungen übernehmen
             Me.ShownSpace = Dialog.selectedSpace
             Me.selectedIndices = Dialog.selectedIndices
@@ -86,8 +86,8 @@ Partial Public Class Scatterplot
             Me.ShowStartValue = Dialog.ShowStartValue
             Me.ShowIstWerte = Dialog.ShowIstWerte
 
-            If (Me.ShowRefResult And Me.ShownSpace = Constants.SPACE.DecisionSpace) Then
-                If (Not Me.OptResultRef.holdsOptparameters) Then
+            If Me.ShowRefResult And Me.ShownSpace = Constants.SPACE.DecisionSpace Then
+                If Not Me.OptResultRef.holdsOptparameters Then
                     MsgBox("The comparison result was loaded without optimization parameters and can therefore not be displayed in the decision space!", MsgBoxStyle.Information, "Scatterplot matrix")
                     Me.ShowRefResult = False
                 End If
@@ -154,7 +154,7 @@ Partial Public Class Scatterplot
         For i = 0 To Me.dimension - 1
             min(i) = Double.MaxValue
             max(i) = Double.MinValue
-            If (Me.ShowSekPopOnly) Then
+            If Me.ShowSekPopOnly Then
                 'Nur Sekundäre Population
                 For Each ind In Me.OptResult.getSekPop()
                     min(i) = Math.Min(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, min(i))
@@ -169,7 +169,7 @@ Partial Public Class Scatterplot
             End If
 
             'Startwert
-            If (Me.ShowStartValue) Then
+            If Me.ShowStartValue Then
                 ind = Me.OptResult.getSolution(1)
                 min(i) = Math.Min(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, min(i))
                 max(i) = Math.Max(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, max(i))
@@ -177,14 +177,14 @@ Partial Public Class Scatterplot
 
             'IstWerte
             If Me.ShowIstWerte Then
-                If (Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).hasCurrentValue) Then
+                If Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).hasCurrentValue Then
                     min(i) = Math.Min(Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).CurrentValue * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, min(i))
                     max(i) = Math.Max(Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).CurrentValue * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, max(i))
                 End If
             End If
 
             'Vergleichsergebnis
-            If (Me.ShowRefResult) Then
+            If Me.ShowRefResult Then
                 For Each ind In Me.OptResultRef.getSekPop()
                     min(i) = Math.Min(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, min(i))
                     max(i) = Math.Max(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, max(i))
@@ -245,15 +245,15 @@ Partial Public Class Scatterplot
                     .Axes.Left.MaximumOffset = 2
 
                     'Beschriftungsformat
-                    If (max(i) >= 1000 Or min(i) <= -1000) Then .Axes.Bottom.Labels.ValueFormat = "0.##E0"
-                    If (max(j) >= 1000 Or min(j) <= -1000) Then .Axes.Left.Labels.ValueFormat = "0.##E0"
+                    If max(i) >= 1000 Or min(i) <= -1000 Then .Axes.Bottom.Labels.ValueFormat = "0.##E0"
+                    If max(j) >= 1000 Or min(j) <= -1000 Then .Axes.Left.Labels.ValueFormat = "0.##E0"
 
                     'Achsen nur an den Rändern anzeigen
                     '----------------------------------
                     'YAchsen
-                    If (i = 0) Then
+                    If i = 0 Then
                         'Achse standardmäßig anzeigen
-                    ElseIf (i = Me.dimension - 1) Then
+                    ElseIf i = Me.dimension - 1 Then
                         'Achse rechts anzeigen
                         .Axes.Left.OtherSide = True
                     Else
@@ -263,10 +263,10 @@ Partial Public Class Scatterplot
                         .Axes.Left.Labels.Font.Color = Color.Empty
                     End If
                     'XAchsen
-                    If (j = 0) Then
+                    If j = 0 Then
                         'Achse oben anzeigen
                         .Axes.Bottom.OtherSide = True
-                    ElseIf (j = Me.dimension - 1) Then
+                    ElseIf j = Me.dimension - 1 Then
                         'Achse standardmäßig anzeigen
                     Else
                         'Achse verstecken
@@ -277,10 +277,10 @@ Partial Public Class Scatterplot
 
                     'IstWerte eintragen
                     '==================
-                    If (Me.ShowIstWerte) Then
-                        If (i <> j And
+                    If Me.ShowIstWerte Then
+                        If i <> j And
                             (Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).hasCurrentValue Or
-                            Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).hasCurrentValue)) Then
+                            Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).hasCurrentValue) Then
 
                             'Shape formatieren
                             shape1 = New Steema.TeeChart.Styles.Shape(.Chart) With {
@@ -343,7 +343,7 @@ Partial Public Class Scatterplot
                         serie_inv = .getSeriesPoint($"{xAchse}, {yAchse} (invalid)", "Gray", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
                         For Each ind In Me.OptResult.Solutions
                             'Constraintverletzung prüfen
-                            If (ind.Is_Feasible) Then
+                            If ind.Is_Feasible Then
                                 'gültige Lösung Zeichnen
                                 serie.Add(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, ind.Objectives(Me.selectedIndices(j)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).Direction, ind.ID.ToString())
                             Else
@@ -368,7 +368,7 @@ Partial Public Class Scatterplot
 
                     'Startwert
                     '=========
-                    If (Me.ShowStartValue) Then
+                    If Me.ShowStartValue Then
                         serie = .getSeriesPoint("Start value", "Yellow", Steema.TeeChart.Styles.PointerStyles.Circle, 3)
                         ind = Me.OptResult.getSolution(1)
                         serie.Add(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, ind.Objectives(Me.selectedIndices(j)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).Direction, ind.ID.ToString())
@@ -377,7 +377,7 @@ Partial Public Class Scatterplot
 
                     'Vergleichsergebnis anzeigen
                     '===========================
-                    If (Me.ShowRefResult) Then
+                    If Me.ShowRefResult Then
                         serie = .getSeriesPoint($"{xAchse}, {yAchse} (comparison result)", "Blue", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
                         For Each ind In Me.OptResultRef.getSekPop()
                             serie.Add(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, ind.Objectives(Me.selectedIndices(j)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).Direction, ind.ID & " (comparison result)")
@@ -386,7 +386,7 @@ Partial Public Class Scatterplot
 
                     'Diagramme auf der Diagonalen ausblenden
                     '=======================================
-                    If (i = j) Then
+                    If i = j Then
                         'Hintergrund grau anzeigen
                         .Panel.Brush.Color = Color.FromArgb(241, 241, 241)
                         'MarksTips entfernen
@@ -552,9 +552,9 @@ Partial Public Class Scatterplot
                     'Achsen nur an den Rändern anzeigen
                     '----------------------------------
                     'YAchsen
-                    If (i = 0) Then
+                    If i = 0 Then
                         'Achse standardmäßig anzeigen
-                    ElseIf (i = Me.dimension - 1) Then
+                    ElseIf i = Me.dimension - 1 Then
                         'Achse rechts anzeigen
                         .Axes.Left.OtherSide = True
                     Else
@@ -564,10 +564,10 @@ Partial Public Class Scatterplot
                         .Axes.Left.Labels.Font.Color = Color.Empty
                     End If
                     'XAchsen
-                    If (j = 0) Then
+                    If j = 0 Then
                         'Achse oben anzeigen
                         .Axes.Bottom.OtherSide = True
-                    ElseIf (j = dimension - 1) Then
+                    ElseIf j = dimension - 1 Then
                         'Achse standardmäßig anzeigen
                     Else
                         'Achse verstecken
@@ -596,7 +596,7 @@ Partial Public Class Scatterplot
                         serie_inv = .getSeriesPoint($"{xAchse}, {yAchse} (invalid)", "Gray", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
                         For Each ind As Individuum In Me.OptResult.Solutions
                             'Constraintverletzung prüfen
-                            If (ind.Is_Feasible) Then
+                            If ind.Is_Feasible Then
                                 'gültige Lösung Zeichnen
                                 serie.Add(ind.OptParameter_RWerte(Me.selectedIndices(i)), ind.OptParameter_RWerte(Me.selectedIndices(j)), ind.ID.ToString())
                             Else
@@ -621,7 +621,7 @@ Partial Public Class Scatterplot
 
                     'Vergleichsergebnis anzeigen
                     '===========================
-                    If (Me.ShowRefResult) Then
+                    If Me.ShowRefResult Then
                         serie = .getSeriesPoint($"{xAchse}, {yAchse} (comparison result)", "Blue", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
                         For Each ind As Individuum In Me.OptResultRef.getSekPop()
                             serie.Add(ind.OptParameter_RWerte(Me.selectedIndices(i)), ind.OptParameter_RWerte(Me.selectedIndices(j)), ind.ID & " (comparison result)")
@@ -630,14 +630,14 @@ Partial Public Class Scatterplot
 
                     'Startwerte der Parameter eintragen
                     '==================================
-                    If (Me.ShowStartValue) Then
+                    If Me.ShowStartValue Then
                         serie = .getSeriesPoint("Start value", "Yellow", Steema.TeeChart.Styles.PointerStyles.Circle, 3)
                         serie.Add(Me.mProblem.List_OptParameter(Me.selectedIndices(i)).StartWert, Me.mProblem.List_OptParameter(Me.selectedIndices(j)).StartWert, "Start value")
                     End If
 
                     'Diagramme auf der Diagonalen ausblenden
                     '=======================================
-                    If (i = j) Then
+                    If i = j Then
                         'Hintergrund grau anzeigen
                         .Panel.Brush.Color = Color.FromArgb(241, 241, 241)
                         'MarksTips entfernen
@@ -736,7 +736,7 @@ Partial Public Class Scatterplot
             '------------
             ind = Me.OptResult.getSolution(indID_clicked)
 
-            If (ind.ID = indID_clicked) Then
+            If ind.ID = indID_clicked Then
 
                 'Lösung auswählen (wird von Form1.selectSolution() verarbeitet)
                 RaiseEvent pointSelected(ind)

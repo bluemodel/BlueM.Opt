@@ -93,7 +93,7 @@ Public Class EVO_Einstellungen
 
         'PES
         '---
-        If (Not IsNothing(Me.mSettings.PES)) Then
+        If Not IsNothing(Me.mSettings.PES) Then
             Me.BindingSource_PES.Clear()
             Me.BindingSource_PES.Add(Me.mSettings.PES)
 
@@ -109,33 +109,33 @@ Public Class EVO_Einstellungen
 
         'HookeJeeves
         '-----------
-        If (Not IsNothing(Me.mSettings.HookeJeeves)) Then
+        If Not IsNothing(Me.mSettings.HookeJeeves) Then
             Me.BindingSource_HookeJeeves.Clear()
             Me.BindingSource_HookeJeeves.Add(Me.mSettings.HookeJeeves)
         End If
 
         'MetaEvo
         '-------
-        If (Not IsNothing(Me.mSettings.MetaEvo)) Then
+        If Not IsNothing(Me.mSettings.MetaEvo) Then
             Me.BindingSource_MetaEvo.Clear()
             Me.BindingSource_MetaEvo.Add(Me.mSettings.MetaEvo)
         End If
 
         'DDS
         '---
-        If (Not IsNothing(Me.mSettings.DDS)) Then
+        If Not IsNothing(Me.mSettings.DDS) Then
             Me.BindingSource_DDS.Clear()
             Me.BindingSource_DDS.Add(Me.mSettings.DDS)
         End If
 
         'SensiPlot
-        If (Not IsNothing(Me.mSettings.SensiPlot)) Then
+        If Not IsNothing(Me.mSettings.SensiPlot) Then
             Me.BindingSource_Sensiplot.Clear()
             Me.BindingSource_Sensiplot.Add(Me.mSettings.SensiPlot)
         End If
 
         'TSP
-        If (Not IsNothing(Me.mSettings.TSP)) Then
+        If Not IsNothing(Me.mSettings.TSP) Then
             Me.BindingSource_TSP.Clear()
             Me.BindingSource_TSP.Add(Me.mSettings.TSP)
         End If
@@ -233,7 +233,7 @@ Public Class EVO_Einstellungen
         Me.TabControl1.TabPages.Add(Me.TabPage_General)
 
         'Wenn Problem bereits bekannt:
-        If (Not IsNothing(Me.mProblem)) Then
+        If Not IsNothing(Me.mProblem) Then
 
             'Je nach Methode TabPages anzeigen
             Select Case Me.mProblem.Method
@@ -285,12 +285,12 @@ Public Class EVO_Einstellungen
         SensiPlot_RadioButton_ModeRandom.CheckedChanged,
         SensiPlot_RadioButton_ModeLatinHypercube.CheckedChanged
 
-        If (Me.isInitializing) Then Exit Sub
+        If Me.isInitializing Then Exit Sub
 
         Dim i As Integer
 
         'Mindestens 1 OptParameter
-        If (Me.SensiPlot_ListBox_OptParameter.SelectedIndices.Count = 0) Then
+        If Me.SensiPlot_ListBox_OptParameter.SelectedIndices.Count = 0 Then
             MsgBox("Please select at least one optimization parameter!", MsgBoxStyle.Exclamation)
             Exit Sub
         End If

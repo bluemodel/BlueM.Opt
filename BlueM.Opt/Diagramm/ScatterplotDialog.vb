@@ -26,7 +26,7 @@ Public Class ScatterplotDialog
 
     Public ReadOnly Property selectedSpace() As Constants.SPACE
         Get
-            If (Me.RadioButton_SolutionSpace.Checked) Then
+            If Me.RadioButton_SolutionSpace.Checked Then
                 Return Constants.SPACE.SolutionSpace
             Else
                 Return Constants.SPACE.DecisionSpace
@@ -65,7 +65,7 @@ Public Class ScatterplotDialog
 
     Public ReadOnly Property ShowRefResult() As Boolean
         Get
-            If (Me.CheckBox_showRef.Enabled) Then
+            If Me.CheckBox_showRef.Enabled Then
                 Return Me.CheckBox_showRef.Checked
             Else
                 Return False
@@ -93,7 +93,7 @@ Public Class ScatterplotDialog
     Private Sub ScatterplotDialog_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
 
         'Option für Referenz-Ergebnis ggf. ausblenden
-        If (Not Me.RefResultExists) Then
+        If Not Me.RefResultExists Then
             Me.CheckBox_showRef.Enabled = False
         End If
 
@@ -121,7 +121,7 @@ Public Class ScatterplotDialog
 
     Private Sub selectedSpace_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles RadioButton_SolutionSpace.CheckedChanged, RadioButton_DecisionSpace.CheckedChanged
 
-        If (Me.isInitializing) Then
+        If Me.isInitializing Then
             Exit Sub
         End If
 
@@ -136,7 +136,7 @@ Public Class ScatterplotDialog
                 For Each feature As ObjectiveFunction In Me.mProblem.List_ObjectiveFunctions
                     bezeichnung = feature.Description
                     'Penalty-Functions mit Sternchen markieren
-                    If (feature.isPrimObjective) Then bezeichnung &= " (*)"
+                    If feature.isPrimObjective Then bezeichnung &= " (*)"
                     Me.CheckedListBox_Auswahl.Items.Add(bezeichnung)
                 Next
 
@@ -153,7 +153,7 @@ Public Class ScatterplotDialog
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Button_OK.Click
         'Mindestens 2 Variablen müssen ausgewählt sein
-        If (Me.CheckedListBox_Auswahl.CheckedIndices.Count < 2) Then
+        If Me.CheckedListBox_Auswahl.CheckedIndices.Count < 2 Then
             MsgBox("Bitte mindestens 2 Variablen auswählen!", MsgBoxStyle.Exclamation)
             Me.DialogResult = Windows.Forms.DialogResult.None
             Exit Sub

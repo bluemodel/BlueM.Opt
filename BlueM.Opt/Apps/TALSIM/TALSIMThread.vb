@@ -58,7 +58,7 @@ Public Class TalsimThread
             'write the path to the dataset and the dataset name into a new run file
             'this is done for every simulation because otherwise we would have to keep track of runfiles and thread IDs separately
             Dim runfile As String = IO.Path.Combine(IO.Path.GetDirectoryName(exe_path), "talsim.run")
-            If (Not IO.File.Exists(runfile)) Then
+            If Not IO.File.Exists(runfile) Then
                 Throw New Exception(runfile & " not found!")
             End If
             Dim line As String

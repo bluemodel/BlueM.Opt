@@ -45,7 +45,7 @@ Public Class Settings_PES
         End Get
         Set(ByVal value As EVO_MODE)
             _OptModus = value
-            'Neuen Standardwert für PopPenalty setzen
+            'Neuen Standardwert fÃ¼r PopPenalty setzen
             Select Case _OptModus
                 Case EVO_MODE.Single_Objective
                     Me.Pop.PopPenalty = EVO_POP_PENALTY.Average
@@ -159,7 +159,7 @@ Public Class Settings_PES
     End Property
 
     ''' <summary>
-    ''' Vor der eigentlichen Auswahl eines Elter wird zunächst nach der besseren Diversität geschaut
+    ''' Vor der eigentlichen Auswahl eines Elter wird zunÃ¤chst nach der besseren DiversitÃ¤t geschaut
     ''' </summary>
     Public Property Is_DiversityTournament() As Boolean
         Get
@@ -239,16 +239,16 @@ Public Class Settings_PES
         Private _N_MaxMembers As Integer
 
         ''' <summary>
-        ''' Austausch zwischen Population und Sekundärer Population?
+        ''' Austausch zwischen Population und SekundÃ¤rer Population?
         ''' </summary>
         Public ReadOnly Property Is_Interact() As Boolean
             Get
-                Return (Me._N_Interact > 0)
+                Return Me._N_Interact > 0
             End Get
         End Property
 
         ''' <summary>
-        ''' Alle wieviel Generationen soll die aktuelle Population mit Mitgliedern der sekundären Population aufgefüllt werden
+        ''' Alle wieviel Generationen soll die aktuelle Population mit Mitgliedern der sekundÃ¤ren Population aufgefÃ¼llt werden
         ''' </summary>
         Public Property N_Interact() As Integer
             Get
@@ -272,7 +272,7 @@ Public Class Settings_PES
         End Property
 
         ''' <summary>
-        ''' Maximale Anzahl Mitglieder der Sekundärpopulation
+        ''' Maximale Anzahl Mitglieder der SekundÃ¤rpopulation
         ''' </summary>
         Public Property N_MaxMembers() As Integer
             Get
@@ -305,7 +305,7 @@ Public Class Settings_PES
             Set(ByVal value As Boolean)
                 _Is_POPUL = value
                 'Standardwerte setzen
-                If (_Is_POPUL) Then
+                If _Is_POPUL Then
                     Me.N_Runden = 10
                     Me.N_Popul = 3
                     Me.N_PopEltern = 2
@@ -378,7 +378,7 @@ Public Class Settings_PES
         End Property
 
         ''' <summary>
-        ''' Art der Beurteilung der Populationsgüte (Multiobjective)
+        ''' Art der Beurteilung der PopulationsgÃ¼te (Multiobjective)
         ''' </summary>
         Public Property PopPenalty() As EVO_POP_PENALTY
             Get
@@ -474,19 +474,19 @@ Public Class Settings_PES
 
     Public ReadOnly Property StrategieEnabled() As Boolean
         Get
-            Return (Me.OptModus = EVO_MODE.Single_Objective)
+            Return Me.OptModus = EVO_MODE.Single_Objective
         End Get
     End Property
 
     Public ReadOnly Property SekPopEnabled() As Boolean
         Get
-            Return (Me.OptModus = EVO_MODE.Multi_Objective)
+            Return Me.OptModus = EVO_MODE.Multi_Objective
         End Get
     End Property
 
     Public ReadOnly Property PopulEnabled() As Boolean
         Get
-            If (Me.OptModus = EVO_MODE.Single_Objective) Then
+            If Me.OptModus = EVO_MODE.Single_Objective Then
                 Return True
             Else
                 Return False
@@ -502,7 +502,7 @@ Public Class Settings_PES
                 Case EVO_MODE.Single_Objective
                     Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average, EVO_POP_PENALTY.Worst}
                 Case EVO_MODE.Multi_Objective
-                    'TODO: Popgüte bei MultiObjective überflüssig? (#183)
+                    'TODO: PopgÃ¼te bei MultiObjective Ã¼berflÃ¼ssig? (#183)
                     Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Crowding, EVO_POP_PENALTY.Span}
             End Select
             Return Items

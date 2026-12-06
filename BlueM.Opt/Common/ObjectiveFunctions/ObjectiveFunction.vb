@@ -111,7 +111,7 @@ Public MustInherit Class ObjectiveFunction
     ''' </summary>
     Public ReadOnly Property isGroupLeader() As Boolean
         Get
-            If (Me.GetObjType = ObjectiveType.Aggregate) Then
+            If Me.GetObjType = ObjectiveType.Aggregate Then
                 Return True
             End If
             Return False
@@ -178,7 +178,7 @@ Public MustInherit Class ObjectiveFunction
         Dim i As Integer
 
         'Kontrolle (#151)
-        If (RefSeries.Length <> SimSeries.Length) Then
+        If RefSeries.Length <> SimSeries.Length Then
             Throw New Exception($"The series '{SimSeries.Title}' and '{RefSeries.Title}' are not compatible! Different length/timestep? (see #151)")
         End If
 
@@ -252,7 +252,7 @@ Public MustInherit Class ObjectiveFunction
                 '------------------------------------------------------------------------
                 Dim nUnter As Integer = 0
                 For i = 0 To SimSeries.Length - 1
-                    If (SimSeries.Values(i) < RefSeries.Values(i)) Then
+                    If SimSeries.Values(i) < RefSeries.Values(i) Then
                         nUnter += 1
                     End If
                 Next
@@ -263,7 +263,7 @@ Public MustInherit Class ObjectiveFunction
                 '--------------------------------------------
                 Dim sUnter As Double = 0
                 For i = 0 To SimSeries.Length - 1
-                    If (SimSeries.Values(i) < RefSeries.Values(i)) Then
+                    If SimSeries.Values(i) < RefSeries.Values(i) Then
                         sUnter += RefSeries.Values(i) - SimSeries.Values(i)
                     End If
                 Next
@@ -274,7 +274,7 @@ Public MustInherit Class ObjectiveFunction
                 '---------------------------------------------------------------------------
                 Dim nUeber As Integer = 0
                 For i = 0 To SimSeries.Length - 1
-                    If (SimSeries.Values(i) > RefSeries.Values(i)) Then
+                    If SimSeries.Values(i) > RefSeries.Values(i) Then
                         nUeber += 1
                     End If
                 Next
@@ -285,7 +285,7 @@ Public MustInherit Class ObjectiveFunction
                 '-----------------------------------------------
                 Dim sUeber As Double = 0
                 For i = 0 To SimSeries.Length - 1
-                    If (SimSeries.Values(i) > RefSeries.Values(i)) Then
+                    If SimSeries.Values(i) > RefSeries.Values(i) Then
                         sUeber += SimSeries.Values(i) - RefSeries.Values(i)
                     End If
                 Next
@@ -380,7 +380,7 @@ Public MustInherit Class ObjectiveFunction
                 corr = covar / (std_sim * std_obs) 'correlation coefficient
 
                 Dim biasratio As Double = avg_sim / avg_obs
-                Dim variabilityratio As Double = (std_sim / avg_sim) / (std_obs / avg_obs)
+                Dim variabilityratio As Double = std_sim / avg_sim / (std_obs / avg_obs)
                 objectiveValue = 1 - Math.Sqrt((corr - 1) ^ 2 + (biasratio - 1) ^ 2 + (variabilityratio - 1) ^ 2)
 
             Case Else

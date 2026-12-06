@@ -123,13 +123,13 @@ Public Class NDND
         Dim f1 As Double = 1 - Math.Exp((-4) * x) * Math.Pow(Math.Sin(5 * Math.PI * x), 4)
 
         Dim g, h As Double
-        If (y > 0 And y < 0.4) Then
+        If y > 0 And y < 0.4 Then
             g = 4 - 3 * Math.Exp(-2500 * (y - 0.2) * (y - 0.2))
         Else
             g = 4 - 3 * Math.Exp(-25 * (y - 0.7) * (y - 0.7))
         End If
         Dim a As Double = 4
-        If (f1 < g) Then
+        If f1 < g Then
             h = 1 - Math.Pow(f1 / g, a)
         Else
             h = 0

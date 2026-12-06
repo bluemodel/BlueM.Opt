@@ -130,10 +130,10 @@ Public Class HJController
         QBest(0) = 1.79E+308
         k = 0
 
-        Do While (HookJeeves.AktuelleSchrittweite > HookJeeves.MinimaleSchrittweite)
+        Do While HookJeeves.AktuelleSchrittweite > HookJeeves.MinimaleSchrittweite
 
             'Stop?
-            If (Me.stopped) Then Exit Sub
+            If Me.stopped Then Exit Sub
 
             Iterationen += 1
             durchlauf += 1
@@ -150,7 +150,7 @@ Public Class HJController
 
             'Evaluierung
             '-----------
-            If (Me.myAppType = ApplicationTypes.Sim) Then
+            If Me.myAppType = ApplicationTypes.Sim Then
 
                 'Evaluierung Sim
                 SIM_Eval_is_OK = Me.Sim1.Evaluate(ind)
@@ -176,7 +176,7 @@ Public Class HJController
             For j = 0 To HookJeeves.AnzahlParameter - 1
 
                 'Stop?
-                If (Me.stopped) Then Exit Sub
+                If Me.stopped Then Exit Sub
 
                 aktuellePara = HookJeeves.Tastschritt(j, HookeAndJeeves.TastschrittRichtung.Vorwärts)
 
@@ -196,7 +196,7 @@ Public Class HJController
 
                 'Evaluierung
                 '-----------
-                If (Me.myAppType = ApplicationTypes.Sim) Then
+                If Me.myAppType = ApplicationTypes.Sim Then
 
                     'Evaluierung Sim
                     SIM_Eval_is_OK = Me.Sim1.Evaluate(ind)
@@ -214,7 +214,7 @@ Public Class HJController
                 End If
                 Call Windows.Forms.Application.DoEvents()
 
-                If (ind.PrimObjectives(0) >= QNBest(0)) Then
+                If ind.PrimObjectives(0) >= QNBest(0) Then
 
                     aktuellePara = HookJeeves.Tastschritt(j, HookeAndJeeves.TastschrittRichtung.Rückwärts)
 
@@ -234,7 +234,7 @@ Public Class HJController
 
                     'Evaluierung
                     '-----------
-                    If (Me.myAppType = ApplicationTypes.Sim) Then
+                    If Me.myAppType = ApplicationTypes.Sim Then
 
                         'Evaluierung Sim
                         SIM_Eval_is_OK = Me.Sim1.Evaluate(ind)
@@ -253,7 +253,7 @@ Public Class HJController
                     End If
                     Call Windows.Forms.Application.DoEvents()
 
-                    If (ind.PrimObjectives(0) >= QNBest(0)) Then
+                    If ind.PrimObjectives(0) >= QNBest(0) Then
                         aktuellePara = HookJeeves.TastschrittResetParameter(j)
                     Else
                         Call ind.PrimObjectives.CopyTo(QNBest, 0)
@@ -269,10 +269,10 @@ Public Class HJController
             'Monitor
             Log.AddMessage(Log.levels.info, "Tastschritte gesamt: " & Tastschritte_gesamt.ToString())
             Log.AddMessage(Log.levels.info, "Tastschritte aktuell: " & Tastschritte_aktuell.ToString())
-            Log.AddMessage(Log.levels.info, "Tastschritte mittel: " & Math.Round((Tastschritte_gesamt / Iterationen), 2).ToString())
+            Log.AddMessage(Log.levels.info, "Tastschritte mittel: " & Math.Round(Tastschritte_gesamt / Iterationen, 2).ToString())
 
             'Extrapolationsschritt
-            If (QNBest(0) < QBest(0)) Then
+            If QNBest(0) < QBest(0) Then
 
                 'Best-Lösung im TeeChart einzeichnen
                 '-----------------------------------

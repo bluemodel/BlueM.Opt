@@ -94,7 +94,7 @@ Public Class Talsim
         'attempt to get exe_path from UserSettings
         exe_path = My.Settings.TALSIM_path
 
-        If (Not IO.File.Exists(exe_path)) Then
+        If Not IO.File.Exists(exe_path) Then
             'use default location instead
             exe_path = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "TALSIM\talsimw64.exe")
             If My.Settings.TALSIM_path.Trim() <> "" Then
@@ -102,7 +102,7 @@ Public Class Talsim
             End If
         End If
 
-        If (Not IO.File.Exists(exe_path)) Then
+        If Not IO.File.Exists(exe_path) Then
             Throw New Exception(exe_path & " not found!")
         End If
 
@@ -288,7 +288,7 @@ Public Class Talsim
             'write the path to the dataset and the dataset name into a new run file
             'this is done for every simulation because the workdir may change
             Dim runfile As String = IO.Path.Combine(IO.Path.GetDirectoryName(exe_path), "talsim.run")
-            If (Not IO.File.Exists(runfile)) Then
+            If Not IO.File.Exists(runfile) Then
                 Throw New Exception(runfile & " not found!")
             End If
             Dim line As String

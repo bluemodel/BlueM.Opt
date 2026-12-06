@@ -146,7 +146,7 @@ Public Class Sinus
         ReDim array_y(Me.mAnzOptPara - 1)
         For i = 0 To Me.mAnzOptPara - 1
             array_x(i) = Math.Round(i * Unterteilung_X, 2)
-            array_y(i) = (-1 + ind.OptParameter(i).Xn * 2)
+            array_y(i) = -1 + ind.OptParameter(i).Xn * 2
         Next i
 
         Dim serie = Diag.getSeriesPoint("Population " & ipop + 1)

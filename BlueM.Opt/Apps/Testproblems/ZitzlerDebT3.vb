@@ -126,7 +126,7 @@ Public Class ZitzlerDebT3
             f2 = f2 + ind.OptParameter(i).Xn
         Next i
         f2 = 1 + 9 / (Me.mAnzOptPara - 1) * f2
-        f2 = f2 * (1 - Math.Sqrt(f1 / f2) - (f1 / f2) * Math.Sin(10 * Math.PI * f1))
+        f2 = f2 * (1 - Math.Sqrt(f1 / f2) - f1 / f2 * Math.Sin(10 * Math.PI * f1))
         ind.Objectives(0) = f1
         ind.Objectives(1) = f2
 

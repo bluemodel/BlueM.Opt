@@ -90,7 +90,7 @@ Public Class Hauptdiagramm
 
             'Bei mehr als 2 Achsen 3D-Diagramm
             '---------------------------------
-            If (Achsen.Count > 2) Then
+            If Achsen.Count > 2 Then
 
                 .is3D = True
 
@@ -148,14 +148,14 @@ Public Class Hauptdiagramm
         Dim serie As Steema.TeeChart.Styles.Series
 
         'Ungültige Individuen immer Grau anzeigen!
-        If (Not ind.Is_Feasible) Then
+        If Not ind.Is_Feasible Then
             Farbe = Color.Gray
         End If
 
-        If (Me.mProblem.NumPrimObjective = 1) Then
+        If Me.mProblem.NumPrimObjective = 1 Then
             'SingleObjective
             'xxxxxxxxxxxxxxx
-            If (Not ind.Is_Feasible) Then
+            If Not ind.Is_Feasible Then
                 serie = Me.getSeriesPoint($"Population {pop + 1} (invalid)", "Gray", , , ColEach)
             Else
                 serie = Me.getSeriesPoint($"Population {pop + 1}", , , , ColEach)
@@ -169,10 +169,10 @@ Public Class Hauptdiagramm
         Else
             'MultiObjective
             'xxxxxxxxxxxxxx
-            If (Me.mProblem.NumPrimObjective = 2) Then
+            If Me.mProblem.NumPrimObjective = 2 Then
                 '2D-Diagramm
                 '------------------------------------------------------------------------
-                If (Not ind.Is_Feasible) Then
+                If Not ind.Is_Feasible Then
                     serie = Me.getSeriesPoint("Population (invalid)", "Gray", , , ColEach)
                 Else
                     serie = Me.getSeriesPoint("Population", "Orange", , , ColEach)
@@ -183,7 +183,7 @@ Public Class Hauptdiagramm
                 '3D-Diagramm (Es werden die ersten drei Zielfunktionswerte eingezeichnet)
                 '------------------------------------------------------------------------
                 Dim serie3D As Steema.TeeChart.Styles.Points3D
-                If (Not ind.Is_Feasible) Then
+                If Not ind.Is_Feasible Then
                     serie3D = Me.getSeries3DPoint("Population" & " (invalid)", "Gray", , , ColEach)
                 Else
                     serie3D = Me.getSeries3DPoint("Population", "Orange", , , ColEach)
@@ -203,14 +203,14 @@ Public Class Hauptdiagramm
         Dim serie As Steema.TeeChart.Styles.Series
 
         'Ungültige Individuen immer Grau anzeigen!
-        If (Not ind.Is_Feasible) Then
+        If Not ind.Is_Feasible Then
             farbe = "Gray"
         Else
             'ansonsten Gelb
             farbe = "Yellow"
         End If
 
-        If (Me.mProblem.NumPrimObjective = 1) Then
+        If Me.mProblem.NumPrimObjective = 1 Then
             'SingleObjective
             'xxxxxxxxxxxxxxx
             serie = Me.getSeriesPoint("Start value", farbe, Steema.TeeChart.Styles.PointerStyles.Circle, 4)
@@ -218,7 +218,7 @@ Public Class Hauptdiagramm
         Else
             'MultiObjective
             'xxxxxxxxxxxxxx
-            If (Me.mProblem.NumPrimObjective = 2) Then
+            If Me.mProblem.NumPrimObjective = 2 Then
                 '2D-Diagramm
                 '------------------------------------------------------------------------
                 serie = Me.getSeriesPoint("Start value", farbe, Steema.TeeChart.Styles.PointerStyles.Circle, 4)
@@ -246,7 +246,7 @@ Public Class Hauptdiagramm
         'Population in Array von Penalties transformieren
         values = Individuum.Get_All_Penalty_of_Array(pop)
 
-        If (Me.mProblem.NumPrimObjective = 2) Then
+        If Me.mProblem.NumPrimObjective = 2 Then
             '2 Zielfunktionen
             '----------------------------------------------------------------
             serie = Me.getSeriesPoint("Secondary population", "Green")
@@ -262,7 +262,7 @@ Public Class Hauptdiagramm
 
             Next i
 
-        ElseIf (Me.mProblem.NumPrimObjective >= 3) Then
+        ElseIf Me.mProblem.NumPrimObjective >= 3 Then
             '3 oder mehr Zielfunktionen (es werden die ersten drei angezeigt)
             '----------------------------------------------------------------
             serie3D = Me.getSeries3DPoint("Secondary population", "Green")
@@ -286,7 +286,7 @@ Public Class Hauptdiagramm
 
         Dim serie As Steema.TeeChart.Styles.Series
 
-        If (Me.mProblem.NumPrimObjective = 1) Then
+        If Me.mProblem.NumPrimObjective = 1 Then
             'SingleObjective
             'xxxxxxxxxxxxxxx
             serie = Me.getSeriesPoint($"Population {pop + 1} (invalid)", "Gray")
@@ -296,7 +296,7 @@ Public Class Hauptdiagramm
         Else
             'MultiObjective
             'xxxxxxxxxxxxxx
-            If (Me.mProblem.NumPrimObjective = 2) Then
+            If Me.mProblem.NumPrimObjective = 2 Then
                 '2D-Diagramm
                 '------------------------------------------------------------------------
                 serie = Me.getSeriesPoint("Population (invalid)", "Gray")
@@ -328,8 +328,8 @@ Public Class Hauptdiagramm
         Dim colorline1 As Steema.TeeChart.Tools.ColorLine
 
         'X-Achse:
-        If (Me.ZielIndexX <> -1) Then
-            If (Me.mProblem.List_ObjectiveFunctions(Me.ZielIndexX).hasCurrentValue) Then
+        If Me.ZielIndexX <> -1 Then
+            If Me.mProblem.List_ObjectiveFunctions(Me.ZielIndexX).hasCurrentValue Then
                 colorline1 = New Steema.TeeChart.Tools.ColorLine(Me.Chart)
                 colorline1.Pen.Color = Color.Red
                 colorline1.AllowDrag = False
@@ -340,8 +340,8 @@ Public Class Hauptdiagramm
         End If
 
         'Y-Achse:
-        If (Me.ZielIndexY <> -1) Then
-            If (Me.mProblem.List_ObjectiveFunctions(Me.ZielIndexY).hasCurrentValue) Then
+        If Me.ZielIndexY <> -1 Then
+            If Me.mProblem.List_ObjectiveFunctions(Me.ZielIndexY).hasCurrentValue Then
                 colorline1 = New Steema.TeeChart.Tools.ColorLine(Me.Chart)
                 colorline1.Pen.Color = Color.Red
                 colorline1.AllowDrag = False
@@ -352,8 +352,8 @@ Public Class Hauptdiagramm
         End If
 
         'Z-Achse:
-        If (Me.ZielIndexZ <> -1) Then
-            If (Me.mProblem.List_ObjectiveFunctions(Me.ZielIndexZ).hasCurrentValue) Then
+        If Me.ZielIndexZ <> -1 Then
+            If Me.mProblem.List_ObjectiveFunctions(Me.ZielIndexZ).hasCurrentValue Then
                 'TODO: ColorLine auf Depth-Axis geht nicht! (#203)
                 MsgBox($"The current value on the Z-axis ({Me.mProblem.List_ObjectiveFunctions(Me.ZielIndexZ).Description}) can not be displayed (see #203)", MsgBoxStyle.Information)
                 'colorline1 = New Steema.TeeChart.Tools.ColorLine(Me.Chart)
@@ -431,7 +431,7 @@ Public Class Hauptdiagramm
     '***************************************
     Public Sub LöscheAusgewählteLösungen()
 
-        If (Not Me.is3D) Then
+        If Not Me.is3D Then
             '2D-Diagramm
             '-----------
             Dim serie As Steema.TeeChart.Styles.Series

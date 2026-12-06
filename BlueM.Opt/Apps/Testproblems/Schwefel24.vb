@@ -78,7 +78,7 @@ Public Class Schwefel24
         Next i
         Ausgangswert = 0
         For i = 1 To Me.mAnzOptPara
-            Ausgangswert += ((X(1) - X(i) ^ 2) ^ 2 + (X(i) - 1) ^ 2)
+            Ausgangswert += (X(1) - X(i) ^ 2) ^ 2 + (X(i) - 1) ^ 2
         Next i
 
         'Achsen
@@ -123,7 +123,7 @@ Public Class Schwefel24
         Next i
         ind.Objectives(0) = 0
         For i = 0 To Me.mAnzOptPara - 1
-            ind.Objectives(0) += ((x_arr(0) - x_arr(i) ^ 2) ^ 2 + (x_arr(i) - 1) ^ 2)
+            ind.Objectives(0) += (x_arr(0) - x_arr(i) ^ 2) ^ 2 + (x_arr(i) - 1) ^ 2
         Next i
 
     End Sub

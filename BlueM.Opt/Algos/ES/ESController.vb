@@ -189,7 +189,7 @@ Public Class ESController
                     For i_Nachf = 0 To Me.mySettings.PES.N_Nachf - 1
 
                         'Stop?
-                        If (Me.stopped) Then Exit Sub
+                        If Me.stopped Then Exit Sub
 
                         durchlauf += 1
 
@@ -199,7 +199,7 @@ Public Class ESController
                         'Neue Parameter holen
                         Call PES_getNewParameters(inds(i_Nachf))
 
-                        If (myAppType = ApplicationTypes.Testproblems) Then
+                        If myAppType = ApplicationTypes.Testproblems Then
 
                             'Testprobleme immer direkt auswerten
                             '===================================
@@ -211,7 +211,7 @@ Public Class ESController
                             'Evaluierung verarbeiten
                             Call Me.processIndividuum_PES(inds(i_Nachf), i_Nachf)
 
-                        ElseIf (Not Me.mySettings.General.UseMultithreading) Then
+                        ElseIf Not Me.mySettings.General.UseMultithreading Then
 
                             'Simulationsanwendungen ohne Multithreading
                             'auch sofort auswerten
@@ -220,11 +220,11 @@ Public Class ESController
                             isOK(i_Nachf) = Sim1.Evaluate(inds(i_Nachf), True)
 
                             'Stop?
-                            If (Me.stopped) Then Exit Sub
+                            If Me.stopped Then Exit Sub
 
                             'Evaluierungsfehler behandeln
                             '----------------------------
-                            If (Not isOK(i_Nachf)) Then
+                            If Not isOK(i_Nachf) Then
 
                                 Log.AddMessage(Log.levels.warning, $"Evaluation of child {i_Nachf} was unsuccessful, a new parameter set will be generated and evaluated...")
 
@@ -233,7 +233,7 @@ Public Class ESController
                                 Do
                                     'Abbruchkriterium
                                     n_Tries += 1
-                                    If (n_Tries > 10) Then
+                                    If n_Tries > 10 Then
                                         Throw New Exception("Unable to generate a valid dataset after 10 tries!")
                                     End If
 
@@ -243,7 +243,7 @@ Public Class ESController
                                     'Neu evaluieren
                                     isOK(i_Nachf) = Sim1.Evaluate(inds(i_Nachf), True)
 
-                                Loop Until (isOK(i_Nachf) = True)
+                                Loop Until isOK(i_Nachf) = True
 
                             End If
 
@@ -255,7 +255,7 @@ Public Class ESController
                     Next 'Ende alle Nachfahren (singlethread)
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
-                    If (Me.mySettings.General.UseMultithreading) Then
+                    If Me.mySettings.General.UseMultithreading Then
 
                         'Simulationsanwendungen mit Multithreading
                         'nachträglich auswerten
@@ -265,7 +265,7 @@ Public Class ESController
                         isOK = Sim1.Evaluate(inds, True)
 
                         'Stop?
-                        If (Me.stopped) Then Exit Sub
+                        If Me.stopped Then Exit Sub
 
                         'Anzahl Evaluierungsfehler bestimmen und in Log schreiben
                         Dim errorcount As Integer = 0
@@ -283,14 +283,14 @@ Public Class ESController
 
                             'Evaluierungsfehler behandeln
                             '----------------------------
-                            If (Not isOK(i_Nachf)) Then
+                            If Not isOK(i_Nachf) Then
 
                                 Dim n_Tries As Integer = 0
 
                                 Do
                                     'Abbruchkriterium
                                     n_Tries += 1
-                                    If (n_Tries > 10) Then
+                                    If n_Tries > 10 Then
                                         Throw New Exception("Unable to generate a valid dataset after 10 tries!")
                                     End If
 
@@ -300,7 +300,7 @@ Public Class ESController
                                     'Neu evaluieren (ohne Multithreading)
                                     isOK(i_Nachf) = Sim1.Evaluate(inds(i_Nachf), True)
 
-                                Loop Until (isOK(i_Nachf) = True)
+                                Loop Until isOK(i_Nachf) = True
 
                                 'Evaluierung verarbeiten
                                 Call processIndividuum_PES(inds(i_Nachf), i_Nachf)
@@ -323,19 +323,19 @@ Public Class ESController
 
                     'Sekundäre Population
                     '====================
-                    If (Me.mySettings.PES.OptModus = Constants.EVO_MODE.Multi_Objective) Then
+                    If Me.mySettings.PES.OptModus = Constants.EVO_MODE.Multi_Objective Then
 
                         Log.AddMessage(Log.levels.info, "Updating secondary population...")
 
                         'SekPop abspeichern
                         '------------------
-                        If (Not IsNothing(Sim1)) Then
+                        If Not IsNothing(Sim1) Then
                             Call Sim1.OptResult.setSekPop(PES1.SekundärQb, PES1.PES_iAkt.iAktGen)
                         End If
 
                         'SekPop zeichnen
                         '---------------
-                        If (Not IsNothing(Sim1)) Then
+                        If Not IsNothing(Sim1) Then
                             'Umweg über Sim1.OptResult gehen, weil es im PES keine Individuum-IDs gibt (#177)
                             Call Me.myHauptDiagramm.ZeichneSekPopulation(Sim1.OptResult.getSekPop())
                         Else
@@ -351,8 +351,8 @@ Public Class ESController
                     End If
 
                     'ggf. alte Generation aus Diagramm löschen
-                    If (Me.mySettings.General.DrawOnlyCurrentGeneration _
-                        And PES1.PES_iAkt.iAktGen < Me.mySettings.PES.N_Gen - 1) Then
+                    If Me.mySettings.General.DrawOnlyCurrentGeneration _
+                        And PES1.PES_iAkt.iAktGen < Me.mySettings.PES.N_Gen - 1 Then
                         Call Me.myHauptDiagramm.LöscheLetzteGeneration(PES1.PES_iAkt.iAktPop)
                     End If
 
@@ -421,7 +421,7 @@ Public Class ESController
     Private Sub processIndividuum_PES(ByRef ind As Individuum_PES, ByVal iNachfahre As Integer)
 
         'Lösung im Hauptdiagramm zeichnen (Testprobleme zeichnen sich selber)
-        If (myAppType = ApplicationTypes.Sim) Then
+        If myAppType = ApplicationTypes.Sim Then
             Call Me.myHauptDiagramm.ZeichneIndividuum(ind, PES1.PES_iAkt.iAktRunde, PES1.PES_iAkt.iAktPop, PES1.PES_iAkt.iAktGen, iNachfahre + 1, Color.Orange)
         End If
 
@@ -462,7 +462,7 @@ Public Class ESController
 
         End With
 
-        If (Me.mySettings.PES.SetMutation.IsDnVektor) Then
+        If Me.mySettings.PES.SetMutation.IsDnVektor Then
 
             'Bei PES-Schrittweitenvektor eine Linie für jeden Parameter
             ReDim Me.Line_Dn(Me.myProblem.List_OptParameter.Length - 1)
@@ -486,7 +486,7 @@ Public Class ESController
 
         'Hypervolumen
         '------------
-        If (Me.myProblem.NumPrimObjective > 1) Then
+        If Me.myProblem.NumPrimObjective > 1 Then
             With Me.myMonitor.Diag
 
                 'Generationsachse (oben)
@@ -538,7 +538,7 @@ Public Class ESController
 
         Dim i As Integer
 
-        If (Me.mySettings.PES.SetMutation.IsDnVektor) Then
+        If Me.mySettings.PES.SetMutation.IsDnVektor Then
             'Bei Schrittweitenvektor mehrere Linien
             For i = 0 To ind.OptParameter.Length - 1
                 Me.Line_Dn(i).Add(durchlauf, ind.OptParameter(i).Dn, durchlauf.ToString)
@@ -556,7 +556,7 @@ Public Class ESController
     ''' <param name="nadir">Koordinaten des Nadirpunkts</param>
     Private Sub ZeichneNadirpunkt(ByVal nadir() As Double)
 
-        If (Me.myProblem.NumPrimObjective = 2) Then
+        If Me.myProblem.NumPrimObjective = 2 Then
             '2D
             '--
             Dim serie2 As Steema.TeeChart.Styles.Points

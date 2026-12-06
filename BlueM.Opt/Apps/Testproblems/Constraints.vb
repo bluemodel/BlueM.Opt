@@ -139,7 +139,7 @@ Public Class Constraints
         ReDim Array4Y(61)
         For j = 0 To 61
             Array4X(j) = 0.1 + (j + 2) * 0.009
-            Array4Y(j) = (9 * Array4X(j)) / Array4X(j)
+            Array4Y(j) = 9 * Array4X(j) / Array4X(j)
         Next j
         serie = Diag.getSeriesLine("Constraint 4", "Red")
         serie.Add(Array4X, Array4Y)
@@ -179,7 +179,7 @@ Public Class Constraints
     Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
 
         Dim serie As Steema.TeeChart.Styles.Points
-        If (Not ind.Is_Feasible) Then
+        If Not ind.Is_Feasible Then
             'Ungültige Lösung
             serie = Diag.getSeriesPoint("Population (invalid)", "Gray", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
         Else

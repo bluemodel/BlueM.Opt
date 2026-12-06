@@ -115,7 +115,7 @@ Public Class Box
 
         n = 0
         For i = 0 To surfaceRes - 1
-            For j = 0 To (surfaceRes - 1)
+            For j = 0 To surfaceRes - 1
                 ArrayX(n) = i * (1.1 / surfaceRes)
                 ArrayZ(n) = j * (1.1 / surfaceRes)
                 ArrayY(n) = Math.Max(0.8 - ArrayX(n) - ArrayZ(n), 0)
@@ -214,7 +214,7 @@ Public Class Box
     Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
 
         Dim serie3D As Steema.TeeChart.Styles.Points3D
-        If (Not ind.Is_Feasible) Then
+        If Not ind.Is_Feasible Then
             'Ungültige Lösung
             serie3D = Diag.getSeries3DPoint("Population (invalid)", "Gray")
         Else

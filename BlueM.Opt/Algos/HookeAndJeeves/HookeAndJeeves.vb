@@ -104,7 +104,7 @@ Public Class HookeAndJeeves
         End If
         'Dynamisches Array wird mit Werten belegt (Vektor der zu optimierenden Parameter)
         For i = 0 To intAnzahlParameter - 1
-            If (OptParameter(i).Xn < 0 Or OptParameter(i).Xn > 1) Then
+            If OptParameter(i).Xn < 0 Or OptParameter(i).Xn > 1 Then
                 Throw New Exception($"The start parameter {i} is not between 0 and 1. It has to be scaled!")
             End If
             dblStartparameter(i) = OptParameter(i).Xn
@@ -151,7 +151,7 @@ Public Class HookeAndJeeves
         'Bestimmen und Durchführen des Extrapolationsschrittes
         For i = 0 To intAnzahlParameter - 1
             'Bestimmen des Schrittes
-            dblExtrapolationsschritt(i) = Math.Round((dblAktuelleParameter(i) - dblLetzteParameterBackup(i)), 7)
+            dblExtrapolationsschritt(i) = Math.Round(dblAktuelleParameter(i) - dblLetzteParameterBackup(i), 7)
             'Durchführen des Extrapolationsschrittes
             dblLetzteParameter(i) = dblAktuelleParameter(i) + dblExtrapolationsschritt(i)
         Next

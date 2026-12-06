@@ -84,7 +84,7 @@ Public Class TSP
 
             Case EnProblem.circle
                 Dim Radius As Integer = 45
-                Dim factor As Double = (Math.PI * 2) / mySettings.N_Cities
+                Dim factor As Double = Math.PI * 2 / mySettings.N_Cities
                 For i = 0 To mySettings.N_Cities - 1
                     ListOfCities(i, 0) = i + 1
                     ListOfCities(i, 1) = Math.Cos(i * factor) * Radius + 50
@@ -191,15 +191,15 @@ Public Class TSP
             distanceY = 0
             For j = 0 To mySettings.N_Cities - 2
                 ChildrenList(i).Penalty = 999999999999999999
-                distanceX = (ChildrenList(i).Image(j, 1) - ChildrenList(i).Image(j + 1, 1))
+                distanceX = ChildrenList(i).Image(j, 1) - ChildrenList(i).Image(j + 1, 1)
                 distanceX = distanceX * distanceX
-                distanceY = (ChildrenList(i).Image(j, 2) - ChildrenList(i).Image(j + 1, 2))
+                distanceY = ChildrenList(i).Image(j, 2) - ChildrenList(i).Image(j + 1, 2)
                 distanceY = distanceY * distanceY
                 distance = distance + Math.Sqrt(distanceX + distanceY)
             Next j
-            distanceX = (ChildrenList(i).Image(0, 1) - ChildrenList(i).Image(mySettings.N_Cities - 1, 1))
+            distanceX = ChildrenList(i).Image(0, 1) - ChildrenList(i).Image(mySettings.N_Cities - 1, 1)
             distanceX = distanceX * distanceX
-            distanceY = (ChildrenList(i).Image(0, 2) - ChildrenList(i).Image(mySettings.N_Cities - 1, 2))
+            distanceY = ChildrenList(i).Image(0, 2) - ChildrenList(i).Image(mySettings.N_Cities - 1, 2)
             distanceY = distanceY * distanceY
             distance = distance + Math.Sqrt(distanceX + distanceY)
             ChildrenList(i).Penalty = distance
@@ -372,7 +372,7 @@ Public Class TSP
                 ChildPath_A(i) = ParPath_A(i)
             Else
                 mapper = ParPath_A(i)
-                Do Until (Is_No_OK(mapper, ChildPath_A) = True)
+                Do Until Is_No_OK(mapper, ChildPath_A) = True
                     Index = Array.IndexOf(ParPath_B, mapper)
                     mapper = ParPath_A(Index)
                 Loop
@@ -384,7 +384,7 @@ Public Class TSP
                 ChildPath_B(i) = ParPath_B(i)
             Else
                 mapper = ParPath_B(i)
-                Do Until (Is_No_OK(mapper, ChildPath_B) = True)
+                Do Until Is_No_OK(mapper, ChildPath_B) = True
                     Index = Array.IndexOf(ParPath_A, mapper)
                     mapper = ParPath_B(Index)
                 Loop
@@ -399,7 +399,7 @@ Public Class TSP
                 ChildPath_A(i) = ParPath_A(i)
             Else
                 mapper = ParPath_A(i)
-                Do Until (Is_No_OK(mapper, ChildPath_A) = True)
+                Do Until Is_No_OK(mapper, ChildPath_A) = True
                     Index = Array.IndexOf(ParPath_B, mapper)
                     mapper = ParPath_A(Index)
                 Loop
@@ -411,7 +411,7 @@ Public Class TSP
                 ChildPath_B(i) = ParPath_B(i)
             Else
                 mapper = ParPath_B(i)
-                Do Until (Is_No_OK(mapper, ChildPath_B) = True)
+                Do Until Is_No_OK(mapper, ChildPath_B) = True
                     Index = Array.IndexOf(ParPath_A, mapper)
                     mapper = ParPath_B(Index)
                 Loop

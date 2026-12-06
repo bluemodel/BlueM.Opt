@@ -88,13 +88,13 @@ Public MustInherit Class Individuum
         Set(ByVal values As Double())
 
             'Prüfung: Anzahl Parameter
-            If (values.Length <> Individuum.mProblem.NumOptParams) Then
+            If values.Length <> Individuum.mProblem.NumOptParams Then
                 Throw New Exception("Falsche Anzahl Parameter übergeben!")
             End If
 
             'Prüfung: zwischen 0 und 1
             For Each param As Double In values
-                If (param < 0 Or param > 1) Then
+                If param < 0 Or param > 1 Then
                     Throw New Exception("Skalierter Parameterwert muss zwischen 0 und 1 liegen!")
                 End If
             Next
@@ -128,7 +128,7 @@ Public MustInherit Class Individuum
         Set(ByVal values As Double())
 
             'Prüfung: Anzahl Parameter
-            If (values.Length <> Individuum.mProblem.NumOptParams) Then
+            If values.Length <> Individuum.mProblem.NumOptParams Then
                 Throw New Exception("Falsche Anzahl Parameter übergeben!")
             End If
 
@@ -167,7 +167,7 @@ Public MustInherit Class Individuum
             j = 0
             For i = 0 To Individuum.mProblem.NumObjectives - 1
                 'Nur die Objective-Werte von PrimaryObjective-Funktionen zurückgeben!
-                If (Individuum.mProblem.List_ObjectiveFunctions(i).isPrimObjective) Then
+                If Individuum.mProblem.List_ObjectiveFunctions(i).isPrimObjective Then
                     Array(j) = Me.Objectives(i)
                     j += 1
                 End If
@@ -232,7 +232,7 @@ Public MustInherit Class Individuum
     Public ReadOnly Property Is_Feasible() As Boolean
         Get
             For i As Integer = 0 To Me.Constraints.GetUpperBound(0)
-                If (Me.Constraints(i) < 0) Then Return False
+                If Me.Constraints(i) < 0 Then Return False
             Next
             Return True
         End Get
@@ -266,7 +266,7 @@ Public MustInherit Class Individuum
         Dim i As Integer
 
         'Check Initialisierung
-        If (IsNothing(Individuum.mProblem)) Then
+        If IsNothing(Individuum.mProblem) Then
             Throw New Exception("Die Individuumsklasse wurde noch nicht mit einem Problem initialisiert!")
         End If
 

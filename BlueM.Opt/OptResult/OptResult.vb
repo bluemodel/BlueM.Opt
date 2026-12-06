@@ -77,7 +77,7 @@ Public Class OptResult
         ReDim Me.selSolutionIDs(-1)
         ReDim Me.SekPops(-1)
 
-        If (createNewMdb) Then
+        If createNewMdb Then
             If IsNothing(starttime) Then
                 starttime = DateTime.Now
             End If
@@ -95,7 +95,7 @@ Public Class OptResult
 
         'Überprüfen, ob Lösung bereits ausgewählt ist      
         For Each _id As Integer In Me.selSolutionIDs
-            If (_id = ID) Then
+            If _id = ID Then
                 Return False
             End If
         Next
@@ -148,7 +148,7 @@ Public Class OptResult
         Dim i As Integer
 
         For i = 0 To Me.Solutions.GetUpperBound(0)
-            If (Me.Solutions(i).ID = ID) Then
+            If Me.Solutions(i).ID = ID Then
                 Return Me.Solutions(i)
             End If
         Next
@@ -196,9 +196,9 @@ Public Class OptResult
         Dim sekpopsolutions() As Individuum
 
         'Wenn keine Generation angegeben, dann letzte SekPop ausgeben
-        If (_igen = -1) Then
+        If _igen = -1 Then
             For Each sekpop As Struct_SekPop In Me.SekPops
-                If (sekpop.iGen > _igen) Then _igen = sekpop.iGen
+                If sekpop.iGen > _igen Then _igen = sekpop.iGen
             Next
         End If
 
@@ -206,7 +206,7 @@ Public Class OptResult
 
         'Alle Sekundären Populationen durchlaufen
         For Each sekpop As Struct_SekPop In Me.SekPops
-            If (sekpop.iGen = _igen) Then
+            If sekpop.iGen = _igen Then
                 'SekPop gefunden, Lösungen holen
                 sekpopsolutions = getSolutions(sekpop.SolutionIDs)
             End If
@@ -225,12 +225,12 @@ Public Class OptResult
         Dim i, j As Integer
 
         'Wenn keine Generation angegeben, dann letzte SekPop ausgeben
-        If (igen = -1) Then
+        If igen = -1 Then
             igen = Me.db_getLastGenNo()
         End If
 
         'Wenn es keine Sekundäre Population in der DB gibt, abbrechen
-        If (igen = -1) Then
+        If igen = -1 Then
             ReDim values(-1, -1)
             Return values
         End If
@@ -276,7 +276,7 @@ Public Class OptResult
         bestInd = Solutions(0)
 
         For i = 1 To Solutions.Length - 1
-            If (Math.Abs(Solutions(i).PrimObjectives(0)) < Math.Abs(bestInd.PrimObjectives(0))) Then
+            If Math.Abs(Solutions(i).PrimObjectives(0)) < Math.Abs(bestInd.PrimObjectives(0)) Then
                 bestInd = Solutions(i)
             End If
         Next
@@ -355,7 +355,7 @@ Public Class OptResult
 
         'Tabelle 'Constraints'
         '----------------
-        If (Me.mProblem.NumConstraints > 0) Then
+        If Me.mProblem.NumConstraints > 0 Then
             'Spalten festlegen:
             fieldnames = New List(Of String)
             For Each constraint As Constraintfunction In Me.mProblem.List_Constraintfunctions
@@ -450,7 +450,7 @@ Public Class OptResult
 
         'Constraints schreiben 
         '---------------------
-        If (Me.mProblem.NumConstraints > 0) Then
+        If Me.mProblem.NumConstraints > 0 Then
             fieldnames = New List(Of String)
             fieldvalues = New List(Of String)
             For i = 0 To Me.mProblem.NumConstraints - 1
@@ -502,7 +502,7 @@ Public Class OptResult
             command.CommandText = $"SELECT Sim.ID FROM Sim INNER JOIN QWerte ON Sim.ID = QWerte.Sim_ID WHERE (1=1{bedingung});"
             Sim_ID = command.ExecuteScalar()
 
-            If (Sim_ID > 0) Then
+            If Sim_ID > 0 Then
                 'SekPop Member speichern
                 command.CommandText = $"INSERT INTO SekPop (Generation, Sim_ID) VALUES ({igen}, {Sim_ID});"
                 command.ExecuteNonQuery()
@@ -535,7 +535,7 @@ Public Class OptResult
 
         Call db_disconnect()
 
-        If (numrows > 0) Then
+        If numrows > 0 Then
 
             SekPop.iGen = iGen
             ReDim SekPop.SolutionIDs(numrows - 1)
@@ -632,7 +632,7 @@ Public Class OptResult
 
         'Alle Lösungen aus DB lesen
         '--------------------------
-        If (Me.holdsOptparameters) Then
+        If Me.holdsOptparameters Then
             'mit OptParameter
             q = "SELECT Sim.ID, OptParameter.*, QWerte.*, Constraints.* FROM ((Sim LEFT JOIN [Constraints] ON Sim.ID=Constraints.Sim_ID) INNER JOIN OptParameter ON Sim.ID=OptParameter.Sim_ID) INNER JOIN QWerte ON Sim.ID=QWerte.Sim_ID ORDER BY Sim.ID"
         Else
@@ -661,7 +661,7 @@ Public Class OptResult
                 '--
                 .ID = ds.Tables(0).Rows(i).Item("Sim.ID")
 
-                If (Me.holdsOptparameters) Then
+                If Me.holdsOptparameters Then
                     'OptParameter
                     '------------
                     For j = 0 To Me.mProblem.NumOptParams - 1

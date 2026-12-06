@@ -141,59 +141,59 @@ Public Class PES
 
         'Überprüfung der Übergebenen Werte
         'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-        If (Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Strategie)) Then
+        If Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Strategie) Then
             Throw New Exception("Invalid setting for 'Strategy'!")
         End If
-        If (Not [Enum].IsDefined(GetType(EVO_STARTPARAMETERS), settings.PES.Startparameter)) Then
+        If Not [Enum].IsDefined(GetType(EVO_STARTPARAMETERS), settings.PES.Startparameter) Then
             Throw New Exception("Invalid setting for 'Start values'!")
         End If
         'Schrittweite
-        If (Not [Enum].IsDefined(GetType(PES_MUTATIONSOP), settings.PES.Mutationsop)) Then
+        If Not [Enum].IsDefined(GetType(PES_MUTATIONSOP), settings.PES.Mutationsop) Then
             Throw New Exception("Invalid setting for 'Mutation'!")
         End If
-        If (settings.PES.SetMutation.DnStart < 0) Then
+        If settings.PES.SetMutation.DnStart < 0 Then
             Throw New Exception("The starting step size can not be less than 0!")
         End If
         'Generationen
-        If (settings.PES.N_Gen < 1) Then
+        If settings.PES.N_Gen < 1 Then
             Throw New Exception("The number of generations can not be less than 1!")
         End If
-        If (settings.PES.N_Eltern < 1) Then
+        If settings.PES.N_Eltern < 1 Then
             Throw New Exception("The number of parents can not be less than 1!")
         End If
-        If (settings.PES.N_Nachf <= settings.PES.N_Eltern) Then
+        If settings.PES.N_Nachf <= settings.PES.N_Eltern Then
             Throw New Exception("The number of parents must be less than the number of children!" & Chr(13) & Chr(10) & "Rechenberg (1973) recommends using ratios between 1:3 and 1:5.")
         End If
-        If (settings.PES.N_Nachf < 1) Then
+        If settings.PES.N_Nachf < 1 Then
             Throw New Exception("The number of children can not be less than 1!")
         End If
         'Eltern
-        If (Not [Enum].IsDefined(GetType(PES_REPRODOP), settings.PES.Reproduktionsop)) Then
+        If Not [Enum].IsDefined(GetType(PES_REPRODOP), settings.PES.Reproduktionsop) Then
             Throw New Exception("Invalid setting for the determination of parents!")
         End If
-        If (settings.PES.OptModus = EVO_MODE.Single_Objective And settings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood) Then
+        If settings.PES.OptModus = EVO_MODE.Single_Objective And settings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
             Throw New Exception("The option 'Neighborhood' for the determination of parents can not be used for single objective problems!")
         End If
-        If (settings.PES.N_RekombXY < 1) Then
+        If settings.PES.N_RekombXY < 1 Then
             Throw New Exception("The value for the X/Y recombination can not be less than 1!")
         End If
         'Populationen
-        If (settings.PES.Pop.N_Runden < 1) Then
+        If settings.PES.Pop.N_Runden < 1 Then
             Throw New Exception("The number of rounds can not be less than 1!")
         End If
-        If (settings.PES.Pop.N_Popul < 1) Then
+        If settings.PES.Pop.N_Popul < 1 Then
             Throw New Exception("The number of populations can not be less than 1!")
         End If
-        If (settings.PES.Pop.N_PopEltern < 1) Then
+        If settings.PES.Pop.N_PopEltern < 1 Then
             Throw New Exception("The number of population parents can not be less than 1!")
         End If
-        If (settings.PES.Pop.N_Popul < settings.PES.Pop.N_PopEltern) Then
+        If settings.PES.Pop.N_Popul < settings.PES.Pop.N_PopEltern Then
             Throw New Exception("The number of population parents can not be larger than the number of populations!")
         End If
-        If (Not [Enum].IsDefined(GetType(EVO_POP_ELTERN), settings.PES.Pop.PopEltern)) Then
+        If Not [Enum].IsDefined(GetType(EVO_POP_ELTERN), settings.PES.Pop.PopEltern) Then
             Throw New Exception("Invalid setting for the determination of population parents!")
         End If
-        If (Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Pop.PopStrategie)) Then
+        If Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Pop.PopStrategie) Then
             Throw New Exception("Invalid setting for 'Selection' at the population level!")
         End If
 
@@ -216,7 +216,7 @@ Public Class PES
         'Überprüfung der Eingabeparameter (es muss mindestens ein Parameter variiert und eine
         'Penaltyfunktion ausgewertet werden)
 
-        If (Me.mProblem.NumOptParams <= 0 Or Me.mProblem.NumPrimObjective <= 0) Then
+        If Me.mProblem.NumOptParams <= 0 Or Me.mProblem.NumPrimObjective <= 0 Then
             Throw New Exception("You must have at least one optimization parameter and one primary objective!")
         End If
 
@@ -243,9 +243,9 @@ Public Class PES
         ReDim Best.Front(mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1)
 
         'NDSorting wird nur benötigt, falls eine Paretofront approximiert wird
-        If (mSettings.PES.OptModus = EVO_MODE.Multi_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
             NDSorting = Individuum.New_Indi_Array(Individuum.Individuumsklassen.Individuum_PES, mSettings.PES.N_Eltern + mSettings.PES.N_Nachf, "NDSorting")
-            If (mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood) Then
+            If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
                 ReDim PenaltyDistance(mSettings.PES.N_Eltern - 1, mSettings.PES.N_Eltern - 1)
                 ReDim Distanceb(mSettings.PES.N_Eltern - 1)
             End If
@@ -257,7 +257,7 @@ Public Class PES
                     'Qualität der Eltern (Anzahl = parents) wird auf sehr großen Wert gesetzt
                     Best.Qb(n, m, l) = 1.0E+300
                 Next l
-                If (Me.mProblem.NumConstraints > 0) Then
+                If Me.mProblem.NumConstraints > 0 Then
                     For l = 0 To Me.mProblem.NumConstraints - 1
                         'Restriktion der Eltern (Anzahl = parents) wird auf sehr kleinen Wert gesetzt
                         Best.Rb(n, m, l) = -1.0E+300
@@ -267,7 +267,7 @@ Public Class PES
         Next
 
         'Falls NDSorting Crowding Distance wird initialisiert
-        If (mSettings.PES.OptModus = EVO_MODE.Multi_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
             For n = 0 To mSettings.PES.Pop.N_Popul - 1
                 For m = 0 To Me.mProblem.NumPrimObjective - 1
                     Select Case mSettings.PES.Pop.PopPenalty
@@ -314,7 +314,7 @@ Public Class PES
 
         'Dynamisches Array wird mit Werten belegt
         For i = 0 To Me.mProblem.NumOptParams - 1
-            If (Me.mProblem.List_OptParameter(i).Xn < 0 Or Me.mProblem.List_OptParameter(i).Xn > 1) Then
+            If Me.mProblem.List_OptParameter(i).Xn < 0 Or Me.mProblem.List_OptParameter(i).Xn > 1 Then
                 Throw New Exception($"The start value of the optimization parameter '{Me.mProblem.List_OptParameter(i).Bezeichnung}' is not between 0 und 1. It must be scaled to this range!")
             End If
             AktPara(i) = Me.mProblem.List_OptParameter(i).Clone()
@@ -506,7 +506,7 @@ Public Class PES
                 'Anzahl der Verfügbaren Eltern (n_Eltern)
                 ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
                 'Setzen der Eltern Indizes
-                For i = 0 To (mSettings.PES.N_Eltern - 1)
+                For i = 0 To mSettings.PES.N_Eltern - 1
                     Elternspeicher(i) = i
                 Next
                 'Auswahl der Y-Eltern
@@ -515,14 +515,14 @@ Public Class PES
                     '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
                     'usw.
                     'Kein Elter darf doppelt gezogen werden
-                    If (mSettings.PES.Is_DiversityTournament) Then
+                    If mSettings.PES.Is_DiversityTournament Then
 
                         R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                         TournamentElter1 = Elternspeicher(R)
 
                         Do
                             R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While (R = TournamentElter1)
+                        Loop While R = TournamentElter1
                         TournamentElter2 = Elternspeicher(R)
 
                         If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
@@ -545,7 +545,7 @@ Public Class PES
                         End If
 
                     Else
-                        R = CInt(Int((mSettings.PES.N_Eltern - (i)) * Rnd()))
+                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                     End If
                     'Kein Elter darf doppelt gezogen werden
                     Realisierungsspeicher(i) = Elternspeicher(R)
@@ -570,7 +570,7 @@ Public Class PES
                 'Anzahl der Verfügbaren Eltern (n_Eltern)
                 ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
                 'Setzen der Eltern Indizes
-                For i = 0 To (mSettings.PES.N_Eltern - 1)
+                For i = 0 To mSettings.PES.N_Eltern - 1
                     Elternspeicher(i) = i
                 Next
                 'Auswahl der Y-Eltern
@@ -579,14 +579,14 @@ Public Class PES
                     '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
                     'usw.
                     'Kein Elter darf doppelt gezogen werden
-                    If (mSettings.PES.Is_DiversityTournament) Then
+                    If mSettings.PES.Is_DiversityTournament Then
 
                         R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                         TournamentElter1 = Elternspeicher(R)
 
                         Do
                             R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While (R = TournamentElter1)
+                        Loop While R = TournamentElter1
                         TournamentElter2 = Elternspeicher(R)
 
                         If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
@@ -609,7 +609,7 @@ Public Class PES
                         End If
 
                     Else
-                        R = CInt(Int((mSettings.PES.N_Eltern - (i)) * Rnd()))
+                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                     End If
                     'Kein Elter darf doppelt gezogen werden
                     Realisierungsspeicher(i) = Elternspeicher(R)
@@ -636,7 +636,7 @@ Public Class PES
                 'Anzahl der Verfügbaren Eltern (n_Eltern)
                 ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
                 'Setzen der Eltern Indizes
-                For i = 0 To (mSettings.PES.N_Eltern - 1)
+                For i = 0 To mSettings.PES.N_Eltern - 1
                     Elternspeicher(i) = i
                 Next
                 'Auswahl der Y-Eltern
@@ -645,14 +645,14 @@ Public Class PES
                     '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
                     'usw.
                     'Kein Elter darf doppelt gezogen werden
-                    If (mSettings.PES.Is_DiversityTournament) Then
+                    If mSettings.PES.Is_DiversityTournament Then
 
                         R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                         TournamentElter1 = Elternspeicher(R)
 
                         Do
                             R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While (R = TournamentElter1)
+                        Loop While R = TournamentElter1
                         TournamentElter2 = Elternspeicher(R)
 
                         If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
@@ -675,7 +675,7 @@ Public Class PES
                         End If
 
                     Else
-                        R = CInt(Int((mSettings.PES.N_Eltern - (i)) * Rnd()))
+                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                     End If
                     'Kein Elter darf doppelt gezogen werden
                     Realisierungsspeicher(i) = Elternspeicher(R)
@@ -713,17 +713,17 @@ Public Class PES
                 'Anzahl der Verfügbaren Eltern (n_Eltern)
                 ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
                 'Setzen der Eltern Indizes
-                For i = 0 To (mSettings.PES.N_Eltern - 1)
+                For i = 0 To mSettings.PES.N_Eltern - 1
                     Elternspeicher(i) = i
                 Next
-                If (mSettings.PES.Is_DiversityTournament) Then
+                If mSettings.PES.Is_DiversityTournament Then
 
-                    R = CInt(Int((mSettings.PES.N_Eltern) * Rnd()))
+                    R = CInt(Int(mSettings.PES.N_Eltern * Rnd()))
                     TournamentElter1 = Elternspeicher(R)
 
                     Do
-                        R = CInt(Int((mSettings.PES.N_Eltern) * Rnd()))
-                    Loop While (R = TournamentElter1)
+                        R = CInt(Int(mSettings.PES.N_Eltern * Rnd()))
+                    Loop While R = TournamentElter1
                     TournamentElter2 = Elternspeicher(R)
 
                     If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
@@ -745,12 +745,12 @@ Public Class PES
                         End If
                     End If
                 Else
-                    R = CInt(Int((mSettings.PES.N_Eltern) * Rnd()))
+                    R = CInt(Int(mSettings.PES.N_Eltern * Rnd()))
                 End If
 
                 Elter = R
 
-                If (Elter = 0 Or Elter = mSettings.PES.N_Eltern - 1) Then
+                If Elter = 0 Or Elter = mSettings.PES.N_Eltern - 1 Then
                     For v = 0 To Me.mProblem.NumOptParams - 1
                         'Selektion der Schrittweite
                         AktPara(v).Dn = De(v, Elter, PES_iAkt.iAktPop)
@@ -797,9 +797,9 @@ Public Class PES
 
         'Einheitliche Schrittweite
         '-------------------------
-        If (Not mSettings.PES.SetMutation.IsDnVektor) Then
+        If Not mSettings.PES.SetMutation.IsDnVektor Then
             '+/-1
-            expo = (2 * Int(Rnd() + 0.5) - 1)
+            expo = 2 * Int(Rnd() + 0.5) - 1
             'Schrittweite wird mutiert
             DeTemp(0, 0, PES_iAkt.iAktPop) = De(0, 0, PES_iAkt.iAktPop) * palpha ^ expo
             'Schrittweite für alle übernehmen
@@ -819,7 +819,7 @@ Public Class PES
                     i += 1
                     'Abbruchkriterium für abhängige Parameter
                     '----------------------------------------
-                    If (i >= 1000) Then
+                    If i >= 1000 Then
                         'Es konnte kein gültiger Parametersatz generiert werden!
                         'Vermutlich ist die aktuelle Schrittweite nicht groß genug.
                         'Elterwert des aktuellen Parameters auf aktuellen Wert 
@@ -830,9 +830,9 @@ Public Class PES
 
                     'Schrittweitenvektor
                     '-------------------
-                    If (mSettings.PES.SetMutation.IsDnVektor) Then
+                    If mSettings.PES.SetMutation.IsDnVektor Then
                         '+/-1
-                        expo = (2 * Int(Rnd() + 0.5) - 1)
+                        expo = 2 * Int(Rnd() + 0.5) - 1
                         'Schrittweite wird mutiert
                         DeTemp(v, n, PES_iAkt.iAktPop) = De(v, n, PES_iAkt.iAktPop) * palpha ^ expo
                     End If
@@ -844,7 +844,7 @@ Public Class PES
                     XeTemp(v, n, PES_iAkt.iAktPop) = Xe(v, n, PES_iAkt.iAktPop) + DeTemp(v, n, PES_iAkt.iAktPop) * Z
 
                     ' Restriktion für die mutierten Werte
-                Loop While (XeTemp(v, n, PES_iAkt.iAktPop) < 0 Or XeTemp(v, n, PES_iAkt.iAktPop) > 1 Or Not checkBeziehungPop(v, n, XeTemp))
+                Loop While XeTemp(v, n, PES_iAkt.iAktPop) < 0 Or XeTemp(v, n, PES_iAkt.iAktPop) > 1 Or Not checkBeziehungPop(v, n, XeTemp)
 
             Next v
 
@@ -888,7 +888,7 @@ Public Class PES
                 'Vorbereitung falls kein Vektor
                 If Not mSettings.PES.SetMutation.IsDnVektor Then
                     '+/-1
-                    expo = (2 * Int(Rnd() + 0.5) - 1)
+                    expo = 2 * Int(Rnd() + 0.5) - 1
                     'Schrittweite wird mutiert
                     DnTemp(0) = AktPara(0).Dn * galpha ^ expo
                 End If
@@ -900,7 +900,7 @@ Public Class PES
                         i += 1
                         'Abbruchkriterium für abhängige Parameter
                         '----------------------------------------
-                        If (i >= 1000) Then
+                        If i >= 1000 Then
                             'Es konnte kein gültiger Parametersatz generiert werden! Vermutlich ist die aktuelle Schrittweite nicht groß genug.
                             'Elterwert des aktuellen Parameters auf aktuellen Wert des Parameters setzen, von dem der aktuelle Parameter abhängig ist
                             i = 0
@@ -909,9 +909,9 @@ Public Class PES
 
                         'Schrittweitenvektor oder nicht
                         '------------------------------
-                        If (mSettings.PES.SetMutation.IsDnVektor) Then
+                        If mSettings.PES.SetMutation.IsDnVektor Then
                             '+/-1
-                            expo = (2 * Int(Rnd() + 0.5) - 1)
+                            expo = 2 * Int(Rnd() + 0.5) - 1
                             'Schrittweite wird mutiert
                             DnTemp(v) = AktPara(v).Dn * galpha ^ expo
                         Else
@@ -927,7 +927,7 @@ Public Class PES
                         '**************************
                         XnTemp(v) = AktPara(v).Xn + DnTemp(v) * Z
                         'Restriktion für die mutierten Werte
-                    Loop While (XnTemp(v) < 0 Or XnTemp(v) > 1 Or Not checkBeziehung(v, XnTemp))
+                    Loop While XnTemp(v) < 0 Or XnTemp(v) > 1 Or Not checkBeziehung(v, XnTemp)
                 Next v
 
             Case PES_MUTATIONSOP.Schwefel
@@ -962,7 +962,7 @@ Public Class PES
                         i += 1
                         'Abbruchkriterium für abhängige Parameter
                         '----------------------------------------
-                        If (i >= 1000) Then
+                        If i >= 1000 Then
                             'Es konnte kein gültiger Parametersatz generiert werden! Vermutlich ist die aktuelle Schrittweite nicht groß genug.
                             'Elterwert des aktuellen Parameters auf aktuellen Wert des Parameters setzen, von dem der aktuelle Parameter abhängig ist
                             i = 0
@@ -992,7 +992,7 @@ Public Class PES
                         '**************************
                         XnTemp(v) = AktPara(v).Xn + DnTemp(v) * Z
                         'Restriktion für die mutierten Werte
-                    Loop While (XnTemp(v) < 0 Or XnTemp(v) > 1 Or Not checkBeziehung(v, XnTemp))
+                    Loop While XnTemp(v) < 0 Or XnTemp(v) > 1 Or Not checkBeziehung(v, XnTemp)
                 Next v
 
         End Select
@@ -1019,7 +1019,7 @@ Public Class PES
             V1 = 2 * Rnd() - 1
             V2 = 2 * Rnd() - 1
             r = V1 * V1 + V2 * V2
-        Loop Until (r <= 1)
+        Loop Until r <= 1
         fac = Math.Sqrt(-2 * Math.Log(r) / r)
         gauss = V2 * fac
         gauss = gauss * sd + mean
@@ -1038,7 +1038,7 @@ Public Class PES
         i = 0
         h1 = Qbpop(0, 0)
         For m = 1 To mSettings.PES.Pop.N_Popul - 1
-            If (mSettings.PES.OptModus = EVO_MODE.Single_Objective) Then
+            If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
                 If Qbpop(m, 0) > h1 Then
                     h1 = Qbpop(m, 0)
                     i = m
@@ -1063,7 +1063,7 @@ Public Class PES
 
         'Der schlechtetste der besten Qualitätswerte wird bestimmt ; Position -> i
         '(höchster Wert der Kostenfunktion, niedrigster Wert der Spannweite)
-        If (mSettings.PES.OptModus = EVO_MODE.Multi_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
             j = 0
             h2 = Qbpop(0, 1)
             For m = 2 To mSettings.PES.Pop.N_Popul
@@ -1076,7 +1076,7 @@ Public Class PES
 
         'Qualität der aktuellen Population wird bestimmt
         h1 = 0
-        If (mSettings.PES.OptModus = EVO_MODE.Single_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             For m = 0 To mSettings.PES.N_Eltern - 1
                 h1 = h1 + Best.Qb(m, PES_iAkt.iAktPop, 0) / mSettings.PES.N_Eltern
             Next m
@@ -1087,7 +1087,7 @@ Public Class PES
 
         'Falls die Qualität des aktuellen Population besser ist (Penaltyfunktion geringer)
         'als die schlechteste im Bestwertspeicher, wird diese ersetzt
-        If (mSettings.PES.OptModus = EVO_MODE.Single_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             If h1 < Qbpop(i, 0) Then
                 Qbpop(i, 0) = h1
                 For m = 0 To Me.mProblem.NumOptParams - 1
@@ -1139,7 +1139,7 @@ Public Class PES
         Dim m, j, v As Integer
         Dim h As Double
 
-        If (mSettings.PES.OptModus = EVO_MODE.Single_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             'SO - Standard ES nach Rechenberg
             '--------------------------------
             'Der schlechteste der besten Qualitätswerte wird bestimmt ; Position -> j
@@ -1183,7 +1183,7 @@ Public Class PES
     Public Sub EsResetBWSpeicher()
         Dim n, i As Integer
 
-        If (mSettings.PES.Strategie = EVO_STRATEGY.Comma_Strategy) Then
+        If mSettings.PES.Strategie = EVO_STRATEGY.Comma_Strategy Then
             For n = 0 To mSettings.PES.N_Eltern - 1
                 For i = 0 To Me.mProblem.NumPrimObjective - 1
                     Best.Qb(n, PES_iAkt.iAktPop, i) = 1.0E+300
@@ -1199,7 +1199,7 @@ Public Class PES
     Public Sub EsResetPopBWSpeicher()
         Dim n, i As Integer
 
-        If (mSettings.PES.Pop.PopStrategie = EVO_STRATEGY.Comma_Strategy) Then
+        If mSettings.PES.Pop.PopStrategie = EVO_STRATEGY.Comma_Strategy Then
             For n = 0 To mSettings.PES.Pop.N_Popul - 1
                 For i = 0 To Me.mProblem.NumPrimObjective - 1
                     Qbpop(n, i) = 1.0E+300
@@ -1233,7 +1233,7 @@ Public Class PES
             Realisierungsspeicher(m, 1) = m
         Next m
 
-        If (mSettings.PES.OptModus = EVO_MODE.Single_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             'Standard ES nach Rechenberg
             '---------------------------
             For m = 0 To mSettings.PES.Pop.N_Popul - 1
@@ -1302,7 +1302,7 @@ Public Class PES
         Dim i, v As Integer
 
 
-        If (mSettings.PES.OptModus = EVO_MODE.Single_Objective) Then
+        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             'Standard ES nach Rechenberg
             'xxxxxxxxxxxxxxxxxxxxxxxxxxx
             'Die Eltern werden gleich der besten Kinder gesetzt (Schrittweite und Parameterwert)
@@ -1341,7 +1341,7 @@ Public Class PES
             Call Func1.EsEltern_Pareto(NDSorting, SekundärQb, Best_Indi)
             'Bestimmen der Crowding Distance falls Diversity-Tournament
             '----------------------------------------------------------
-            If (mSettings.PES.Is_DiversityTournament) Then
+            If mSettings.PES.Is_DiversityTournament Then
                 Call Func1.Pareto_Crowding_Distance(Best_Indi)
             End If
 
@@ -1358,7 +1358,7 @@ Public Class PES
                     De(v, i, PES_iAkt.iAktPop) = Best.Db(v, i, PES_iAkt.iAktPop)
                     Xe(v, i, PES_iAkt.iAktPop) = Best.Xb(v, i, PES_iAkt.iAktPop)
                 Next v
-                If (mSettings.PES.Is_DiversityTournament) Then
+                If mSettings.PES.Is_DiversityTournament Then
                     Div(i, PES_iAkt.iAktPop) = Best.Div(i, PES_iAkt.iAktPop)
                     Front(i, PES_iAkt.iAktPop) = Best.Front(i, PES_iAkt.iAktPop)
                 End If
@@ -1366,7 +1366,7 @@ Public Class PES
 
             '6: Sortierung der Lösungen ist nur für Neighbourhood-Rekombination notwendig
             '----------------------------------------------------------------------------
-            If (mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood) Then
+            If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
                 Call Neighbourhood_AbstandsArray()
                 Call Neighbourhood_Crowding_Distance()
             End If
@@ -1385,7 +1385,7 @@ Public Class PES
             Best.Qb(i, PES_iAkt.iAktPop, j) = Individ(i).PrimObjectives(j)
         Next j
 
-        If (Me.mProblem.NumConstraints > 0) Then
+        If Me.mProblem.NumConstraints > 0 Then
             For j = 0 To Me.mProblem.NumConstraints - 1
                 Best.Rb(i, PES_iAkt.iAktPop, j) = Individ(i).Constraints(j)
             Next j
@@ -1397,7 +1397,7 @@ Public Class PES
                 Best.Xb(v, i, PES_iAkt.iAktPop) = .OptParameter(v).Xn
             End With
         Next v
-        If (Me.mSettings.PES.Is_DiversityTournament) Then
+        If Me.mSettings.PES.Is_DiversityTournament Then
             Best.Div(i, PES_iAkt.iAktPop) = Individ(i).Distance
             Best.Front(i, PES_iAkt.iAktPop) = Individ(i).Front
         End If
@@ -1412,13 +1412,13 @@ Public Class PES
         j = 0
         For i = 0 To Me.mProblem.NumObjectives - 1
             'HACK: Nur Penalties werden kopiert!
-            If (Me.mProblem.List_ObjectiveFunctions(i).isPrimObjective) Then
+            If Me.mProblem.List_ObjectiveFunctions(i).isPrimObjective Then
                 Individ(i_indi).Objectives(i) = Best.Qb(i_best, PES_iAkt.iAktPop, j)
                 j += 1
             End If
         Next i
 
-        If (Me.mProblem.NumConstraints > 0) Then
+        If Me.mProblem.NumConstraints > 0 Then
             For j = 0 To Me.mProblem.NumConstraints - 1
                 Individ(i_indi).Constraints(j) = Best.Rb(i_best, PES_iAkt.iAktPop, j)
             Next j
@@ -1474,10 +1474,10 @@ Public Class PES
         For i = 0 To mSettings.PES.N_Eltern - 2
             d(i) = 1.0E+300
             For j = 0 To i - 1
-                If (PenaltyDistance(i, j) < d(i)) Then d(i) = PenaltyDistance(i, j)
+                If PenaltyDistance(i, j) < d(i) Then d(i) = PenaltyDistance(i, j)
             Next j
             For j = i + 1 To mSettings.PES.N_Eltern - 1
-                If (PenaltyDistance(i, j) < d(i)) Then d(i) = PenaltyDistance(i, j)
+                If PenaltyDistance(i, j) < d(i) Then d(i) = PenaltyDistance(i, j)
             Next j
             d_mean += d(i)
         Next i
@@ -1520,8 +1520,8 @@ Public Class PES
             Min = Best.Qb(0, PES_iAkt.iAktPop, k)
             Max = Best.Qb(0, PES_iAkt.iAktPop, k)
             For j = 0 To mSettings.PES.N_Eltern - 1
-                If (Min > Best.Qb(j, PES_iAkt.iAktPop, k)) Then Min = Best.Qb(j, PES_iAkt.iAktPop, k)
-                If (Max < Best.Qb(j, PES_iAkt.iAktPop, k)) Then Max = Best.Qb(j, PES_iAkt.iAktPop, k)
+                If Min > Best.Qb(j, PES_iAkt.iAktPop, k) Then Min = Best.Qb(j, PES_iAkt.iAktPop, k)
+                If Max < Best.Qb(j, PES_iAkt.iAktPop, k) Then Max = Best.Qb(j, PES_iAkt.iAktPop, k)
             Next j
             MinMax(k) = Max - Min
         Next k
@@ -1571,7 +1571,7 @@ Public Class PES
 
         For i = 0 To Nachbarn.GetUpperBound(0)
             For j = i To Nachbarn.GetUpperBound(0)
-                If (Nachbarn(i).distance > Nachbarn(j).distance) Then
+                If Nachbarn(i).distance > Nachbarn(j).distance Then
                     swap = Nachbarn(i)
                     Nachbarn(i) = Nachbarn(j)
                     Nachbarn(j) = swap
@@ -1607,7 +1607,7 @@ Public Class PES
         For k = 0 To Me.mProblem.NumPrimObjective - 1
             For i = 0 To mSettings.PES.N_Eltern - 1
                 For j = 0 To mSettings.PES.N_Eltern - 1
-                    If (QbTemp(i, PES_iAkt.iAktPop, k) < QbTemp(j, PES_iAkt.iAktPop, k)) Then
+                    If QbTemp(i, PES_iAkt.iAktPop, k) < QbTemp(j, PES_iAkt.iAktPop, k) Then
                         swap = QbTemp(i, PES_iAkt.iAktPop, k)
                         QbTemp(i, PES_iAkt.iAktPop, k) = QbTemp(j, PES_iAkt.iAktPop, k)
                         QbTemp(j, PES_iAkt.iAktPop, k) = swap
@@ -1636,7 +1636,7 @@ Public Class PES
         'XnTemp() die zu prüfenden (skalierten) Werte
 
         Dim isOK As Boolean = False
-        If (AktPara(ipara).Beziehung = Relationship.none) Then
+        If AktPara(ipara).Beziehung = Relationship.none Then
             'Keine Beziehung vorhanden
             isOK = True
         Else
@@ -1645,13 +1645,13 @@ Public Class PES
             Dim ref As Double = AktPara(ipara - 1).Min + (AktPara(ipara - 1).Max - AktPara(ipara - 1).Min) * XnTemp(ipara - 1)
             Select Case AktPara(ipara).Beziehung
                 Case Relationship.smaller_than
-                    If (wert < ref) Then isOK = True
+                    If wert < ref Then isOK = True
                 Case Relationship.smaller_equal
-                    If (wert <= ref) Then isOK = True
+                    If wert <= ref Then isOK = True
                 Case Relationship.larger_than
-                    If (wert > ref) Then isOK = True
+                    If wert > ref Then isOK = True
                 Case Relationship.larger_equal
-                    If (wert >= ref) Then isOK = True
+                    If wert >= ref Then isOK = True
             End Select
         End If
 
@@ -1668,7 +1668,7 @@ Public Class PES
         'XeTemp die aktuellen Werte
 
         Dim isOK As Boolean = False
-        If (AktPara(ipara).Beziehung = Relationship.none) Then
+        If AktPara(ipara).Beziehung = Relationship.none Then
             'Keine Beziehung vorhanden
             isOK = True
         Else
@@ -1677,13 +1677,13 @@ Public Class PES
             Dim ref As Double = AktPara(ipara - 1).Min + (AktPara(ipara - 1).Max - AktPara(ipara - 1).Min) * XeTemp(ipara - 1, iElter, PES_iAkt.iAktPop)
             Select Case AktPara(ipara).Beziehung
                 Case Relationship.smaller_than
-                    If (wert < ref) Then isOK = True
+                    If wert < ref Then isOK = True
                 Case Relationship.smaller_equal
-                    If (wert <= ref) Then isOK = True
+                    If wert <= ref Then isOK = True
                 Case Relationship.larger_than
-                    If (wert > ref) Then isOK = True
+                    If wert > ref Then isOK = True
                 Case Relationship.larger_equal
-                    If (wert >= ref) Then isOK = True
+                    If wert >= ref Then isOK = True
             End Select
         End If
 

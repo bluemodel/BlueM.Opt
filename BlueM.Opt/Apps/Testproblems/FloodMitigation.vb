@@ -135,25 +135,25 @@ Public Class FloodMitigation
         Dim f2 As Double = 0
 
         'Objective Function 1 and 2
-        f1 = -((p(0) - x_arr(4)) - (x_arr(0) - x_arr(1)))
+        f1 = -(p(0) - x_arr(4) - (x_arr(0) - x_arr(1)))
         f2 = -(0.09651 * (((8.0E-22 * Math.Pow(x_arr(0), 3)) - (0.00000000000008 * Math.Pow(x_arr(0), 2)) + (0.000003 * x_arr(0)) + 6.2034) * x_arr(4)))
 
-        f1 = f1 - ((p(1) - x_arr(5)) - (x_arr(1) - x_arr(2)))
+        f1 = f1 - (p(1) - x_arr(5) - (x_arr(1) - x_arr(2)))
         f2 = f2 - (0.09651 * (((8.0E-22 * Math.Pow(x_arr(1), 3)) - (0.00000000000008 * Math.Pow(x_arr(1), 2)) + (0.000003 * x_arr(1)) + 6.2034) * x_arr(5)))
 
-        f1 = f1 - ((p(2) - x_arr(6)) - (x_arr(2) - x_arr(3)))
+        f1 = f1 - (p(2) - x_arr(6) - (x_arr(2) - x_arr(3)))
         f2 = f2 - (0.09651 * (((8.0E-22 * Math.Pow(x_arr(2), 3)) - (0.00000000000008 * Math.Pow(x_arr(2), 2)) + (0.000003 * x_arr(2)) + 6.2034) * x_arr(6)))
 
-        f1 = f1 - ((p(3) - x_arr(7)) - (x_arr(3) - x_arr(4)))
+        f1 = f1 - (p(3) - x_arr(7) - (x_arr(3) - x_arr(4)))
         f2 = f2 - (0.09651 * (((8.0E-22 * Math.Pow(x_arr(3), 3)) - (0.00000000000008 * Math.Pow(x_arr(3), 2)) + (0.000003 * x_arr(3)) + 6.2034) * x_arr(7)))
 
         'Constraints
         '-----------
         Dim contrain(3) As Double
-        contrain(0) = (x_arr(0) - Storage - p(0) + x_arr(4))
-        contrain(1) = (x_arr(1) - x_arr(0) - p(1) + x_arr(5))
-        contrain(2) = (x_arr(2) - x_arr(1) - p(2) + x_arr(6))
-        contrain(3) = (x_arr(3) - x_arr(2) - p(3) + x_arr(7))
+        contrain(0) = x_arr(0) - Storage - p(0) + x_arr(4)
+        contrain(1) = x_arr(1) - x_arr(0) - p(1) + x_arr(5)
+        contrain(2) = x_arr(2) - x_arr(1) - p(2) + x_arr(6)
+        contrain(3) = x_arr(3) - x_arr(2) - p(3) + x_arr(7)
 
         'Give Back the Penalties and Constraints
         ind.Objectives(0) = f1
