@@ -192,18 +192,21 @@ Partial Public Class SolutionDialog
 
     End Sub
 
-    'Nicht angehakte Lösungen aus Lösungsauwahl entfernen
-    '****************************************************
+    ''' <summary>
+    ''' Handles the unselect button click event
+    ''' Removes all rows that are not checked and raises the SelectedSolutionsChanged event
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
     Private Sub ToolStripButton_unselect_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton_unselect.Click
 
-        'Zeilen löschen
-        For Each row As DataGridViewRow In Me.DataGridView1.Rows
-            If row.Cells(0).Value = "False" Then
-                Me.DataGridView1.Rows.Remove(row)
+        'Remove rows that are not checked
+        For i As Integer = Me.DataGridView1.Rows.Count - 1 To 0 Step -1
+            If Convert.ToBoolean(Me.DataGridView1.Rows(i).Cells(0).Value) = False Then
+                Me.DataGridView1.Rows.RemoveAt(i)
             End If
         Next
-
-        'Event auslösen
+        'Raise event to notify that the selected solutions have changed
         RaiseEvent SelectedSolutionsChanged(Me.checkedSolutions)
 
     End Sub
