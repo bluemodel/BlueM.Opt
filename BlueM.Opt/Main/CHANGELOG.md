@@ -10,7 +10,7 @@ NEW:
 
 FIXED:
 * Fixed Talsim5 database connections sometimes not being closed properly
-* Fixed the *Unselect the unchecked solution* button in the selected solutions dialog not working properly
+* Fixed the *Unselect the unchecked solution* button in the selected solutions dialog not working properly when multiple solutions are unchecked
 
 CHANGED:
 * Updated TeeChart to v6.2026.11.11
