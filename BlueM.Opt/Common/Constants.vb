@@ -22,7 +22,7 @@
 Public Module Constants
 
     'URL zur Hilfe
-    Public Const HelpURL As String = "http://wiki.bluemodel.org/index.php/BlueM.Opt"
+    Public Const HelpURL As String = "https://wiki.bluemodel.org/index.php/BlueM.Opt"
 
     'Verschiedenes
     Public Const eol As String = Chr(13) & Chr(10)             'Zeilenumbruch
