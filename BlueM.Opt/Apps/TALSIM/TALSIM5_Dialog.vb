@@ -17,6 +17,7 @@
 '
 Imports System.Windows.Forms
 Imports Microsoft.Data.Sqlite
+Imports BlueM.Opt.Common
 
 Friend Class TALSIM5_Dialog
 
@@ -102,6 +103,15 @@ Friend Class TALSIM5_Dialog
         Me.ComboBox_Scenario.Items.AddRange(scenarios.ToArray())
         Me.ComboBox_Scenario.SelectedIndex = 0
 
+        'guess the timeseries path from the database path (usually subfolder "<db_name>_zre")
+        Dim dbDir As String = IO.Path.GetDirectoryName(dbPath)
+        Dim timeseriesDir As String = IO.Path.Combine(dbDir, IO.Path.GetFileNameWithoutExtension(dbPath) & "_zre")
+        If Not IO.Directory.Exists(timeseriesDir) Then
+            'use the database directory as timeseries path if the guessed path does not exist
+            timeseriesDir = dbDir
+        End If
+        Me.TextBox_TimeseriesPath.Text = timeseriesDir
+
     End Sub
 
     Private Sub ComboBox_Scenario_SelectedIndexChanged(sender As Object, e As EventArgs) Handles ComboBox_Scenario.SelectedIndexChanged
@@ -153,20 +163,43 @@ Friend Class TALSIM5_Dialog
     End Sub
 
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
+        'Check SelectedScenario
         If Me.SelectedScenario Is Nothing Then
             MessageBox.Show("Please select a scenario!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             Return
         End If
+        'Check SelectedSimulation
         If Me.SelectedSimulation Is Nothing Then
             MessageBox.Show("Please select a simulation!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             Return
         End If
+        'check TimeseriesPath
         If Me.TimeseriesPath = "" Then
             MessageBox.Show("Please select a timeseries path!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             Return
         ElseIf Not IO.Directory.Exists(Me.TimeseriesPath) Then
             MessageBox.Show("The selected timeseries path does not exist!", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error)
             Return
+        Else
+            'check whether TimeseriesPath contains BIN files
+            Dim timeSeriesFiles As IEnumerable(Of String) = IO.Directory.EnumerateFiles(Me.TimeseriesPath)
+            Dim binFilesDetected As Boolean = False
+            For Each file As String In timeSeriesFiles
+                If IO.Path.GetExtension(file).ToLower() = ".bin" Then
+                    binFilesDetected = True
+                    Exit For
+                End If
+            Next
+            'if NO BIN files found, warn the user and ask for confirmation to continue
+            If Not binFilesDetected Then
+                Dim dlgResult As DialogResult = MessageBox.Show(
+                    "The selected timeseries path does not contain any BIN files!" & Constants.eol &
+                    "Are you sure?",
+                    "Warning", MessageBoxButtons.YesNo, MessageBoxIcon.Warning)
+                If dlgResult = DialogResult.No Then
+                    Return
+                End If
+            End If
         End If
         Me.DialogResult = DialogResult.OK
         Me.Close()

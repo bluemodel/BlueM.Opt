@@ -4,6 +4,7 @@
 Version 2.7.0
 -------------
 NEW:
+* Talsim5: the path to the timeseries folder is now guessed automatically and checked before acceptance
 * Added NDND test problem
 
 CHANGED:
