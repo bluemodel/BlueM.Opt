@@ -119,8 +119,8 @@ Partial Public Class Monitor
             .Axes.Left.MinimumOffset = 3
             .Axes.Right.Visible = False
             .Axes.Top.Visible = False
-            .Chart.Axes.Left.Ticks.Color = Drawing.Color.Black
-            .Chart.Axes.Right.Ticks.Color = Drawing.Color.Black
+            .Chart.Axes.Left.Ticks.Color = Color.Black
+            .Chart.Axes.Right.Ticks.Color = Color.Black
             .Chart.Axes.Left.Ticks.Width = 1
             .Chart.Axes.Right.Ticks.Width = 1
             .BackColor = Color.Transparent
@@ -132,7 +132,7 @@ Partial Public Class Monitor
             .Legend.ActiveStyle = Steema.TeeChart.LegendActiveStyles.CheckBox
             .Location = New System.Drawing.Point(0, 0)
             .Panel.Brush.Color = Color.Transparent
-            .Panel.Color = Drawing.Color.White
+            .Panel.Color = Color.White
             .Panel.Bevel.Outer = Steema.TeeChart.Drawing.BevelStyles.None
             .Panel.Bevel.Inner = Steema.TeeChart.Drawing.BevelStyles.None
             'Farbverlauf am Rand das Chart

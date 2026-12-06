@@ -15,6 +15,7 @@
 'You should have received a copy of the GNU General Public License
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
+Imports System.Drawing
 Imports BlueM.Opt.Common
 
 ''' <summary>
@@ -94,7 +95,7 @@ Public Class Beale
             .Axis = Diag.Axes.Left,
             .Value = Ausgangswert
         }
-        colorline1.Pen.Color = Drawing.Color.Green
+        colorline1.Pen.Color = Color.Green
 
     End Sub
 

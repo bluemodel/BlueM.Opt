@@ -106,7 +106,7 @@ Public Class Schwefel24
             .Axis = Diag.Axes.Left,
             .Value = Ausgangswert
         }
-        colorline1.Pen.Color = Drawing.Color.Red
+        colorline1.Pen.Color = Color.Red
 
     End Sub
 

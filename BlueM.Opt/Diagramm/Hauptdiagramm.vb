@@ -62,9 +62,9 @@ Public Class Hauptdiagramm
             .Panel.Gradient.Visible = False
             .Walls.Visible = False
             '*Das Panel---
-            .Panel.Color = Drawing.Color.White
-            .Chart.Axes.Left.Ticks.Color = Drawing.Color.Black
-            .Chart.Axes.Right.Ticks.Color = Drawing.Color.Black
+            .Panel.Color = Color.White
+            .Chart.Axes.Left.Ticks.Color = Color.Black
+            .Chart.Axes.Right.Ticks.Color = Color.Black
             .Chart.Axes.Left.Ticks.Width = 1
             .Chart.Axes.Right.Ticks.Width = 1
 
