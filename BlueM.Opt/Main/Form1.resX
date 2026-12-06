@@ -117,15 +117,6 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="MenuStrip1.GenerateMember" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>False</value>
-  </metadata>
-  <metadata name="MenuStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>334, 4</value>
-  </metadata>
-  <metadata name="MenuItem_Info.GenerateMember" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>False</value>
-  </metadata>
   <metadata name="ToolStripSeparator4.GenerateMember" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
     <value>False</value>
   </metadata>
@@ -160,14 +151,14 @@
   <data name="ToolStripButton_CustomPlot.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8
-        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGxSURBVDhPYxgQ8NXbt+CTq+uDz/ZOBVAh0sBHZ5fHf2ZO
+        YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAGuSURBVDhPYxgQ8NXbt+CTq+uDz/ZOBVAh0sBHZ5fHf2ZO
         ///J3O4hVIh48D80lO2zrf3dT+bm7z8aWZDugk/Wjr0fTW12AQ1ihgrhBi71Fwvsq889dKo6Bbbpk7Vd
-        4AdjmyefDGxEwQpA4FdW+vqvifG/fyUnrocKwYFzzeknczZe+F8wf+//yIxVZ18YOX7rCaxpNs/a1maa
-        tuGBUdraAoavCfG//23d9P9zePjfX5GRZlC9DC61p+ytKw9/sCk69MYtf1f1M1PH22tckreZZm9ZrZe0
-        +nfPwgP/deNWPGD4mZiw/nNMzO9v4eGXPgcG3vvm63tyRVzTIvuiYw9tSg/Zgwz7aGwx84Oe6UawyUBg
-        lLK2wCBp5SPd+MWogRhaf4WtP3ny7jPuMZ/e2Dq9em9ife2VjtGf9+omX98pGfNDlWEH9vUnJRyqTh2z
-        Lz2y1KLwGOd7UyuDV4bmf/9Nm/L/hbrWH6gyTOBSe77AuerMc5vKw2+AmkuhwmDwVttw/QsFjd9vFbUx
-        AhgOnMpPPpi85uJ/u7L9L6FCpAH7imMFtqUHH1gX7icvXQ8wYGAAAG62vkphGeHYAAAAAElFTkSuQmCC
+        4AdjmyefDGxEwQpA4FdW+vqP8fG/fyUnrocKwYFzzeknczZe+F8wf+//yIxVZ1/oOX7rCaxpNs/a1maa
+        tuGBUdraAgaQ5n9bN/1/Hxz891dkpBlUL4NL7Sl768rDH2yKDr1xy99V/czU8fYal+RtptlbVmvFL//d
+        s/DAf924FQ8YfiYmrH8fE/P7W3j4pc+Bgfe++fqeXBHXtMi+6NhDm9JD9iDDPhpbzPygZ7oRbDIQGKWs
+        LTBIWvlIN34xaiCG1l9h60+evPuMS8SnN7ZOr96bWF97pqX3572aydd3Ssb8UGXYgX39SQmHqlPH7EuP
+        LLUoPMb53tTK4Jmh+d9/06b8f6Ku9QeqDBO41J4vcK4689ym8tAboOZSqDAYvNU2XP9EXuX3W0VtjACG
+        A6fykw8mr7n4365s/0uoEGnAvuJYgW3pwQfWhfvJS9cDDBgYANxgvfxarc78AAAAAElFTkSuQmCC
 </value>
   </data>
   <metadata name="StatusStrip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">

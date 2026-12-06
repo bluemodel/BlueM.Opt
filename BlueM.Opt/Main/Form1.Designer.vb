@@ -25,8 +25,6 @@ Partial Class Form1
     'Das Verändern mit dem Code-Editor ist nicht möglich.
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
         Me.components = New System.ComponentModel.Container()
-        Dim MenuStrip1 As System.Windows.Forms.MenuStrip
-        Dim MenuItem_Info As System.Windows.Forms.ToolStripMenuItem
         Dim ToolStripSeparator4 As System.Windows.Forms.ToolStripSeparator
         Dim ToolStripSeparator3 As System.Windows.Forms.ToolStripSeparator
         Dim ToolStripSeparator5 As System.Windows.Forms.ToolStripSeparator
@@ -35,9 +33,6 @@ Partial Class Form1
         Dim ToolStripSeparator7 As System.Windows.Forms.ToolStripSeparator
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Form1))
         Dim Margins1 As Steema.TeeChart.Margins = New Steema.TeeChart.Margins()
-        Me.ToolStripMenuItem_Help = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripMenuItem_Changelog = New System.Windows.Forms.ToolStripMenuItem()
-        Me.ToolStripMenuItem_About = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolTip1 = New System.Windows.Forms.ToolTip(Me.components)
         Me.Button_Start = New System.Windows.Forms.Button()
         Me.Button_Stop = New System.Windows.Forms.Button()
@@ -67,58 +62,23 @@ Partial Class Form1
         Me.ToolStripButton_Scatterplot = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripButton_CustomPlot = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripButton_SelectedSolutions = New System.Windows.Forms.ToolStripButton()
+        Me.ToolStripDropDownButton_Help = New System.Windows.Forms.ToolStripDropDownButton()
+        Me.ToolStripMenuItem_Help = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem_Changelog = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripMenuItem_About = New System.Windows.Forms.ToolStripMenuItem()
         Me.StatusStrip1 = New System.Windows.Forms.StatusStrip()
         Me.Hauptdiagramm1 = New BlueM.Opt.Diagramm.Hauptdiagramm()
         Me.EVO_Opt_Verlauf1 = New BlueM.Opt.EVO_Opt_Verlauf()
         Me.EVO_Einstellungen1 = New BlueM.Opt.EVO_Einstellungen()
-        MenuStrip1 = New System.Windows.Forms.MenuStrip()
-        MenuItem_Info = New System.Windows.Forms.ToolStripMenuItem()
         ToolStripSeparator4 = New System.Windows.Forms.ToolStripSeparator()
         ToolStripSeparator3 = New System.Windows.Forms.ToolStripSeparator()
         ToolStripSeparator5 = New System.Windows.Forms.ToolStripSeparator()
         ToolStripSeparator6 = New System.Windows.Forms.ToolStripSeparator()
         ToolStripSeparator8 = New System.Windows.Forms.ToolStripSeparator()
         ToolStripSeparator7 = New System.Windows.Forms.ToolStripSeparator()
-        MenuStrip1.SuspendLayout()
         Me.GroupBox_Anwendung.SuspendLayout()
         Me.ToolStrip1.SuspendLayout()
         Me.SuspendLayout()
-        '
-        'MenuStrip1
-        '
-        MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {MenuItem_Info})
-        MenuStrip1.Location = New System.Drawing.Point(0, 0)
-        MenuStrip1.Name = "MenuStrip1"
-        MenuStrip1.RightToLeft = System.Windows.Forms.RightToLeft.No
-        MenuStrip1.Size = New System.Drawing.Size(722, 24)
-        MenuStrip1.TabIndex = 15
-        MenuStrip1.Text = "MenuStrip1"
-        '
-        'MenuItem_Info
-        '
-        MenuItem_Info.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right
-        MenuItem_Info.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem_Help, Me.ToolStripMenuItem_Changelog, Me.ToolStripMenuItem_About})
-        MenuItem_Info.Name = "MenuItem_Info"
-        MenuItem_Info.Size = New System.Drawing.Size(24, 20)
-        MenuItem_Info.Text = "?"
-        '
-        'ToolStripMenuItem_Help
-        '
-        Me.ToolStripMenuItem_Help.Name = "ToolStripMenuItem_Help"
-        Me.ToolStripMenuItem_Help.Size = New System.Drawing.Size(180, 22)
-        Me.ToolStripMenuItem_Help.Text = "Help"
-        '
-        'ToolStripMenuItem_Changelog
-        '
-        Me.ToolStripMenuItem_Changelog.Name = "ToolStripMenuItem_Changelog"
-        Me.ToolStripMenuItem_Changelog.Size = New System.Drawing.Size(180, 22)
-        Me.ToolStripMenuItem_Changelog.Text = "Changelog"
-        '
-        'ToolStripMenuItem_About
-        '
-        Me.ToolStripMenuItem_About.Name = "ToolStripMenuItem_About"
-        Me.ToolStripMenuItem_About.Size = New System.Drawing.Size(180, 22)
-        Me.ToolStripMenuItem_About.Text = "About"
         '
         'ToolStripSeparator4
         '
@@ -154,7 +114,7 @@ Partial Class Form1
         '
         Me.Button_Start.BackColor = System.Drawing.SystemColors.Control
         Me.Button_Start.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button_Start.Location = New System.Drawing.Point(4, 106)
+        Me.Button_Start.Location = New System.Drawing.Point(4, 86)
         Me.Button_Start.Name = "Button_Start"
         Me.Button_Start.Size = New System.Drawing.Size(165, 38)
         Me.Button_Start.TabIndex = 3
@@ -166,7 +126,7 @@ Partial Class Form1
         '
         Me.Button_Stop.Enabled = False
         Me.Button_Stop.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Button_Stop.Location = New System.Drawing.Point(176, 106)
+        Me.Button_Stop.Location = New System.Drawing.Point(176, 86)
         Me.Button_Stop.Name = "Button_Stop"
         Me.Button_Stop.Size = New System.Drawing.Size(59, 38)
         Me.Button_Stop.TabIndex = 21
@@ -187,7 +147,7 @@ Partial Class Form1
         Me.GroupBox_Anwendung.Controls.Add(Me.ComboBox_Methode)
         Me.GroupBox_Anwendung.Controls.Add(Me.Label_Datensatz)
         Me.GroupBox_Anwendung.Font = New System.Drawing.Font("Microsoft Sans Serif", 8.25!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.GroupBox_Anwendung.Location = New System.Drawing.Point(4, 48)
+        Me.GroupBox_Anwendung.Location = New System.Drawing.Point(4, 28)
         Me.GroupBox_Anwendung.Name = "GroupBox_Anwendung"
         Me.GroupBox_Anwendung.Size = New System.Drawing.Size(714, 50)
         Me.GroupBox_Anwendung.TabIndex = 0
@@ -266,8 +226,8 @@ Partial Class Form1
         '
         'ToolStrip1
         '
-        Me.ToolStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripButton_New, ToolStripSeparator7, Me.ToolStripSplitButton_Settings, ToolStripSeparator5, Me.ToolStripSplitButton_ErgebnisDB, ToolStripSeparator4, Me.ToolStripSplitButton_Diagramm, ToolStripSeparator3, Me.ToolStripButton_Monitor, ToolStripSeparator6, Me.ToolStripButton_Scatterplot, Me.ToolStripButton_CustomPlot, ToolStripSeparator8, Me.ToolStripButton_SelectedSolutions})
-        Me.ToolStrip1.Location = New System.Drawing.Point(0, 24)
+        Me.ToolStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripButton_New, ToolStripSeparator7, Me.ToolStripSplitButton_Settings, ToolStripSeparator5, Me.ToolStripSplitButton_ErgebnisDB, ToolStripSeparator4, Me.ToolStripSplitButton_Diagramm, ToolStripSeparator3, Me.ToolStripButton_Monitor, ToolStripSeparator6, Me.ToolStripButton_Scatterplot, Me.ToolStripButton_CustomPlot, ToolStripSeparator8, Me.ToolStripButton_SelectedSolutions, Me.ToolStripDropDownButton_Help})
+        Me.ToolStrip1.Location = New System.Drawing.Point(0, 0)
         Me.ToolStrip1.Name = "ToolStrip1"
         Me.ToolStrip1.Size = New System.Drawing.Size(722, 25)
         Me.ToolStrip1.TabIndex = 19
@@ -405,6 +365,36 @@ Partial Class Form1
         Me.ToolStripButton_SelectedSolutions.Size = New System.Drawing.Size(23, 22)
         Me.ToolStripButton_SelectedSolutions.Text = "Show selected solutions window"
         Me.ToolStripButton_SelectedSolutions.ToolTipText = "Show selected solutions window"
+        '
+        'ToolStripDropDownButton_Help
+        '
+        Me.ToolStripDropDownButton_Help.Alignment = System.Windows.Forms.ToolStripItemAlignment.Right
+        Me.ToolStripDropDownButton_Help.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image
+        Me.ToolStripDropDownButton_Help.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripMenuItem_Help, Me.ToolStripMenuItem_Changelog, Me.ToolStripMenuItem_About})
+        Me.ToolStripDropDownButton_Help.Image = Global.BlueM.Opt.My.Resources.Resources.help
+        Me.ToolStripDropDownButton_Help.ImageTransparentColor = System.Drawing.Color.Magenta
+        Me.ToolStripDropDownButton_Help.Name = "ToolStripDropDownButton_Help"
+        Me.ToolStripDropDownButton_Help.Size = New System.Drawing.Size(29, 22)
+        Me.ToolStripDropDownButton_Help.Text = "Help"
+        Me.ToolStripDropDownButton_Help.ToolTipText = "Help"
+        '
+        'ToolStripMenuItem_Help
+        '
+        Me.ToolStripMenuItem_Help.Name = "ToolStripMenuItem_Help"
+        Me.ToolStripMenuItem_Help.Size = New System.Drawing.Size(180, 22)
+        Me.ToolStripMenuItem_Help.Text = "Help"
+        '
+        'ToolStripMenuItem_Changelog
+        '
+        Me.ToolStripMenuItem_Changelog.Name = "ToolStripMenuItem_Changelog"
+        Me.ToolStripMenuItem_Changelog.Size = New System.Drawing.Size(180, 22)
+        Me.ToolStripMenuItem_Changelog.Text = "Changelog"
+        '
+        'ToolStripMenuItem_About
+        '
+        Me.ToolStripMenuItem_About.Name = "ToolStripMenuItem_About"
+        Me.ToolStripMenuItem_About.Size = New System.Drawing.Size(180, 22)
+        Me.ToolStripMenuItem_About.Text = "About"
         '
         'StatusStrip1
         '
@@ -1150,7 +1140,7 @@ Partial Class Form1
         '
         '
         Me.Hauptdiagramm1.Legend.Title.Shadow.Brush.Color = System.Drawing.Color.DarkGray
-        Me.Hauptdiagramm1.Location = New System.Drawing.Point(241, 106)
+        Me.Hauptdiagramm1.Location = New System.Drawing.Point(241, 86)
         Me.Hauptdiagramm1.MinimumSize = New System.Drawing.Size(477, 0)
         Me.Hauptdiagramm1.Name = "Hauptdiagramm1"
         '
@@ -1188,7 +1178,7 @@ Partial Class Form1
         Margins1.Right = 100
         Margins1.Top = 100
         Me.Hauptdiagramm1.Printer.Margins = Margins1
-        Me.Hauptdiagramm1.Size = New System.Drawing.Size(477, 627)
+        Me.Hauptdiagramm1.Size = New System.Drawing.Size(477, 647)
         '
         '
         '
@@ -1411,9 +1401,9 @@ Partial Class Form1
         '
         Me.EVO_Einstellungen1.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
-        Me.EVO_Einstellungen1.Location = New System.Drawing.Point(4, 148)
+        Me.EVO_Einstellungen1.Location = New System.Drawing.Point(4, 130)
         Me.EVO_Einstellungen1.Name = "EVO_Einstellungen1"
-        Me.EVO_Einstellungen1.Size = New System.Drawing.Size(244, 707)
+        Me.EVO_Einstellungen1.Size = New System.Drawing.Size(244, 725)
         Me.EVO_Einstellungen1.TabIndex = 2
         '
         'Form1
@@ -1430,16 +1420,12 @@ Partial Class Form1
         Me.Controls.Add(Me.EVO_Opt_Verlauf1)
         Me.Controls.Add(Me.ToolStrip1)
         Me.Controls.Add(Me.Hauptdiagramm1)
-        Me.Controls.Add(MenuStrip1)
         Me.Controls.Add(Me.EVO_Einstellungen1)
         Me.Icon = CType(resources.GetObject("$this.Icon"), System.Drawing.Icon)
-        Me.MainMenuStrip = MenuStrip1
         Me.MinimumSize = New System.Drawing.Size(730, 500)
         Me.Name = "Form1"
         Me.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen
         Me.Text = "BlueM.Opt"
-        MenuStrip1.ResumeLayout(False)
-        MenuStrip1.PerformLayout()
         Me.GroupBox_Anwendung.ResumeLayout(False)
         Me.GroupBox_Anwendung.PerformLayout()
         Me.ToolStrip1.ResumeLayout(False)
@@ -1460,8 +1446,6 @@ Partial Class Form1
     Private WithEvents Label_Methode As System.Windows.Forms.Label
     Friend WithEvents Button_BrowseDatensatz As System.Windows.Forms.Button
     Friend WithEvents ComboBox_Datensatz As System.Windows.Forms.ComboBox
-    Private WithEvents ToolStripMenuItem_About As System.Windows.Forms.ToolStripMenuItem
-    Private WithEvents ToolStripMenuItem_Help As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStrip1 As System.Windows.Forms.ToolStrip
     Friend WithEvents StatusStrip1 As System.Windows.Forms.StatusStrip
     Private WithEvents ToolStripSplitButton_Diagramm As System.Windows.Forms.ToolStripSplitButton
@@ -1481,6 +1465,9 @@ Partial Class Form1
     Private WithEvents ToolStripButton_Monitor As System.Windows.Forms.ToolStripButton
     Private WithEvents ToolStripMenuItem_SettingsLoad As System.Windows.Forms.ToolStripMenuItem
     Friend WithEvents ToolStripButton_SelectedSolutions As System.Windows.Forms.ToolStripButton
-    Friend WithEvents ToolStripMenuItem_Changelog As ToolStripMenuItem
     Friend WithEvents ToolStripButton_CustomPlot As ToolStripButton
+    Friend WithEvents ToolStripDropDownButton_Help As ToolStripDropDownButton
+    Private WithEvents ToolStripMenuItem_Help As ToolStripMenuItem
+    Private WithEvents ToolStripMenuItem_About As ToolStripMenuItem
+    Friend WithEvents ToolStripMenuItem_Changelog As ToolStripMenuItem
 End Class
