@@ -49,7 +49,18 @@
     <UseWindowsForms>true</UseWindowsForms>
     <Deterministic>false</Deterministic>
     <EnableDefaultItems>false</EnableDefaultItems>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GenerateAssemblyFileVersionAttribute>false</GenerateAssemblyFileVersionAttribute>
+    <Description>BlueM.Opt is part of the BlueM software package.
+
+BlueM.Opt is an optimization framework for optimization, autocalibration and sensitivity analysis of model parameters and the visualization thereof.
+
+Included simulation models:
+* BlueM.Sim v0.9.8 (https://www.bluemodel.org)
+* Talsim (https://www.talsim.de/)</Description>
+    <Company>BlueM Dev Group</Company>
+    <Copyright>Copyright © BlueM Dev Group</Copyright>
+    <AssemblyVersion>2.7.0.*</AssemblyVersion>
     <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
@@ -178,7 +189,6 @@
       <DependentUpon>Application.myapp</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Resources.Designer.vb">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
