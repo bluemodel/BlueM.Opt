@@ -111,13 +111,12 @@ Public Class Hauptdiagramm
                 .Chart.Aspect.Orthogonal = False
                 .Chart.Aspect.Perspective = 62
                 .Chart.Aspect.Rotation = 329
-                .Chart.Aspect.SmoothingMode = Drawing2D.SmoothingMode.HighQuality
                 .Chart.Aspect.VertOffset = -20
                 .Chart.Aspect.Zoom = 66
 
                 'Rotate Tool
                 Dim rotate As New Steema.TeeChart.Tools.Rotate(.Chart) With {
-                    .Button = Windows.Forms.MouseButtons.Right
+                    .Button = Steema.TeeChart.Drawing.MouseButtons.Right
                 }
 
             End If

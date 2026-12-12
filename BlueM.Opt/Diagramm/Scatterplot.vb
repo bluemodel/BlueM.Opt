@@ -393,9 +393,9 @@ Partial Public Class Scatterplot
                         .Tools.Clear(True)
                         'Serien unsichtbar machen
                         For Each s As Steema.TeeChart.Styles.Points In .Series
-                            s.Cursor = Cursors.Default          'Kein Hand-Cursor
-                            s.Pointer.Color = Color.Empty       'Punkte unsichtbar
-                            s.Pointer.Pen.Color = Color.Empty   'Punkte unsichtbar
+                            s.Cursor = Steema.TeeChart.Drawing.Cursors.Default   'Kein Hand-Cursor
+                            s.Pointer.Color = Color.Empty                        'Punkte unsichtbar
+                            s.Pointer.Pen.Color = Color.Empty                    'Punkte unsichtbar
                         Next
                     Else
                         'add event handlers
@@ -644,9 +644,9 @@ Partial Public Class Scatterplot
                         .Tools.Clear(True)
                         'Serien unsichtbar machen
                         For Each s As Steema.TeeChart.Styles.Points In .Series
-                            s.Cursor = Cursors.Default          'Kein Hand-Cursor
-                            s.Pointer.Color = Color.Empty       'Punkte unsichtbar
-                            s.Pointer.Pen.Color = Color.Empty   'Punkte unsichtbar
+                            s.Cursor = Steema.TeeChart.Drawing.Cursors.Default   'Kein Hand-Cursor
+                            s.Pointer.Color = Color.Empty                        'Punkte unsichtbar
+                            s.Pointer.Pen.Color = Color.Empty                    'Punkte unsichtbar
                         Next
                     Else
                         'add event handlers

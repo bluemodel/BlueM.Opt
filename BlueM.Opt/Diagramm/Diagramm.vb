@@ -110,7 +110,7 @@ Public Class Diagramm
         End If
 
         Call Me.add_MarksTips(serie)
-        serie.Cursor = Windows.Forms.Cursors.Hand
+        serie.Cursor = Steema.TeeChart.Drawing.Cursors.Hand
 
         Return serie
 
@@ -119,7 +119,7 @@ Public Class Diagramm
     'Serien-Initialisierung (Linie)
     'gibt die Serie zurück
     '******************************
-    Public Function getSeriesLine(ByVal title As String, _
+    Public Function getSeriesLine(ByVal title As String,
                                       Optional ByVal colorName As String = "") As Steema.TeeChart.Styles.Line
 
         Dim i As Integer
@@ -150,10 +150,10 @@ Public Class Diagramm
     'Serien-Initialisierung (3DPunkt)
     'gibt die Serie zurück
     '********************************
-    Public Function getSeries3DPoint(ByVal title As String, _
-                                      Optional ByVal colorName As String = "", _
-                                      Optional ByVal style As Steema.TeeChart.Styles.PointerStyles = Steema.TeeChart.Styles.PointerStyles.Circle, _
-                                      Optional ByVal size As Integer = 3, _
+    Public Function getSeries3DPoint(ByVal title As String,
+                                      Optional ByVal colorName As String = "",
+                                      Optional ByVal style As Steema.TeeChart.Styles.PointerStyles = Steema.TeeChart.Styles.PointerStyles.Circle,
+                                      Optional ByVal size As Integer = 3,
                                       Optional ByVal ColEach As Boolean = False) As Steema.TeeChart.Styles.Points3D
 
         Dim i As Integer
@@ -189,7 +189,7 @@ Public Class Diagramm
 
         'TODO: MarksTip funktioniert momentan nur in der XY-Ebene korrekt (#165)
         Call Me.add_MarksTips(serie)
-        serie.Cursor = Windows.Forms.Cursors.Hand
+        serie.Cursor = Steema.TeeChart.Drawing.Cursors.Hand
 
         Return serie
 
