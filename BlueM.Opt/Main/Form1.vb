@@ -1472,7 +1472,7 @@ Partial Public Class Form1
 
     'Klick auf Serie in Diagramm
     '***************************
-    Public Sub seriesClick(ByVal sender As Object, ByVal s As Steema.TeeChart.Styles.Series, ByVal valueIndex As Integer, ByVal e As System.Windows.Forms.MouseEventArgs)
+    Public Sub seriesClick(ByVal sender As Object, ByVal s As Steema.TeeChart.Styles.Series, ByVal valueIndex As Integer, ByVal e As Steema.TeeChart.Drawing.MouseEventArgs)
 
         'Notwendige Bedingungen überprüfen
         '---------------------------------
