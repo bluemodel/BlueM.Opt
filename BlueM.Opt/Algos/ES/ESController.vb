@@ -360,11 +360,11 @@ Public Class ESController
                     Me.myProgress.iNachf = 0
                     Me.myProgress.iGen = PES1.PES_iAkt.iAktGen + 1
 
-                    Windows.Forms.Application.DoEvents()
+                    System.Windows.Forms.Application.DoEvents()
 
                 Next 'Ende alle Generationen
                 'xxxxxxxxxxxxxxxxxxxxxxxxxxx
-                Windows.Forms.Application.DoEvents()
+                System.Windows.Forms.Application.DoEvents()
 
                 'POPULATIONS SELEKTIONSPROZESS  Schritt 1
                 '########################################
@@ -437,7 +437,7 @@ Public Class ESController
         'Verlauf aktualisieren (don't use iNachf as they are not always processed in order)
         Me.myProgress.NextNachf()
 
-        Windows.Forms.Application.DoEvents()
+        System.Windows.Forms.Application.DoEvents()
 
     End Sub
 

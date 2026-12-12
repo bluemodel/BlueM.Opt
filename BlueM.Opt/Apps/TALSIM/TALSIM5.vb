@@ -110,7 +110,7 @@ Public Class Talsim5
 
         If Not IO.File.Exists(exe_path) Then
             'use default location instead
-            exe_path = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "TALSIM\talsimw64.exe")
+            exe_path = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "TALSIM\talsimw64.exe")
             If My.Settings.TALSIM_path.Trim() <> "" Then
                 MsgBox($"UserSetting for TALSIM_path {My.Settings.TALSIM_path} was not found.{Constants.eol}Using default {exe_path} instead.", MsgBoxStyle.Information)
             End If
@@ -176,7 +176,7 @@ Public Class Talsim5
 
         'Show Talsim5 settings dialog
         Dim dlg As New TALSIM5_Dialog(Me.DBFile)
-        If dlg.ShowDialog() <> Windows.Forms.DialogResult.OK Then
+        If dlg.ShowDialog() <> System.Windows.Forms.DialogResult.OK Then
             Throw New Exception("Talsim5 settings not set!")
         End If
         'save settings from dialog
@@ -327,7 +327,7 @@ Public Class Talsim5
             'wait until finished
             Do
                 isFinished = proc.WaitForExit(100)
-                Windows.Forms.Application.DoEvents()
+                System.Windows.Forms.Application.DoEvents()
             Loop Until isFinished
             'close the process
             proc.Close()

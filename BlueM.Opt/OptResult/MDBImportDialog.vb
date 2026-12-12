@@ -71,7 +71,7 @@ Public Class MDBImportDialog
             'Mindestens eine X- und Y-Achse ausgewählt?
             If Me.ListBox_ZieleX.SelectedIndex = -1 Or Me.ListBox_ZieleY.SelectedIndex = -1 Then
                 MsgBox("Please select at least one X and Y axis!", MsgBoxStyle.Exclamation)
-                Me.DialogResult = Windows.Forms.DialogResult.None
+                Me.DialogResult = System.Windows.Forms.DialogResult.None
                 Exit Sub
             End If
         End If
@@ -83,7 +83,7 @@ Public Class MDBImportDialog
                     (Me.ListBox_ZieleX.SelectedIndex = Me.ListBox_ZieleZ.SelectedIndex Or
                     Me.ListBox_ZieleY.SelectedIndex = Me.ListBox_ZieleZ.SelectedIndex)) Then
                 MsgBox("Please select different axes for each objective function!", MsgBoxStyle.Exclamation)
-                Me.DialogResult = Windows.Forms.DialogResult.None
+                Me.DialogResult = System.Windows.Forms.DialogResult.None
                 Exit Sub
             End If
         End If

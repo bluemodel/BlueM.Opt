@@ -1260,7 +1260,7 @@ Partial Class ParameterSampling
     End Sub
 
     Friend WithEvents TChart1 As Steema.TeeChart.TChart
-    Friend WithEvents Button_Generate As Windows.Forms.Button
-    Friend WithEvents NumericUpDown1 As Windows.Forms.NumericUpDown
-    Friend WithEvents Label1 As Windows.Forms.Label
+    Friend WithEvents Button_Generate As System.Windows.Forms.Button
+    Friend WithEvents NumericUpDown1 As System.Windows.Forms.NumericUpDown
+    Friend WithEvents Label1 As System.Windows.Forms.Label
 End Class

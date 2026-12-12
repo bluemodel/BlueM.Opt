@@ -308,7 +308,7 @@ Public Class OptResult
         Me.db_path = IO.Path.Combine(workdir, filename)
 
         'Pfad zur Vorlage
-        Dim db_source_path As String = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "EVO.mdb")
+        Dim db_source_path As String = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "EVO.mdb")
 
         'Datei kopieren
         My.Computer.FileSystem.CopyFile(db_source_path, Me.db_path, True)

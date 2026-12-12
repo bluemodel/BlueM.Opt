@@ -18,7 +18,7 @@
 Imports BlueM.Opt.Common
 
 Public Class EVO_Einstellungen
-    Inherits Windows.Forms.UserControl
+    Inherits System.Windows.Forms.UserControl
 
 #Region "Eigenschaften"
 

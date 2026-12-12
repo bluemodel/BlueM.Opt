@@ -299,7 +299,7 @@ Partial Public Class Form1
         End If
 
         'Dialog anzeigen
-        If OpenFileDialog1.ShowDialog() = Windows.Forms.DialogResult.OK Then
+        If OpenFileDialog1.ShowDialog() = System.Windows.Forms.DialogResult.OK Then
 
             Try
                 'Settings aus Datei laden
@@ -602,7 +602,7 @@ Partial Public Class Form1
         DiagResult = OpenFileDialog1.ShowDialog()
 
         'Neuen Datensatz speichern
-        If DiagResult = Windows.Forms.DialogResult.OK Then
+        If DiagResult = System.Windows.Forms.DialogResult.OK Then
 
             pfad = OpenFileDialog1.FileName
 
@@ -1780,7 +1780,7 @@ Partial Public Class Form1
             Me.OpenFileDialog1.InitialDirectory = Sim1.WorkDir_Original
             diagresult = Me.OpenFileDialog1.ShowDialog()
 
-            If diagresult = Windows.Forms.DialogResult.OK Then
+            If diagresult = System.Windows.Forms.DialogResult.OK Then
 
                 sourceFile = Me.OpenFileDialog1.FileName
 
@@ -1790,7 +1790,7 @@ Partial Public Class Form1
 
                 diagresult = importDialog.ShowDialog()
 
-                If diagresult = Windows.Forms.DialogResult.OK Then
+                If diagresult = System.Windows.Forms.DialogResult.OK Then
 
                     'Cursor Wait
                     Cursor = Cursors.WaitCursor
@@ -2013,7 +2013,7 @@ Partial Public Class Form1
             Me.OpenFileDialog1.InitialDirectory = Sim1.WorkDir_Original
             diagresult = Me.OpenFileDialog1.ShowDialog()
 
-            If diagresult = Windows.Forms.DialogResult.OK Then
+            If diagresult = System.Windows.Forms.DialogResult.OK Then
 
                 sourceFile = Me.OpenFileDialog1.FileName
 
@@ -2021,7 +2021,7 @@ Partial Public Class Form1
                 diagresult = MsgBox("Should the optimization parameters of the comparison result be loaded as well?" & Constants.eol _
                                 & "(This requires that the optimization parameter definition of both results are identical!)", MsgBoxStyle.YesNo)
 
-                If diagresult = Windows.Forms.DialogResult.Yes Then
+                If diagresult = System.Windows.Forms.DialogResult.Yes Then
                     loadOptparameters = True
                 Else
                     loadOptparameters = False

@@ -1242,9 +1242,9 @@ Partial Class CustomPlot
 
     End Sub
 
-    Friend WithEvents ComboBox_OptParameters As Windows.Forms.ComboBox
-    Friend WithEvents Label1 As Windows.Forms.Label
-    Friend WithEvents Label2 As Windows.Forms.Label
-    Friend WithEvents ComboBox_ObjectiveFunctions As Windows.Forms.ComboBox
+    Friend WithEvents ComboBox_OptParameters As System.Windows.Forms.ComboBox
+    Friend WithEvents Label1 As System.Windows.Forms.Label
+    Friend WithEvents Label2 As System.Windows.Forms.Label
+    Friend WithEvents ComboBox_ObjectiveFunctions As System.Windows.Forms.ComboBox
     Friend WithEvents Diag As Diagramm
 End Class

@@ -1,11 +1,12 @@
-﻿<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <ProjectType>Local</ProjectType>
     <ProductVersion>9.0.30729</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>{FF1D5494-1205-4F3E-BD65-ADB8C6BD04D4}</ProjectGuid>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
+    <Platforms>x64</Platforms>
     <ApplicationIcon>Resources\EVO.ico</ApplicationIcon>
     <AssemblyKeyContainerName>
     </AssemblyKeyContainerName>
@@ -44,35 +45,12 @@
     <IsWebBootstrapper>true</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Deterministic>false</Deterministic>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <TargetFrameworkProfile />
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
-    <OutputPath>..\..\bin\x86\Debug\</OutputPath>
-    <DebugSymbols>true</DebugSymbols>
-    <DefineDebug>true</DefineDebug>
-    <DefineTrace>true</DefineTrace>
-    <DefineConstants>Win32 = True</DefineConstants>
-    <BaseAddress>285212672</BaseAddress>
-    <DocumentationFile>BlueM.Opt.xml</DocumentationFile>
-    <WarningLevel>1</WarningLevel>
-    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42353,42354,42355</NoWarn>
-    <DebugType>full</DebugType>
-    <PlatformTarget>x86</PlatformTarget>
-    <Prefer32Bit>false</Prefer32Bit>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
-    <DefineTrace>true</DefineTrace>
-    <OutputPath>..\..\bin\x86\Release\</OutputPath>
-    <DefineConstants>Win32 = True</DefineConstants>
-    <BaseAddress>285212672</BaseAddress>
-    <DocumentationFile>BlueM.Opt.xml</DocumentationFile>
-    <Optimize>true</Optimize>
-    <WarningLevel>1</WarningLevel>
-    <NoWarn>41999,42016,42017,42018,42019,42020,42021,42022,42032,42036,42353,42354,42355</NoWarn>
-    <PlatformTarget>x86</PlatformTarget>
-    <UseVSHostingProcess>false</UseVSHostingProcess>
-    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
     <DebugSymbols>true</DebugSymbols>
@@ -102,21 +80,6 @@
     <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System">
-      <Name>System</Name>
-    </Reference>
-    <Reference Include="System.Core">
-      <RequiredTargetFramework>3.5</RequiredTargetFramework>
-    </Reference>
-    <Reference Include="System.Drawing">
-      <Name>System.Drawing</Name>
-    </Reference>
-    <Reference Include="System.Windows.Forms">
-      <Name>System.Windows.Forms</Name>
-    </Reference>
-    <Reference Include="System.Xml">
-      <Name>System.XML</Name>
-    </Reference>
     <ProjectReference Include="..\..\BlueM.Wave\source\Wave.vbproj">
       <Project>{ce4132a2-2e2f-4f54-b66d-1baa928d499e}</Project>
       <Name>Wave</Name>
@@ -322,41 +285,18 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup />
-  <Import Project="$(MSBuildBinPath)\Microsoft.VisualBasic.targets" />
   <PropertyGroup>
+    <BlueMOutputDir>$(MSBuildProjectDirectory)\..\..\bin\$(Platform)\$(Configuration)\net10.0-windows\</BlueMOutputDir>
     <PreBuildEvent>
     </PreBuildEvent>
     <PostBuildEvent>:: copy license file to output
-COPY /Y $(SolutionDir)COPYING $(TargetDir)COPYING
+COPY /Y "$(SolutionDir)COPYING" "$(BlueMOutputDir)COPYING"
 :: copy BlueM.Sim assemblies to output
-XCOPY $(SolutionDir)BlueM.Opt\Apps\BlueM\$(PlatformName)\* $(TargetDir)BlueM /Y /S /I
+XCOPY "$(SolutionDir)BlueM.Opt\Apps\BlueM\$(Platform)\*" "$(BlueMOutputDir)BlueM" /Y /S /I
 :: copy BlueM.Wave .NET assemblies to output
-XCOPY $(SolutionDir)BlueM.Wave\source\bin\$(PlatformName)\$(ConfigurationName)\* $(TargetDir)BlueM.Wave /Y /S /I
-:: move BlueM.Wave native assemblies to subdir
-move /Y $(TargetDir)de $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)ams2004.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)amsT2004.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)DHI.Generic.MikeZero.DFS.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)DHI.Generic.MikeZero.EUM.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)DHI.PFS.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)DHI.Projections.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)DHIfl.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)ellipsoid.pfs $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)eum.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)EUM.ubg $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)EUM.xml $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)EUM_Default_Units.ubg $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)EUM_US_Units.ubg $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)map_projection.pfs $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)MathNet.Numerics.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)MzCart.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)Newtonsoft.Json.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)PdfSharp.Charting.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)PdfSharp.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)pfs2004.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)PureHDF.dll $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)state_plane_nad27.pfs $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)state_plane_nad83.pfs $(TargetDir)BlueM.Wave
-move /Y $(TargetDir)ufs.dll $(TargetDir)BlueM.Wave</PostBuildEvent>
+XCOPY "$(SolutionDir)BlueM.Wave\source\bin\$(Platform)\$(Configuration)\net10.0-windows\*" "$(BlueMOutputDir)BlueM.Wave" /Y /S /I</PostBuildEvent>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);WFO1000</NoWarn>
   </PropertyGroup>
 </Project>

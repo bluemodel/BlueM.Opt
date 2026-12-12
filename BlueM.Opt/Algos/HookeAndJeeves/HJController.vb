@@ -166,7 +166,7 @@ Public Class HJController
                 Call Me.Testproblem1.PaintSolution(ind, 0, Me.myHauptDiagramm)
 
             End If
-            Call Windows.Forms.Application.DoEvents()
+            Call System.Windows.Forms.Application.DoEvents()
 
             'Penalties in Bestwert kopieren
             Call ind.PrimObjectives.CopyTo(QNBest, 0)
@@ -212,7 +212,7 @@ Public Class HJController
                     Call Me.Testproblem1.PaintSolution(ind, 0, Me.myHauptDiagramm)
 
                 End If
-                Call Windows.Forms.Application.DoEvents()
+                Call System.Windows.Forms.Application.DoEvents()
 
                 If ind.PrimObjectives(0) >= QNBest(0) Then
 
@@ -251,7 +251,7 @@ Public Class HJController
                         Call Me.Testproblem1.PaintSolution(ind, 0, Me.myHauptDiagramm)
 
                     End If
-                    Call Windows.Forms.Application.DoEvents()
+                    Call System.Windows.Forms.Application.DoEvents()
 
                     If ind.PrimObjectives(0) >= QNBest(0) Then
                         aktuellePara = HookJeeves.TastschrittResetParameter(j)
@@ -279,7 +279,7 @@ Public Class HJController
                 serie = Me.myHauptDiagramm.getSeriesPoint("Hooke and Jeeves Best", "Green")
                 Call serie.Add(durchlauf, ind.PrimObjectives(0), durchlauf.ToString())
 
-                Call Windows.Forms.Application.DoEvents()
+                Call System.Windows.Forms.Application.DoEvents()
 
                 Call QNBest.CopyTo(QBest, 0)
                 Call HookJeeves.Extrapolationsschritt()

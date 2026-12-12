@@ -90,7 +90,7 @@ Public Class SensiPlotController
             serie3D = Me.myHauptDiagramm.getSeries3DPoint("Sensiplot", "Orange")
             'Diagramm drehen (rechter Mausbutton)
             Dim rotate1 As New Steema.TeeChart.Tools.Rotate
-            rotate1.Button = Windows.Forms.MouseButtons.Right
+            rotate1.Button = System.Windows.Forms.MouseButtons.Right
             Me.myHauptDiagramm.Tools.Add(rotate1)
             'MarksTips
             Me.myHauptDiagramm.add_MarksTips(serie3D, Steema.TeeChart.Styles.MarksStyles.Label)
@@ -109,7 +109,7 @@ Public Class SensiPlotController
                 surface.Brush.Transparency = 70
                 surface.Pen.Visible = False
                 surface.Title = "SensiPlot"
-                surface.Cursor = Windows.Forms.Cursors.Hand
+                surface.Cursor.CursorType = Steema.TeeChart.Drawing.CursorType.Hand
             End If
         End If
 
@@ -235,7 +235,7 @@ Public Class SensiPlotController
 
             End If
 
-            Windows.Forms.Application.DoEvents()
+            System.Windows.Forms.Application.DoEvents()
 
         Next
 

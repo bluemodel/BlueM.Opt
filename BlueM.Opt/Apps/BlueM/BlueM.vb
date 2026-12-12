@@ -96,7 +96,7 @@ Public Class BlueMSim
 
         'Pfad zu BlueM.DLL bestimmen
         '---------------------------
-        dll_path = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "BlueM\BlueM.Sim.dll")
+        dll_path = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "BlueM\BlueM.Sim.dll")
 
         If Not IO.File.Exists(dll_path) Then
             Throw New Exception("BlueM.Sim.dll nicht gefunden!")
