@@ -41,7 +41,7 @@ Partial Public Class Form1
 
     'Apps
     Private Testproblem1 As BlueM.Opt.Apps.Testproblem
-    Public WithEvents Sim1 As BlueM.Opt.Apps.Sim
+    Private WithEvents Sim1 As BlueM.Opt.Apps.Sim
 
     'Controller
     Private controller As BlueM.Opt.Algos.IController

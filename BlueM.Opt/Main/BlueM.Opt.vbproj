@@ -296,7 +296,4 @@ XCOPY "$(SolutionDir)BlueM.Opt\Apps\BlueM\$(Platform)\*" "$(BlueMOutputDir)BlueM
 :: copy BlueM.Wave .NET assemblies to output
 XCOPY "$(SolutionDir)BlueM.Wave\source\bin\$(Platform)\$(Configuration)\net10.0-windows\*" "$(BlueMOutputDir)BlueM.Wave" /Y /S /I</PostBuildEvent>
   </PropertyGroup>
-  <PropertyGroup>
-    <NoWarn>$(NoWarn);WFO1000</NoWarn>
-  </PropertyGroup>
 </Project>
