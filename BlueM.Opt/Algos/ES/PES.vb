@@ -143,16 +143,6 @@ Public Class PES
 
         'Überprüfung der Übergebenen Werte
         'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-        If Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Strategie) Then
-            Throw New Exception("Invalid setting for 'Strategy'!")
-        End If
-        If Not [Enum].IsDefined(GetType(EVO_STARTPARAMETERS), settings.PES.Startparameter) Then
-            Throw New Exception("Invalid setting for 'Start values'!")
-        End If
-        'Schrittweite
-        If Not [Enum].IsDefined(GetType(PES_MUTATIONSOP), settings.PES.Mutationsop) Then
-            Throw New Exception("Invalid setting for 'Mutation'!")
-        End If
         If settings.PES.SetMutation.DnStart < 0 Then
             Throw New Exception("The starting step size can not be less than 0!")
         End If
@@ -168,10 +158,6 @@ Public Class PES
         End If
         If settings.PES.N_Nachf < 1 Then
             Throw New Exception("The number of children can not be less than 1!")
-        End If
-        'Eltern
-        If Not [Enum].IsDefined(GetType(PES_REPRODOP), settings.PES.Reproduktionsop) Then
-            Throw New Exception("Invalid setting for the determination of parents!")
         End If
         If settings.PES.OptModus = EVO_MODE.Single_Objective And settings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
             Throw New Exception("The option 'Neighborhood' for the determination of parents can not be used for single objective problems!")
@@ -191,12 +177,6 @@ Public Class PES
         End If
         If settings.PES.Pop.N_Popul < settings.PES.Pop.N_PopEltern Then
             Throw New Exception("The number of population parents can not be larger than the number of populations!")
-        End If
-        If Not [Enum].IsDefined(GetType(EVO_POP_ELTERN), settings.PES.Pop.PopEltern) Then
-            Throw New Exception("Invalid setting for the determination of population parents!")
-        End If
-        If Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Pop.PopStrategie) Then
-            Throw New Exception("Invalid setting for 'Selection' at the population level!")
         End If
 
         'Übergabe der Optionen
