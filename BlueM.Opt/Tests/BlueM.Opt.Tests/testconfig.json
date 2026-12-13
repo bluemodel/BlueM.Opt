@@ -1,5 +1,9 @@
 {
   "platformOptions": {
     "resultDirectory": "TestResults"
+  },
+  "commandLineOptions": {
+    "report-trx": true,
+    "report-trx-filename": "{asm}.trx"
   }
 }
