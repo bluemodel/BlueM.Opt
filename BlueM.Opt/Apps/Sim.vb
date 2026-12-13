@@ -32,7 +32,7 @@ Public MustInherit Class Sim
     ''' Eine StringCollection mit allen Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
     ''' </summary>
     ''' <remarks>Die erste Dateiendung in dieser Collection repräsentiert den Datensatz (wird z.B. als Filter für OpenFile-Dialoge verwendet)</remarks>
-    Public MustOverride ReadOnly Property DatensatzDateiendungen() As Collections.Specialized.StringCollection
+    Public MustOverride ReadOnly Property DatensatzDateiendungen() As List(Of String)
 
     ''' <summary>
     ''' Die einen Datensatz repräsentierende Dateiendung (mit Punkt)

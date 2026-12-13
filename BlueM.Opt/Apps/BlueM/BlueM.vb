@@ -46,18 +46,16 @@ Public Class BlueMSim
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
     ''' </summary>
     ''' <remarks>Die erste Dateiendung in dieser Collection repräsentiert den Datensatz (wird z.B. als Filter für OpenFile-Dialoge verwendet)</remarks>
-    Public Overrides ReadOnly Property DatensatzDateiendungen() As Collections.Specialized.StringCollection
+    Public Overrides ReadOnly Property DatensatzDateiendungen() As List(Of String)
         Get
-            Dim exts As New Collections.Specialized.StringCollection()
-
-            exts.AddRange(New String() {"ALL", "SYS", "FKT", "KTR", "EXT", "JGG", "WGG",
-                                        "TGG", "TAL", "HYA", "TRS", "EZG", "EIN", "URB",
-                                        "VER", "RUE", "BEK", "BOA", "BOD", "LNZ", "EFL",
-                                        "DIF", "ZRE", "BIN", "FKA", "YSP", "AUA", "SMZ",
-                                        "SBF", "WTP"})
-
+            Dim exts As New List(Of String)() From {
+                "ALL", "SYS", "FKT", "KTR", "EXT", "JGG", "WGG",
+                "TGG", "TAL", "HYA", "TRS", "EZG", "EIN", "URB",
+                "VER", "RUE", "BEK", "BOA", "BOD", "LNZ", "EFL",
+                "DIF", "ZRE", "BIN", "FKA", "YSP", "AUA", "SMZ",
+                "SBF", "WTP"
+            }
             Return exts
-
         End Get
     End Property
 

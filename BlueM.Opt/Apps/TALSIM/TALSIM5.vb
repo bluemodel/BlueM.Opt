@@ -66,14 +66,12 @@ Public Class Talsim5
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
     ''' </summary>
     ''' <remarks>Die erste Dateiendung in dieser Collection repräsentiert den Datensatz (wird z.B. als Filter für OpenFile-Dialoge verwendet)</remarks>
-    Public Overrides ReadOnly Property DatensatzDateiendungen() As Collections.Specialized.StringCollection
+    Public Overrides ReadOnly Property DatensatzDateiendungen() As List(Of String)
         Get
-            Dim exts As New Collections.Specialized.StringCollection()
-
-            exts.AddRange(New String() {"DB", "SCE", "QAB", "UPD", "VAR", "OPF", "ZIE", "PRO", "RFD", "ABZ"})
-
+            Dim exts As New List(Of String) From {
+                "DB", "SCE", "QAB", "UPD", "VAR", "OPF", "ZIE", "PRO", "RFD", "ABZ"
+            }
             Return exts
-
         End Get
     End Property
 
