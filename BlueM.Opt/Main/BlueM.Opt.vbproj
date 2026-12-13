@@ -62,6 +62,7 @@ Included simulation models:
     <Copyright>Copyright © BlueM Dev Group</Copyright>
     <AssemblyVersion>3.0.0.*</AssemblyVersion>
     <TargetFrameworkProfile />
+    <NeutralLanguage>en</NeutralLanguage>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
     <DebugSymbols>true</DebugSymbols>
