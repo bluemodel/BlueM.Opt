@@ -19,6 +19,9 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
 Imports BlueM.Opt.Common
 Imports BlueM.Wave
 
+'suppress warning CA1861: Avoid constant arrays as arguments
+#Disable Warning CA1861
+
 <TestClass>
 Public Class TestObjectiveFunctions
 
@@ -192,3 +195,5 @@ Public Class TestObjectiveFunctions
     End Sub
 
 End Class
+
+#Enable Warning CA1861
