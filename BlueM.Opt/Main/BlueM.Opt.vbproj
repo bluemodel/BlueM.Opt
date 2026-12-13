@@ -295,12 +295,11 @@ Included simulation models:
   </ItemGroup>
   <ItemGroup />
   <PropertyGroup>
-    <BlueMOutputDir>$(MSBuildProjectDirectory)\..\..\bin\$(Platform)\$(Configuration)\net10.0-windows\</BlueMOutputDir>
     <PreBuildEvent>
     </PreBuildEvent>
     <PostBuildEvent>:: copy license file to output
-COPY /Y "$(SolutionDir)COPYING" "$(BlueMOutputDir)COPYING"
+COPY /Y "$(SolutionDir)COPYING" "$(OutDir)COPYING"
 :: copy BlueM.Sim assemblies to output
-XCOPY "$(SolutionDir)BlueM.Opt\Apps\BlueM\$(Platform)\*" "$(BlueMOutputDir)BlueM" /Y /S /I</PostBuildEvent>
+XCOPY "$(SolutionDir)BlueM.Opt\Apps\BlueM\$(Platform)\*" "$(OutDir)BlueM" /Y /S /I</PostBuildEvent>
   </PropertyGroup>
 </Project>
