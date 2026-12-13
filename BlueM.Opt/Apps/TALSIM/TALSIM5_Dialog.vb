@@ -185,7 +185,7 @@ Friend Class TALSIM5_Dialog
             Dim timeSeriesFiles As IEnumerable(Of String) = IO.Directory.EnumerateFiles(Me.TimeseriesPath)
             Dim binFilesDetected As Boolean = False
             For Each file As String In timeSeriesFiles
-                If IO.Path.GetExtension(file).ToLower() = ".bin" Then
+                If IO.Path.GetExtension(file).Equals(".bin", StringComparison.CurrentCultureIgnoreCase) Then
                     binFilesDetected = True
                     Exit For
                 End If

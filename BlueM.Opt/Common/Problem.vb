@@ -590,11 +590,7 @@ Public Class Problem
 
                         'Spalten einlesen
                         With Objective_Aggregate
-                            If WerteArray(1).Trim().ToUpper() = "P" Then
-                                .isPrimObjective = True
-                            Else
-                                .isPrimObjective = False
-                            End If
+                            .isPrimObjective = WerteArray(1).Trim().Equals("P", StringComparison.CurrentCultureIgnoreCase)
                             .Description = WerteArray(2).Trim()
                             .Group = WerteArray(3).Trim()
                             If WerteArray(4).Trim() = "+" Then
@@ -656,11 +652,7 @@ Public Class Problem
         WerteArray = zeile.Split("|")
 
         With objective
-            If WerteArray(1).Trim().ToUpper() = "P" Then
-                .isPrimObjective = True
-            Else
-                .isPrimObjective = False
-            End If
+            .isPrimObjective = WerteArray(1).Trim().Equals("P", StringComparison.CurrentCultureIgnoreCase)
             .Description = WerteArray(2).Trim()
             .Group = WerteArray(3).Trim()
             If WerteArray(4).Trim() = "+" Then

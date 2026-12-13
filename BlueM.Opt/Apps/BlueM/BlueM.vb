@@ -130,13 +130,13 @@ Public Class BlueMSim
         'KWL: Feststellen, ob irgendeine Zielfunktion die KWL-Datei benutzt
         '------------------------------------------------------------------
         For Each objective In Me.mProblem.List_ObjectiveFunctions
-            If objective.FileExtension.ToUpper() = "KWL" Then
+            If objective.FileExtension.Equals("KWL", StringComparison.CurrentCultureIgnoreCase) Then
                 Me.useKWL = True
                 Exit For
             End If
         Next
         For Each constr As Constraintfunction In Me.mProblem.List_Constraintfunctions
-            If constr.Datei.ToUpper() = "KWL" Then
+            If constr.Datei.Equals("KWL", StringComparison.CurrentCultureIgnoreCase) Then
                 Me.useKWL = True
                 Exit For
             End If

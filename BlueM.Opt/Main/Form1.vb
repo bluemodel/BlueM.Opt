@@ -555,7 +555,7 @@ Partial Public Class Form1
                             'nur existierende, zur Anwendung passende Datensätze anzeigen
                             pfad = My.Settings.MRUSimDatensaetze(i)
                             If IO.File.Exists(pfad) _
-                                And IO.Path.GetExtension(pfad).ToUpper() = Me.Sim1.DatensatzExtension Then
+                                And IO.Path.GetExtension(pfad).Equals(Me.Sim1.DatensatzExtension, StringComparison.CurrentCultureIgnoreCase) Then
                                 Me.ComboBox_Datensatz.Items.Add(My.Settings.MRUSimDatensaetze(i))
                             End If
                         Next
