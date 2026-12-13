@@ -32,7 +32,7 @@ Partial Class Form1
         Dim ToolStripSeparator8 As ToolStripSeparator
         Dim ToolStripSeparator7 As ToolStripSeparator
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Form1))
-        Dim Margins1 As Steema.TeeChart.Margins = New Steema.TeeChart.Margins()
+        Dim Margins2 As Steema.TeeChart.Margins = New Steema.TeeChart.Margins()
         ToolTip1 = New ToolTip(components)
         Button_Start = New Button()
         Button_Stop = New Button()
@@ -156,9 +156,9 @@ Partial Class Form1
         ' Button_BrowseDatensatz
         ' 
         Button_BrowseDatensatz.Anchor = AnchorStyles.Top Or AnchorStyles.Right
-        Button_BrowseDatensatz.Location = New Point(618, 21)
+        Button_BrowseDatensatz.Location = New Point(637, 23)
         Button_BrowseDatensatz.Name = "Button_BrowseDatensatz"
-        Button_BrowseDatensatz.Size = New Size(29, 22)
+        Button_BrowseDatensatz.Size = New Size(29, 21)
         Button_BrowseDatensatz.TabIndex = 14
         Button_BrowseDatensatz.Text = "..."
         Button_BrowseDatensatz.UseVisualStyleBackColor = True
@@ -168,16 +168,16 @@ Partial Class Form1
         ComboBox_Datensatz.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
         ComboBox_Datensatz.DropDownStyle = ComboBoxStyle.DropDownList
         ComboBox_Datensatz.FormattingEnabled = True
-        ComboBox_Datensatz.Location = New Point(240, 22)
+        ComboBox_Datensatz.Location = New Point(222, 23)
         ComboBox_Datensatz.Name = "ComboBox_Datensatz"
-        ComboBox_Datensatz.Size = New Size(371, 21)
+        ComboBox_Datensatz.Size = New Size(409, 21)
         ComboBox_Datensatz.TabIndex = 13
         ' 
         ' Label_Anwendung
         ' 
         Label_Anwendung.AutoSize = True
         Label_Anwendung.Font = New Font("Microsoft Sans Serif", 8.25F)
-        Label_Anwendung.Location = New Point(7, 27)
+        Label_Anwendung.Location = New Point(7, 26)
         Label_Anwendung.Name = "Label_Anwendung"
         Label_Anwendung.Size = New Size(29, 13)
         Label_Anwendung.TabIndex = 2
@@ -188,7 +188,7 @@ Partial Class Form1
         ComboBox_Anwendung.DropDownStyle = ComboBoxStyle.DropDownList
         ComboBox_Anwendung.Font = New Font("Microsoft Sans Serif", 8.25F)
         ComboBox_Anwendung.FormattingEnabled = True
-        ComboBox_Anwendung.Location = New Point(43, 22)
+        ComboBox_Anwendung.Location = New Point(43, 23)
         ComboBox_Anwendung.Name = "ComboBox_Anwendung"
         ComboBox_Anwendung.Size = New Size(120, 21)
         ComboBox_Anwendung.TabIndex = 0
@@ -197,7 +197,7 @@ Partial Class Form1
         ' 
         Label_Methode.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         Label_Methode.AutoSize = True
-        Label_Methode.Location = New Point(660, 27)
+        Label_Methode.Location = New Point(672, 26)
         Label_Methode.Name = "Label_Methode"
         Label_Methode.Size = New Size(46, 13)
         Label_Methode.TabIndex = 11
@@ -208,7 +208,7 @@ Partial Class Form1
         ComboBox_Methode.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         ComboBox_Methode.DropDownStyle = ComboBoxStyle.DropDownList
         ComboBox_Methode.FormattingEnabled = True
-        ComboBox_Methode.Location = New Point(724, 22)
+        ComboBox_Methode.Location = New Point(724, 23)
         ComboBox_Methode.Name = "ComboBox_Methode"
         ComboBox_Methode.Size = New Size(120, 21)
         ComboBox_Methode.TabIndex = 10
@@ -216,7 +216,7 @@ Partial Class Form1
         ' Label_Datensatz
         ' 
         Label_Datensatz.AutoSize = True
-        Label_Datensatz.Location = New Point(176, 27)
+        Label_Datensatz.Location = New Point(169, 26)
         Label_Datensatz.Name = "Label_Datensatz"
         Label_Datensatz.Size = New Size(47, 13)
         Label_Datensatz.TabIndex = 12
@@ -1345,11 +1345,11 @@ Partial Class Form1
         ' 
         ' 
         ' 
-        Margins1.Bottom = 100
-        Margins1.Left = 100
-        Margins1.Right = 100
-        Margins1.Top = 100
-        Hauptdiagramm1.Printer.Margins = Margins1
+        Margins2.Bottom = 100
+        Margins2.Left = 100
+        Margins2.Right = 100
+        Margins2.Top = 100
+        Hauptdiagramm1.Printer.Margins = Margins2
         Hauptdiagramm1.Size = New Size(575, 628)
         ' 
         ' 
