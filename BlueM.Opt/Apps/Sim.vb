@@ -810,7 +810,7 @@ Public MustInherit Class Sim
         Dim DirInfo, Dirs() As IO.DirectoryInfo
         Dim paths(), subpaths(), ext As String
 
-        If rootdirectory.LastIndexOf("\") <> rootdirectory.Length - 1 Then
+        If rootdirectory.LastIndexOf("\"c) <> rootdirectory.Length - 1 Then
             rootdirectory &= "\"
         End If
 
@@ -837,7 +837,7 @@ Public MustInherit Class Sim
         Dirs = DirInfo.GetDirectories("*.*")
         For Each dir As IO.DirectoryInfo In Dirs
             'versteckte und solution- sowie sensiplot-Verzeichnisse überspringen
-            If Not (dir.Name.StartsWith(".") Or dir.Name.StartsWith("solution_") Or dir.Name.StartsWith("sensiplot_")) Then
+            If Not (dir.Name.StartsWith("."c) Or dir.Name.StartsWith("solution_") Or dir.Name.StartsWith("sensiplot_")) Then
                 'Pfade aus Unterverzeichnis holen
                 subpaths = Me.getDatensatzFiles(dir.FullName)
                 'Pfade zu Array hinzufügen

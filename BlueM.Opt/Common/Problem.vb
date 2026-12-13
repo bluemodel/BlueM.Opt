@@ -302,7 +302,7 @@ Public Class Problem
         'Anzahl der Parameter feststellen
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             AnzParam += 1
@@ -318,7 +318,7 @@ Public Class Problem
         Dim i As Integer = 0
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             'OptParameter instanzieren
@@ -370,7 +370,7 @@ Public Class Problem
         'Anzahl der Parameter feststellen
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             AnzParam += 1
@@ -386,7 +386,7 @@ Public Class Problem
 
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             array = Zeile.Split("|")
@@ -459,7 +459,7 @@ Public Class Problem
 
                 'Skip comment and empty lines
                 '----------------------------
-                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                     Continue Do
                 End If
 
@@ -762,7 +762,7 @@ Public Class Problem
             Do
                 'Zeile einlesen
                 Zeile = StrRead.ReadLine()
-                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                     Continue Do
                 End If
                 WerteArray = Zeile.Split("|")

@@ -166,7 +166,7 @@ Public Class Talsim
 
                         If line.Length = 0 Then Continue Do
 
-                        If line.Contains("=") And Not (line.StartsWith("*") Or line.StartsWith("#") Or line.StartsWith("[")) Then
+                        If line.Contains("="c) And Not (line.StartsWith("*"c) Or line.StartsWith("#"c) Or line.StartsWith("["c)) Then
                             kvp = line.Split("=")
                             settings.Add(kvp(0).ToUpper(), kvp(1).ToUpper())
                         End If
