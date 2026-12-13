@@ -382,8 +382,9 @@ Public Class Settings_PES
         End Property
     End Class
 
-    'Standardwerte setzen
-    '********************
+    ''' <summary>
+    ''' Standardwerte setzen
+    ''' </summary>
     Public Sub setStandard(ByVal modus As EVO_MODE)
 
         Me.OptModus = modus

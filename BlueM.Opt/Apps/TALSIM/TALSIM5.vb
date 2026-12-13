@@ -93,8 +93,9 @@ Public Class Talsim5
         End Get
     End Property
 
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         Call MyBase.New()

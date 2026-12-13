@@ -181,8 +181,9 @@ Partial Public Class SolutionDialog
 
     End Sub
 
-    'Automatisches speichern von Zellenänderungen
-    '********************************************
+    ''' <summary>
+    ''' Automatisches speichern von Zellenänderungen
+    ''' </summary>
     Private Sub dataGridView1_CurrentCellDirtyStateChanged(ByVal sender As Object, ByVal e As EventArgs) Handles DataGridView1.CurrentCellDirtyStateChanged
 
         If DataGridView1.IsCurrentCellDirty Then
@@ -210,8 +211,9 @@ Partial Public Class SolutionDialog
 
     End Sub
 
-    'Lösungsauswahl zurücksetzen
-    '***************************
+    ''' <summary>
+    ''' Lösungsauswahl zurücksetzen
+    ''' </summary>
     Private Sub ToolStripButton_Clear_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton_Clear.Click
 
         'Alle Zeilen löschen
@@ -225,8 +227,9 @@ Partial Public Class SolutionDialog
 
     End Sub
 
-    'Ausgewählte Lösungen simulieren
-    '*******************************
+    ''' <summary>
+    ''' Ausgewählte Lösungen simulieren
+    ''' </summary>
     Private Sub ToolStripButton_Simulate_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton_Wave.Click
 
         'Cursor
@@ -271,8 +274,9 @@ Partial Public Class SolutionDialog
         RaiseEvent SelectedSolutionsIDRequested(id)
     End Sub
 
-    'Form schließen
-    '**************
+    ''' <summary>
+    ''' Form schließen
+    ''' </summary>
     Private Sub SolutionDialog_FormClosing(ByVal sender As System.Object, ByVal e As System.Windows.Forms.FormClosingEventArgs) Handles MyBase.FormClosing
 
         'verhindern, dass das Formular komplett gelöscht wird

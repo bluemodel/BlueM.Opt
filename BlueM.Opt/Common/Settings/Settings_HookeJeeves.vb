@@ -60,8 +60,9 @@ Public Class Settings_HookeJeeves
         End Set
     End Property
 
-    'Standardwerte setzen
-    '********************
+    ''' <summary>
+    ''' Standardwerte setzen
+    ''' </summary>
     Public Sub setStandard()
         Me.DnStart = 0.1
         Me.Is_DnVektor = False

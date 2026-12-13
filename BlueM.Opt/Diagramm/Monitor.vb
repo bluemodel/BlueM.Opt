@@ -141,16 +141,19 @@ Partial Public Class Monitor
 
     End Sub
 
-    ' This method demonstrates a pattern for making thread-safe
-    ' calls on a Windows Forms control. 
-    '
-    ' If the calling thread is different from the thread that
-    ' created the TextBox control, this method creates a
-    ' LogAppendTextCallback and calls itself asynchronously using the
-    ' Invoke method.
-    '
-    ' If the calling thread is the same as the thread that created
-    ' the TextBox control, the Text property is set directly. 
+    ''' <summary>
+    ''' This method demonstrates a pattern for making thread-safe
+    ''' calls on a Windows Forms control. 
+    '''
+    ''' If the calling thread is different from the thread that
+    ''' created the TextBox control, this method creates a
+    ''' LogAppendTextCallback and calls itself asynchronously using the
+    ''' Invoke method.
+    '''
+    ''' If the calling thread is the same as the thread that created
+    ''' the TextBox control, the Text property is set directly.
+    ''' </summary>
+    ''' <param name="[text]"></param>
     Private Sub LogAppendText(ByVal [text] As String)
 
         ' InvokeRequired required compares the thread ID of the
@@ -164,8 +167,9 @@ Partial Public Class Monitor
         End If
     End Sub
 
-    'Form schließen
-    '**************
+    ''' <summary>
+    ''' Form schließen
+    ''' </summary>
     Private Sub Monitor_FormClosing(ByVal sender As System.Object, ByVal e As System.Windows.Forms.FormClosingEventArgs) Handles MyBase.FormClosing
 
         'verhindern, dass das Form komplett gelöscht wird
@@ -179,8 +183,9 @@ Partial Public Class Monitor
 
     End Sub
 
-    'Form laden
-    '**********
+    ''' <summary>
+    ''' Form laden
+    ''' </summary>
     Private Sub Monitor_FormLoaded(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
 
         'Event auslösen (wird von Form1 verarbeitet)

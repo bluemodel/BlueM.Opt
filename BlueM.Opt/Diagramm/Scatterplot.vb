@@ -104,8 +104,9 @@ Partial Public Class Scatterplot
 
     End Sub
 
-    'Scatterplot-Matrix anzeigen
-    '***************************
+    ''' <summary>
+    ''' Scatterplot-Matrix anzeigen
+    ''' </summary>
     Private Sub Display()
 
         'Matrix dimensionieren
@@ -134,8 +135,9 @@ Partial Public Class Scatterplot
 
     End Sub
 
-    'Lösungsraum zeichnen
-    '********************
+    ''' <summary>
+    ''' Lösungsraum zeichnen
+    ''' </summary>
     Private Sub draw_solutionspace()
 
         Dim i, j As Integer
@@ -473,8 +475,9 @@ Partial Public Class Scatterplot
         End Try
     End Sub
 
-    'Entscheidungsraum zeichnen
-    '**************************
+    ''' <summary>
+    ''' Entscheidungsraum zeichnen
+    ''' </summary>
     Private Sub draw_decisionspace()
 
         Dim i, j As Integer
@@ -659,8 +662,9 @@ Partial Public Class Scatterplot
 
     End Sub
 
-    'Matrix dimensionieren
-    '*********************
+    ''' <summary>
+    ''' Matrix dimensionieren
+    ''' </summary>
     Private Sub dimensionieren(ByVal _dimension As Integer)
 
         Me.dimension = _dimension
@@ -717,8 +721,9 @@ Partial Public Class Scatterplot
         End If
     End Sub
 
-    'Einen Punkt auswählen
-    '*********************
+    ''' <summary>
+    ''' Einen Punkt auswählen
+    ''' </summary>
     Private Sub seriesClick(ByVal sender As Object, ByVal s As Steema.TeeChart.Styles.Series, ByVal valueIndex As Integer, ByVal e As Steema.TeeChart.Drawing.MouseEventArgs)
 
         Dim indID_clicked As Integer

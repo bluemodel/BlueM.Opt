@@ -15,11 +15,12 @@
 'You should have received a copy of the GNU General Public License
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
-'Klasse beinhaltet alle Infomationen für einen Simulationslauf im Thread
-'***********************************************************************
 Imports BlueM.DllAdapter
 Imports BlueM.Opt.Common
 
+''' <summary>
+''' Klasse beinhaltet alle Infomationen für einen Simulationslauf im Thread
+''' </summary>
 Public Class BlueMSimThread
 
     Private Thread_ID As Integer
@@ -38,8 +39,9 @@ Public Class BlueMSimThread
         Me.bluem_dll = _bluem_dll
     End Sub
 
-    'Die Funktion startet die Simulation mit dem entsprechendem WorkingDir
-    '*********************************************************************
+    ''' <summary>
+    ''' Die Funktion startet die Simulation mit dem entsprechendem WorkingDir
+    ''' </summary>
     Public Sub launchSim()
 
         Me.SimIsOK = False

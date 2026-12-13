@@ -22,8 +22,6 @@ Imports BlueM.Opt.Common
 ''' </summary>
 Public Class Functions
 
-    'Die Statische Variablen werden im Konstruktor übergeben
-    '*******************************************************
     Dim mProblem As Problem
     Dim NNachf As Integer
     Dim NEltern As Integer
@@ -34,8 +32,9 @@ Public Class Functions
     Dim iAktGen As Integer
     Dim iAktPop As Integer
 
-    'Die Statische Variablen werden im Konstruktor übergeben
-    '*******************************************************
+    ''' <summary>
+    ''' Die Statische Variablen werden im Konstruktor übergeben
+    ''' </summary>
     Public Sub New(ByRef prob As Problem, ByVal _NNachf As Integer, ByVal _NEltern As Integer, ByVal _isSekPopBegrenzung As Boolean, ByVal _NMaxMemberSekPop As Integer, ByVal _NInteract As Integer, ByVal _isInteract As Boolean, ByVal _iAktGen As Integer)
 
         mProblem = prob
@@ -49,11 +48,12 @@ Public Class Functions
 
     End Sub
 
-    'Dieser Teil beschäftigt sich nur mit SekundärQb und NDSorting
-    '2. Die einzelnen Fronten werden bestimmt
-    '3. Der Bestwertspeicher wird entsprechend der Fronten oder der sekundären Population gefüllt
-    '4: Sekundäre Population wird bestimmt und gespeichert
-    '--------------------------------------------------------------------------------------------
+    ''' <summary>
+    ''' Dieser Teil beschäftigt sich nur mit SekundärQb und NDSorting
+    ''' 2. Die einzelnen Fronten werden bestimmt
+    ''' 3. Der Bestwertspeicher wird entsprechend der Fronten oder der sekundären Population gefüllt
+    ''' 4: Sekundäre Population wird bestimmt und gespeichert
+    ''' </summary>
     Public Sub EsEltern_Pareto(ByVal NDSorting() As Individuum, ByRef SekundärQb() As Individuum, ByRef Best() As Individuum)
 
         Dim i As Integer
@@ -154,8 +154,9 @@ Public Class Functions
         End If
     End Sub
 
-    'NON_DOMINATED_SORTING - Entscheidet welche Werte dominiert werden und welche nicht
-    '**********************************************************************************
+    ''' <summary>
+    ''' NON_DOMINATED_SORTING - Entscheidet welche Werte dominiert werden und welche nicht
+    ''' </summary>
     Private Sub Pareto_Non_Dominated_Sorting(ByRef NDSorting() As Individuum, ByVal rang As Integer)
 
         Dim j, i, k As Integer
@@ -278,9 +279,10 @@ Public Class Functions
 
     End Function
 
-    'NON_DOMINATED_RESULT - Hier wird pro durchlauf die nicht dominierte Front in NDSResult
-    'geschaufelt und die bereits klassifizierten Lösungen aus Temp Array gelöscht
-    '**************************************************************************************
+    ''' <summary>
+    ''' NON_DOMINATED_RESULT - Hier wird pro durchlauf die nicht dominierte Front in NDSResult
+    ''' geschaufelt und die bereits klassifizierten Lösungen aus Temp Array gelöscht
+    ''' </summary>
     Private Sub Pareto_Non_Dominated_Result(ByRef Temp() As Individuum, ByRef NDSResult() As Individuum, ByVal NFrontMember_aktuell As Integer, ByVal NFrontMember_gesamt As Integer)
 
         Dim i, Position As Integer
@@ -305,8 +307,9 @@ Public Class Functions
 
     End Sub
 
-    'COUNT_FRONT_MEMBERS
-    '*******************
+    ''' <summary>
+    ''' COUNT_FRONT_MEMBERS
+    ''' </summary>
     Private Function Pareto_Count_Front_Members(ByVal aktuell_Front As Integer, ByVal _Individ() As Individuum) As Integer
 
         Dim i As Integer
@@ -320,8 +323,9 @@ Public Class Functions
 
     End Function
 
-    'NDS_Crowding_Distance_Sort
-    '**************************
+    ''' <summary>
+    ''' NDS_Crowding_Distance_Sort
+    ''' </summary>
     Private Sub Pareto_Crowding_Distance_Sort(ByRef _Individ() As Individuum, ByVal StartIndex As Integer, ByVal EndIndex As Integer)
 
         Dim i As Integer
@@ -366,8 +370,9 @@ Public Class Functions
 
     End Sub
 
-    'NDS_Crowding_Distance
-    '**************************
+    ''' <summary>
+    ''' NDS_Crowding_Distance
+    ''' </summary>
     Public Sub Pareto_Crowding_Distance(ByRef _Individ() As Individuum)
 
         Dim i As Integer
@@ -411,8 +416,9 @@ Public Class Functions
         Next k
     End Sub
 
-    '4: Sekundäre Population wird aktualisiert
-    '-----------------------------------------
+    ''' <summary>
+    ''' 4: Sekundäre Population wird aktualisiert
+    ''' </summary>
     Private Sub SekundärQb_Allocation(ByVal NDSResult() As Individuum, ByRef SekundärQb() As Individuum)
 
         Dim i, NFrontMember_aktuell, NMember_SekPop As Integer
@@ -447,8 +453,9 @@ Public Class Functions
 
     End Sub
 
-    'Individuen mit identischen Penalties als dominiert markieren
-    '************************************************************
+    ''' <summary>
+    ''' Individuen mit identischen Penalties als dominiert markieren
+    ''' </summary>
     Private Sub SekundärQb_Dubletten(ByRef SekundärQb() As Individuum)
 
         Dim i, j, k As Integer

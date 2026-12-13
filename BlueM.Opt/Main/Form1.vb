@@ -94,8 +94,9 @@ Partial Public Class Form1
     Private WithEvents Hauptdiagramm1 As BlueM.Opt.Diagramm.Hauptdiagramm
     Private WithEvents Monitor1 As BlueM.Opt.Diagramm.Monitor
 
-    'Form1 laden
-    '***********
+    ''' <summary>
+    ''' Form1 laden
+    ''' </summary>
     Private Sub Form1_Load(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles MyBase.Load
         'XP-look
         Application.EnableVisualStyles()
@@ -219,8 +220,9 @@ Partial Public Class Form1
         End If
     End Sub
 
-    'Monitor anzeigen
-    '****************
+    ''' <summary>
+    ''' Monitor anzeigen
+    ''' </summary>
     Private Sub Button_Monitor_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripButton_Monitor.Click
 
         If Me.ToolStripButton_Monitor.Checked Then
@@ -231,8 +233,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Wenn Monitor geöffnet/geschlossen wird, ButtonState aktualisieren
-    '*****************************************************************
+    ''' <summary>
+    ''' Wenn Monitor geöffnet/geschlossen wird, ButtonState aktualisieren
+    ''' </summary>
     Private Sub MonitorOpenClose() Handles Monitor1.MonitorClosed, Monitor1.MonitorOpened
         Me.ToolStripButton_Monitor.Checked = Me.Monitor1.Visible
     End Sub
@@ -264,21 +267,24 @@ Partial Public Class Form1
 
     End Sub
 
-    'About Dialog anzeigen
-    '*********************
+    ''' <summary>
+    ''' About Dialog anzeigen
+    ''' </summary>
     Private Sub About(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_About.Click
         Dim about As New AboutBox()
         Call about.ShowDialog(Me)
     End Sub
 
-    'Einstellungen-Button hat selbst keine funktionalität -> nur DropDown
-    '********************************************************************
+    ''' <summary>
+    ''' Einstellungen-Button hat selbst keine funktionalität -> nur DropDown
+    ''' </summary>
     Private Sub Button_Einstellungen_ButtonClick(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripSplitButton_Settings.ButtonClick
         Call Me.ToolStripSplitButton_Settings.ShowDropDown()
     End Sub
 
-    'EVO_Einstellungen laden
-    '***********************
+    ''' <summary>
+    ''' EVO_Einstellungen laden
+    ''' </summary>
     Private Sub Einstellungen_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_SettingsLoad.Click
 
         'Dialog einrichten
@@ -305,8 +311,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Laden der Settings aus einer XML-Datei
-    '**************************************
+    ''' <summary>
+    ''' Laden der Settings aus einer XML-Datei
+    ''' </summary>
     Public Sub loadSettings(ByVal filename As String)
 
         'read settings from file
@@ -330,8 +337,9 @@ Partial Public Class Form1
     'Die Anwendung wurde ausgewählt und wird jetzt initialisiert
     'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
-    'Anwendung wurde ausgewählt
-    '**************************
+    ''' <summary>
+    ''' Anwendung wurde ausgewählt
+    ''' </summary>
     Private Sub Combo_App_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ComboBox_Anwendung.SelectedIndexChanged
         If Not Me.IsInitializing Then
             Call Me.INI_App(ComboBox_Anwendung.SelectedItem)
@@ -469,8 +477,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Datensatz-UI anzeigen
-    '*********************
+    ''' <summary>
+    ''' Datensatz-UI anzeigen
+    ''' </summary>
     Private Sub Datensatz_initUI()
 
         'UI aktivieren
@@ -512,8 +521,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Combo_Datensatz auffüllen
-    '*************************
+    ''' <summary>
+    ''' Combo_Datensatz auffüllen
+    ''' </summary>
     Private Sub Datensatz_populateCombo()
 
         Dim i As Integer
@@ -559,8 +569,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Arbeitsverzeichnis/Datensatz auswählen (nur Sim-Anwendungen)
-    '************************************************************
+    ''' <summary>
+    ''' Arbeitsverzeichnis/Datensatz auswählen (nur Sim-Anwendungen)
+    ''' </summary>
     Private Sub Datensatz_browse(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Button_BrowseDatensatz.Click
 
         Dim DiagResult As DialogResult
@@ -595,8 +606,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Datensatz wurde ausgewählt
-    '**************************
+    ''' <summary>
+    ''' Datensatz wurde ausgewählt
+    ''' </summary>
     Private Sub Combo_Datensatz_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ComboBox_Datensatz.SelectedIndexChanged
         If Not Me.IsInitializing Then
             Call Me.INI_Datensatz(Me.ComboBox_Datensatz.SelectedItem)
@@ -681,8 +693,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Methode wurde ausgewählt
-    '************************
+    ''' <summary>
+    ''' Methode wurde ausgewählt
+    ''' </summary>
     Private Sub Combo_Method_Changed(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ComboBox_Methode.SelectedIndexChanged
         If Not Me.IsInitializing Then
             INI_Method(Me.ComboBox_Methode.SelectedItem)
@@ -1128,20 +1141,23 @@ Partial Public Class Form1
     'Diagrammfunktionen
     '###################
 
-    'Diagramm-Button hat selbst keine funktionalität -> nur DropDown
-    '***************************************************************
+    ''' <summary>
+    ''' Diagramm-Button hat selbst keine funktionalität -> nur DropDown
+    ''' </summary>
     Private Sub Button_Diagramm_ButtonClick(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripSplitButton_Diagramm.ButtonClick
         Call Me.ToolStripSplitButton_Diagramm.ShowDropDown()
     End Sub
 
-    'Hauptdiagramm bearbeiten
-    '************************
+    ''' <summary>
+    ''' Hauptdiagramm bearbeiten
+    ''' </summary>
     Private Sub TChartEdit(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_TChartEdit.Click
         Call Me.Hauptdiagramm1.TChartEdit(sender, e)
     End Sub
 
-    'Chart nach Excel exportieren
-    '****************************
+    ''' <summary>
+    ''' Chart nach Excel exportieren
+    ''' </summary>
     Private Sub TChart2Excel(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_Tchart2CSV.Click
         SaveFileDialog1.DefaultExt = Me.Hauptdiagramm1.Export.Data.Excel.FileExtension
         SaveFileDialog1.FileName = Me.Hauptdiagramm1.Name + "." + SaveFileDialog1.DefaultExt
@@ -1156,8 +1172,9 @@ Partial Public Class Form1
         End If
     End Sub
 
-    'Chart als PNG exportieren
-    '*************************
+    ''' <summary>
+    ''' Chart als PNG exportieren
+    ''' </summary>
     Private Sub TChart2PNG(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_TChart2PNG.Click
         SaveFileDialog1.DefaultExt = Me.Hauptdiagramm1.Export.Image.PNG.FileExtension
         SaveFileDialog1.FileName = Me.Hauptdiagramm1.Name + "." + SaveFileDialog1.DefaultExt
@@ -1168,8 +1185,9 @@ Partial Public Class Form1
         End If
     End Sub
 
-    'Chart in nativem TeeChart-Format abspeichern
-    '********************************************
+    ''' <summary>
+    ''' Chart in nativem TeeChart-Format abspeichern
+    ''' </summary>
     Private Sub TChartSave(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_TChartSave.Click
         SaveFileDialog1.DefaultExt = Me.Hauptdiagramm1.Export.Template.FileExtension
         SaveFileDialog1.FileName = Me.Hauptdiagramm1.Name + "." + SaveFileDialog1.DefaultExt
@@ -1180,8 +1198,9 @@ Partial Public Class Form1
         End If
     End Sub
 
-    'Hauptdiagramm vorbereiten
-    '*************************
+    ''' <summary>
+    ''' Hauptdiagramm vorbereiten
+    ''' </summary>
     Private Sub PrepareDiagramm()
 
         Dim i, j, tmpZielindex() As Integer
@@ -1429,8 +1448,9 @@ Partial Public Class Form1
         Call Me.solutionDialog.BringToFront()
     End Sub
 
-    'Klick auf Serie in Diagramm
-    '***************************
+    ''' <summary>
+    ''' Klick auf Serie in Diagramm
+    ''' </summary>
     Public Sub seriesClick(ByVal sender As Object, ByVal s As Steema.TeeChart.Styles.Series, ByVal valueIndex As Integer, ByVal e As Steema.TeeChart.Drawing.MouseEventArgs)
 
         'Notwendige Bedingungen überprüfen
@@ -1523,8 +1543,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Lösungsauswahl zurücksetzen
-    '***************************
+    ''' <summary>
+    ''' Lösungsauswahl zurücksetzen
+    ''' </summary>
     Public Sub clearSelectedSolutions()
 
         'Serie der ausgewählten Lösungen löschen
@@ -1599,8 +1620,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'ausgewählte Lösungen simulieren und in Wave anzeigen
-    '****************************************************
+    ''' <summary>
+    ''' ausgewählte Lösungen simulieren und in Wave anzeigen
+    ''' </summary>
     Public Sub simulateSelectedSolutions(ByVal checkedSolution_IDs() As Integer)
 
         Dim isOK As Boolean
@@ -1711,14 +1733,16 @@ Partial Public Class Form1
 
     End Sub
 
-    'Ergebnis-Button hat selbst keine funktionalität -> nur DropDown
-    '***************************************************************
+    ''' <summary>
+    ''' Ergebnis-Button hat selbst keine funktionalität -> nur DropDown
+    ''' </summary>
     Private Sub Button_ErgebnisDB_ButtonClick(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripSplitButton_ErgebnisDB.ButtonClick
         Call Me.ToolStripSplitButton_ErgebnisDB.ShowDropDown()
     End Sub
 
-    'Optimierungsergebnis aus einer Datenbank einlesen
-    '*************************************************
+    ''' <summary>
+    ''' Optimierungsergebnis aus einer Datenbank einlesen
+    ''' </summary>
     Private Sub ErgebnisDB_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_ErgebnisDBLoad.Click
 
         Dim diagresult As DialogResult
@@ -1949,8 +1973,9 @@ Partial Public Class Form1
 
     End Sub
 
-    'Vergleichsergebnis aus Datenbank laden
-    '**************************************
+    ''' <summary>
+    ''' Vergleichsergebnis aus Datenbank laden
+    ''' </summary>
     Private Sub ErgebnisDB_Compare(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles ToolStripMenuItem_ErgebnisDBCompare.Click
 
         Dim diagresult As DialogResult

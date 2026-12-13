@@ -24,8 +24,9 @@ Public Class EVO_Einstellungen
     Private mProblem As Problem           'Das Problem
     Private isInitializing As Boolean
 
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         Me.isInitializing = True

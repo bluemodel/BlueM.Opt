@@ -36,8 +36,9 @@ Public Class Hauptdiagramm
     'Flag, der anzeigt, ob es sich um ein 3D-Diagramm handelt
     Private is3D As Boolean
 
-    'Diagramm Initialisierung (Titel und Achsen)
-    '*******************************************
+    ''' <summary>
+    ''' Diagramm Initialisierung (Titel und Achsen)
+    ''' </summary>
     Public Sub DiagInitialise(ByVal Titel As String, ByVal Achsen As Collection, ByRef prob As Problem)
 
         Dim xachse, yachse, zachse As Diagramm.Achse
@@ -136,8 +137,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-    'Lösung zeichnen
-    '***************
+    ''' <summary>
+    ''' Lösung zeichnen
+    ''' </summary>
     Public Sub ZeichneIndividuum(ByVal ind As Individuum, ByVal runde As Integer, ByVal pop As Integer, ByVal gen As Integer, ByVal nachf As Integer,
                                ByVal Farbe As Color, Optional ByVal ColEach As Boolean = False)
 
@@ -230,8 +232,9 @@ Public Class Hauptdiagramm
         End If
     End Sub
 
-    'Population zeichnen
-    '*******************
+    ''' <summary>
+    ''' Population zeichnen
+    ''' </summary>
     Public Sub ZeichneSekPopulation(ByVal pop() As Individuum)
 
         Dim i As Integer
@@ -276,8 +279,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-    'Alte Generation im Hauptdiagramm löschen
-    '****************************************
+    ''' <summary>
+    ''' Alte Generation im Hauptdiagramm löschen
+    ''' </summary>
     Public Sub LöscheLetzteGeneration(ByVal pop As Integer)
 
         Dim serie As Steema.TeeChart.Styles.Series
@@ -312,8 +316,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-    'IstWerte im Hauptdiagramm darstellen
-    '************************************
+    ''' <summary>
+    ''' IstWerte im Hauptdiagramm darstellen
+    ''' </summary>
     Public Sub ZeichneIstWerte()
 
         'Hinweis:
@@ -419,8 +424,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-    'Serie der ausgewählten Lösungen löschen
-    '***************************************
+    ''' <summary>
+    ''' Serie der ausgewählten Lösungen löschen
+    ''' </summary>
     Public Sub LöscheAusgewählteLösungen()
 
         If Not Me.is3D Then

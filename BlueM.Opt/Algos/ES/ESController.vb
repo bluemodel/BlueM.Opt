@@ -120,8 +120,9 @@ Public Class ESController
         Call Me.processIndividuum_PES(ind, iNachfahre)
     End Sub
 
-    'Anwendung Evolutionsstrategie für Parameter Optimierung - hier Steuerung       
-    '************************************************************************
+    ''' <summary>
+    ''' Anwendung Evolutionsstrategie für Parameter Optimierung - hier Steuerung       
+    ''' </summary>
     Private Sub STARTEN_PES()
 
         Dim i_Nachf, durchlauf As Integer

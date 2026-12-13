@@ -67,8 +67,9 @@ Public Class TSP
     Public ChildrenList() As Faksimile_Type = {}
     Public ParentList() As Faksimile_Type = {}
 
-    '******************************** Initialisierung *************************************
-
+    ''' <summary>
+    ''' Initialisierung
+    ''' </summary>
     Public Sub TSP_Initialize(ByRef mySettingsInput As Settings_TSP)
 
         mySettings = mySettingsInput
@@ -112,7 +113,9 @@ Public Class TSP
 
     '*********************************** Programm ******************************************
 
-    'Dimensionieren des ChildStructs
+    ''' <summary>
+    ''' Dimensionieren des ChildStructs
+    ''' </summary>
     Public Sub Dim_Children()
         Dim i As Integer
         ReDim ChildrenList(mySettings.N_Children - 1)
@@ -126,7 +129,9 @@ Public Class TSP
 
     End Sub
 
-    'Dimensionieren des ParentStructs
+    ''' <summary>
+    ''' Dimensionieren des ParentStructs
+    ''' </summary>
     Public Sub Dim_Parents_TSP()
         Dim i As Integer
 
@@ -141,7 +146,9 @@ Public Class TSP
 
     End Sub
 
-    'Generiert zufällige Paths für alle Kinder
+    ''' <summary>
+    ''' Generiert zufällige Paths für alle Kinder
+    ''' </summary>
     Public Sub Generate_Random_Path_TSP()
         Dim i, j As Integer
         Dim tmp As Integer
@@ -163,7 +170,9 @@ Public Class TSP
 
     '************************ Functionen innerhalb der Generationsschleife ****************************
 
-    'Weist den KinderPfaden die Städte zu
+    ''' <summary>
+    ''' Weist den KinderPfaden die Städte zu
+    ''' </summary>
     Public Sub Cities_according_ChildPath()
         Dim i, j As Integer
 
@@ -178,7 +187,9 @@ Public Class TSP
 
     End Sub
 
-    'Ermittelt die Qualität bzw. die Länge des Weges Für TSP
+    ''' <summary>
+    ''' Ermittelt die Qualität bzw. die Länge des Weges Für TSP
+    ''' </summary>
     Public Sub Evaluate_child_Quality()
         Dim i, j As Integer
         Dim distance As Double
@@ -207,7 +218,9 @@ Public Class TSP
 
     End Sub
 
-    'Selectionsprozess je nach "plus" oder "minus" Strategie
+    ''' <summary>
+    ''' Selectionsprozess je nach "plus" oder "minus" Strategie
+    ''' </summary>
     Public Sub Selection_Process()
         Dim i, j As Integer
 
@@ -234,7 +247,9 @@ Public Class TSP
 
     End Sub
 
-    'Kinder werden zur Sicherheit gelöscht aber nicht zerstört ;-)
+    ''' <summary>
+    ''' Kinder werden zur Sicherheit gelöscht aber nicht zerstört ;-)
+    ''' </summary>
     Public Sub Reset_Children()
         Dim i As Integer
 
@@ -249,7 +264,9 @@ Public Class TSP
 
     '**************************************** Reproductionsfunktionen ****************************************
 
-    'Steuerung der Reproduktionsoperatoren
+    ''' <summary>
+    ''' Steuerung der Reproduktionsoperatoren
+    ''' </summary>
     Public Sub Reproduction_Control()
         Dim i As Integer
         Dim x, y As Integer
@@ -288,9 +305,11 @@ Public Class TSP
 
     End Sub
 
-    'Reproductionsoperator "Order_Crossover (OX)"
-    'Kopiert den mittleren Teil des einen Elter und füllt den Rest aus der Reihenfolge des anderen Elter auf
-    'UPGRADE: Es wird immer nur der mittlere Teil Kopiert, könnte auch mal ein einderer sein
+    ''' <summary>
+    ''' Reproductionsoperator "Order_Crossover (OX)"
+    ''' Kopiert den mittleren Teil des einen Elter und füllt den Rest aus der Reihenfolge des anderen Elter auf
+    ''' UPGRADE: Es wird immer nur der mittlere Teil Kopiert, könnte auch mal ein einderer sein
+    ''' </summary>
     Private Sub ReprodOp_OX(ByVal ParPath_A() As Integer, ByVal ParPath_B() As Integer, ByRef ChildPath_A() As Integer, ByRef ChildPath_B() As Integer)
 
         Dim i As Integer
@@ -344,8 +363,10 @@ Public Class TSP
         Next
     End Sub
 
-    'Reproductionsoperator: "Partially_Mapped_Crossover_(PMX)"
-    'Kopiert den mittleren Teil des anderen Elter und füllt den Rest mit dem eigenen auf. Falls Doppelt wird gemaped.
+    ''' <summary>
+    ''' Reproductionsoperator: "Partially_Mapped_Crossover_(PMX)"
+    ''' Kopiert den mittleren Teil des anderen Elter und füllt den Rest mit dem eigenen auf. Falls Doppelt wird gemaped.
+    ''' </summary>
     Public Sub ReprodOp_PMX(ByVal ParPath_A() As Integer, ByVal ParPath_B() As Integer, ByRef ChildPath_A() As Integer, ByRef ChildPath_B() As Integer)
         Dim i As Integer
         Dim x As Integer
@@ -422,7 +443,9 @@ Public Class TSP
 
     '****************************************** Mutationsfunktionen ****************************************
 
-    'Steuerung der Mutationsoperatoren
+    ''' <summary>
+    ''' Steuerung der Mutationsoperatoren
+    ''' </summary>
     Public Sub Mutation_Control()
         Dim i As Integer
 
@@ -451,9 +474,11 @@ Public Class TSP
 
     End Sub
 
-    'Mutationsoperator "Inversion (SIM)"
-    'Schneidet ein Segment aus dem Path heraus und fügt es invers wieder ein
-    'UPGRADE: Wird bis jetzt nur auf den mittleren Teil angewendet
+    ''' <summary>
+    ''' Mutationsoperator "Inversion (SIM)"
+    ''' Schneidet ein Segment aus dem Path heraus und fügt es invers wieder ein
+    ''' UPGRADE: Wird bis jetzt nur auf den mittleren Teil angewendet
+    ''' </summary>
     Private Sub MutOp_SIM(ByVal Path() As Integer)
         Dim i As Integer
         Dim x As Integer
@@ -478,9 +503,11 @@ Public Class TSP
 
     End Sub
 
-    'Mutationsoperator "Translocation (3-Opt"
-    'Vertauscht zufällig 3 Abschnitte aus dem String und verwendet Bernoulli verteilt die Inverse
-    'UPGRADE: Jetzt werden immer 3 Translocation durchgeführt könnte man auf n-Ausbauen
+    ''' <summary>
+    ''' Mutationsoperator "Translocation (3-Opt"
+    ''' Vertauscht zufällig 3 Abschnitte aus dem String und verwendet Bernoulli verteilt die Inverse
+    ''' UPGRADE: Jetzt werden immer 3 Translocation durchgeführt könnte man auf n-Ausbauen
+    ''' </summary>
     Private Sub MutOp_3_opt(ByVal Path() As Integer)
         Dim i, j As Integer
         Dim x As Integer
@@ -539,8 +566,11 @@ Public Class TSP
         Next
 
     End Sub
-    'Mutationsoperator "Translocation (n-Opt)"
-    'Vertauscht zufällig n Abschnitte aus dem String und verwendet Bernoulli verteilt die Inverse
+    
+    ''' <summary>
+    ''' Mutationsoperator "Translocation (n-Opt)"
+    ''' Vertauscht zufällig n Abschnitte aus dem String und verwendet Bernoulli verteilt die Inverse
+    ''' </summary>
     Private Sub MutOp_n_opt(ByVal Path() As Integer)
         Dim i, j As Integer
         Dim x As Integer
@@ -604,8 +634,10 @@ Public Class TSP
 
     End Sub
 
-    'Mutationsoperator "Exchange Mutation (EM)"
-    'Vertauscht n-mal zwei Werte innerhalb des Paths
+    ''' <summary>
+    ''' Mutationsoperator "Exchange Mutation (EM)"
+    ''' Vertauscht n-mal zwei Werte innerhalb des Paths
+    ''' </summary>
     Private Sub MutOp_EM(ByVal Path() As Integer)
         Dim i As Integer
         Dim TransRate As Integer = 4               'Transpositionsrate in Prozent(!Achtung keine echte "Rate"!)
@@ -631,8 +663,10 @@ Public Class TSP
 
     '******************************************* Hilfsfunktionen *******************************************
 
-    'Hilfsfunktion: Validierung der Paths
-    'UPGRADE:Option zum ein und Ausschalten dieser Function
+    ''' <summary>
+    ''' Hilfsfunktion: Validierung der Paths
+    ''' UPGRADE:Option zum ein und Ausschalten dieser Function
+    ''' </summary>
     Public Function PathValid(ByVal path() As Integer) As Boolean
         Dim i As Integer
         Array.Sort(path)
@@ -644,7 +678,9 @@ Public Class TSP
         PathValid = True
     End Function
 
-    'Hilfsfunktion um zu Prüfen ob eine Zahl bereits in einem Array vorhanden ist oder nicht
+    ''' <summary>
+    ''' Hilfsfunktion um zu Prüfen ob eine Zahl bereits in einem Array vorhanden ist oder nicht
+    ''' </summary>
     Public Function Is_No_OK(ByRef No As Integer, ByRef Path() As Integer) As Boolean
         Is_No_OK = True
 
@@ -664,7 +700,9 @@ Public Class TSP
 
     End Function
 
-    'Hilfsfunktion zum sortieren der Faksimile
+    ''' <summary>
+    ''' Hilfsfunktion zum sortieren der Faksimile
+    ''' </summary>
     Public Sub Sort_Faksimile(ByRef FaksimileList() As Faksimile_Type)
         'Sortiert die Fiksimile anhand des Abstandes
         Dim i, j As Integer
@@ -682,7 +720,9 @@ Public Class TSP
 
     End Sub
 
-    'Hilfsfunktion zum generieren von zufälligen Schnittpunkten innerhalb eines Pfades
+    ''' <summary>
+    ''' Hilfsfunktion zum generieren von zufälligen Schnittpunkten innerhalb eines Pfades
+    ''' </summary>
     Public Sub Create_n_Cutpoints(ByRef CutPoint() As Integer)
 
         Dim i As Integer
@@ -697,14 +737,18 @@ Public Class TSP
 
     End Sub
 
-    'Hilfsfunktion generiert Bernoulli verteilte Zufallszahl
+    ''' <summary>
+    ''' Hilfsfunktion generiert Bernoulli verteilte Zufallszahl
+    ''' </summary>
     Public Function Bernoulli() As Boolean
         Dim lowerb As Integer = 0
         Dim upperbo As Integer = 1
         Bernoulli = CInt(Int(2 * Rnd()))
     End Function
 
-    'Hilfsfunktion: Gerade oder Ungerade Zahl
+    ''' <summary>
+    ''' Hilfsfunktion: Gerade oder Ungerade Zahl
+    ''' </summary>
     Public Function Even_Number(ByVal Number As Integer) As Boolean
         Dim tmp_a As Double
         Dim tmp_b As Double
@@ -715,8 +759,10 @@ Public Class TSP
         If tmp_c = 0 Then Even_Number = True
     End Function
 
-    'Anzahl der mglichen Kombinationen
-    'mit n_comb=(n-1)/2
+    ''' <summary>
+    ''' Anzahl der mglichen Kombinationen
+    ''' mit n_comb=(n-1)/2
+    ''' </summary>
     Public Function n_Comb(ByVal n As Double) As String
 
         n = n - 1

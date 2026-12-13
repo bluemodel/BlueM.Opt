@@ -191,8 +191,9 @@ Public Class Settings_MetaEvo
         End Get
     End Property
 
-    'Standardwerte setzen
-    '********************
+    ''' <summary>
+    ''' Standardwerte setzen
+    ''' </summary>
     Public Sub setStandard()
 
         Me.Role = "Single PC"

@@ -69,8 +69,9 @@ Public Class Talsim
     'Methoden
     '########
 
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         Call MyBase.New()
@@ -143,8 +144,9 @@ Public Class Talsim
 
     End Sub
 
-    'Simulationsparameter einlesen
-    '*****************************
+    ''' <summary>
+    ''' Simulationsparameter einlesen
+    ''' </summary>
     Protected Overrides Sub Read_SimParameter()
 
         Dim line As String

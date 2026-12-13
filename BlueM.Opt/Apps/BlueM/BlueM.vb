@@ -74,8 +74,9 @@ Public Class BlueMSim
     'Methoden
     '########
 
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         Call MyBase.New()
@@ -145,8 +146,9 @@ Public Class BlueMSim
 
     End Sub
 
-    'Simulationsparameter einlesen
-    '*****************************
+    ''' <summary>
+    ''' Simulationsparameter einlesen
+    ''' </summary>
     Protected Overrides Sub Read_SimParameter()
 
         Dim SimStart_str As String = ""
@@ -209,8 +211,9 @@ Public Class BlueMSim
 
     End Sub
 
-    'Gibt zurück ob ein beliebiger Thread beendet ist und ibt die ID diesen freien Threads zurück
-    '********************************************************************************************
+    ''' <summary>
+    ''' Gibt zurück ob ein beliebiger Thread beendet ist und ibt die ID diesen freien Threads zurück
+    ''' </summary>
     Protected Overrides Function ThreadFree(ByRef Thread_ID As Integer) As Boolean
         ThreadFree = False
 
@@ -224,9 +227,10 @@ Public Class BlueMSim
 
     End Function
 
-    'BlauesModell ausführen (simulieren)
-    'Startet einen neuen Thread und übergibt ihm die Child ID
-    '********************************************************
+    ''' <summary>
+    ''' BlauesModell ausführen (simulieren)
+    ''' Startet einen neuen Thread und übergibt ihm die Child ID
+    ''' </summary>
     Protected Overrides Function launchSim(ByVal Thread_ID As Integer, ByVal Child_ID As Integer) As Boolean
 
         launchSim = False
@@ -244,8 +248,9 @@ Public Class BlueMSim
 
     End Function
 
-    'BlueM ohne Thread ausführen
-    '***************************
+    ''' <summary>
+    ''' BlueM ohne Thread ausführen
+    ''' </summary>
     Protected Overrides Function launchSim() As Boolean
 
         Dim simOK As Boolean
@@ -290,9 +295,10 @@ Public Class BlueMSim
 
     End Function
 
-    'Prüft ob des aktuelle Child mit der ID die oben übergeben wurde fertig ist
-    'Gibt die Thread ID zurück um zum auswerten in das Arbeitsverzeichnis zu wechseln
-    '********************************************************************************
+    ''' <summary>
+    ''' Prüft ob des aktuelle Child mit der ID die oben übergeben wurde fertig ist
+    ''' Gibt die Thread ID zurück um zum auswerten in das Arbeitsverzeichnis zu wechseln
+    ''' </summary>
     Protected Overrides Function ThreadReady(ByRef Thread_ID As Integer, ByRef SimIsOK As Boolean, ByVal Child_ID As Integer) As Boolean
         ThreadReady = False
 
@@ -309,8 +315,9 @@ Public Class BlueMSim
 
     End Function
 
-    'Simulationsergebnis verarbeiten
-    '-------------------------------
+    ''' <summary>
+    ''' Simulationsergebnis verarbeiten
+    ''' </summary>
     Protected Overrides Sub SIM_Ergebnis_Lesen()
 
         'Altes Simulationsergebnis löschen
@@ -375,9 +382,10 @@ Public Class BlueMSim
 
     End Sub
 
-    'Qualitätswert aus PRB-Datei
-    'TODO: PRB geht nicht (#153)
-    '***********************
+    ''' <summary>
+    ''' Qualitätswert aus PRB-Datei
+    ''' TODO: PRB geht nicht (#153)
+    ''' </summary>
     Private Function CalculateObjective_PRB(ByVal objective As ObjectiveFunction) As Double
 
         'Dim i As Integer
@@ -439,8 +447,9 @@ Public Class BlueMSim
 
     End Function
 
-    'Ein Ergebnis aus einer PRB-Datei einlesen
-    '*****************************************
+    ''' <summary>
+    ''' Ein Ergebnis aus einer PRB-Datei einlesen
+    ''' </summary>
     Private Function Read_PRB(ByVal DateiPfad As String, ByVal ZielGr As String, ByRef PRB(,) As Object) As Boolean
 
         Dim ZeileStart As Integer = 0

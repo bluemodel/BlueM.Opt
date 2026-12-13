@@ -31,8 +31,9 @@ Public Class MDBImportDialog
 
     End Sub
 
-    'Form load
-    '*********
+    ''' <summary>
+    ''' Form load
+    ''' </summary>
     Private Sub MDBImportDialog_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
 
         'Listboxen füllen
@@ -64,8 +65,9 @@ Public Class MDBImportDialog
         End If
     End Sub
 
-    'Überprüfung der Benutzereingabe
-    '*******************************
+    ''' <summary>
+    ''' Überprüfung der Benutzereingabe
+    ''' </summary>
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         If Me.ListBox_ZieleY.Enabled Then
             'Mindestens eine X- und Y-Achse ausgewählt?
