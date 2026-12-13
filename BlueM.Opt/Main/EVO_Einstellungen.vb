@@ -37,17 +37,17 @@ Public Class EVO_Einstellungen
         'Comboboxen initialisieren
         '-------------------------
         'PES:
-        Me.PES_Combo_Strategie.DataSource = [Enum].GetValues(GetType(EVO_STRATEGY))
-        Me.PES_Combo_Startparameter.DataSource = [Enum].GetValues(GetType(EVO_STARTPARAMETERS))
-        Me.PES_Combo_DnMutation.DataSource = [Enum].GetValues(GetType(PES_MUTATIONSOP))
-        Me.PES_Combo_OptEltern.DataSource = [Enum].GetValues(GetType(PES_REPRODOP))
-        Me.PES_Combo_PopEltern.DataSource = [Enum].GetValues(GetType(EVO_POP_ELTERN))
-        Me.PES_Combo_PopStrategie.DataSource = [Enum].GetValues(GetType(EVO_STRATEGY))
+        Me.PES_Combo_Strategie.DataSource = [Enum].GetValues(Of EVO_STRATEGY)()
+        Me.PES_Combo_Startparameter.DataSource = [Enum].GetValues(Of EVO_STARTPARAMETERS)()
+        Me.PES_Combo_DnMutation.DataSource = [Enum].GetValues(Of PES_MUTATIONSOP)()
+        Me.PES_Combo_OptEltern.DataSource = [Enum].GetValues(Of PES_REPRODOP)()
+        Me.PES_Combo_PopEltern.DataSource = [Enum].GetValues(Of EVO_POP_ELTERN)()
+        Me.PES_Combo_PopStrategie.DataSource = [Enum].GetValues(Of EVO_STRATEGY)()
 
         'TSP
-        Me.TSP_ComboBox_prob_instance.DataSource = [Enum].GetValues(GetType(EnProblem))
-        Me.TSP_ComboBox_Reproductionoperator.DataSource = [Enum].GetValues(GetType(EnReprodOperator))
-        Me.TSP_ComboBox_Mutationoperator.DataSource = [Enum].GetValues(GetType(EnMutOperator))
+        Me.TSP_ComboBox_prob_instance.DataSource = [Enum].GetValues(Of EnProblem)()
+        Me.TSP_ComboBox_Reproductionoperator.DataSource = [Enum].GetValues(Of EnReprodOperator)()
+        Me.TSP_ComboBox_Mutationoperator.DataSource = [Enum].GetValues(Of EnMutOperator)()
 
         'Listboxen von SensiPlot werden erst bei setProblem() gefüllt!
 

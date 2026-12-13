@@ -537,7 +537,7 @@ Partial Public Class Form1
             Case ANW_TESTPROBLEMS
 
                 'Mit Testproblemen füllen
-                Me.ComboBox_Datensatz.Items.AddRange([Enum].GetNames(GetType(Apps.TestproblemFactory.Testproblems)))
+                Me.ComboBox_Datensatz.Items.AddRange([Enum].GetNames(Of Apps.TestproblemFactory.Testproblems))
 
             Case ANW_TSP
 
@@ -636,7 +636,7 @@ Partial Public Class Form1
                 Case ANW_TESTPROBLEMS
 
                     'Testproblem instanzieren
-                    Dim testproblemtype As BlueM.Opt.Apps.TestproblemFactory.Testproblems = [Enum].Parse(GetType(BlueM.Opt.Apps.TestproblemFactory.Testproblems), selectedDatensatz)
+                    Dim testproblemtype As BlueM.Opt.Apps.TestproblemFactory.Testproblems = [Enum].Parse(Of Apps.TestproblemFactory.Testproblems)(selectedDatensatz)
                     Testproblem1 = BlueM.Opt.Apps.TestproblemFactory.CreateTestProblem(testproblemtype)
 
                     'Tooltip anzeigen
