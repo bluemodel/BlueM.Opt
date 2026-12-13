@@ -66,8 +66,9 @@ Public Class ParameterSampling
     ''' <param name="title"></param>
     Private Sub plotParameterCombinations(parameterCombinations As List(Of Double()), title As String)
         With Me.TChart1
-            Dim series As New Steema.TeeChart.Styles.Points()
-            series.Title = title
+            Dim series As New Steema.TeeChart.Styles.Points With {
+                .Title = title
+            }
             .Series.Add(series)
             For Each combination As Double() In parameterCombinations
                 series.Add(combination(0), combination(1))

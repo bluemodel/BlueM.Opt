@@ -304,19 +304,21 @@ Public Class TSPController
             .Chart.Axes.Left.Maximum = 130
 
             'Series(0): Series für die Sädte.
-            Dim Point1 As New Steema.TeeChart.Styles.Points(.Chart)
-            Point1.Title = "Städte"
+            Dim Point1 As New Steema.TeeChart.Styles.Points(.Chart) With {
+                .Title = "Städte",
+                .Color = Color.Orange
+            }
             Point1.Pointer.Style = Steema.TeeChart.Styles.PointerStyles.Circle
-            Point1.Color = Color.Orange
             Point1.Pointer.HorizSize = 2
             Point1.Pointer.VertSize = 2
 
             'Series(n): für die Reisen
             For i = 1 To Me.mySettings.TSP.N_Cities
-                Dim Line1 As New Steema.TeeChart.Styles.Line(.Chart)
-                Line1.Title = "Reisen"
+                Dim Line1 As New Steema.TeeChart.Styles.Line(.Chart) With {
+                    .Title = "Reisen",
+                    .Color = Color.Blue
+                }
                 Line1.Pointer.Style = Steema.TeeChart.Styles.PointerStyles.Circle
-                Line1.Color = Color.Blue
                 Line1.Pointer.HorizSize = 3
                 Line1.Pointer.VertSize = 3
             Next
