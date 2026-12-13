@@ -60,7 +60,7 @@ Included simulation models:
 * Talsim (https://www.talsim.de/)</Description>
     <Company>BlueM Dev Group</Company>
     <Copyright>Copyright © BlueM Dev Group</Copyright>
-    <AssemblyVersion>2.7.0.*</AssemblyVersion>
+    <AssemblyVersion>3.0.0.*</AssemblyVersion>
     <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">

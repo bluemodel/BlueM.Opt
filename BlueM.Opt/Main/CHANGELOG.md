@@ -1,6 +1,12 @@
 ﻿BlueM.Opt Release Notes
 =======================
 
+Version 3.0.0
+-------------
+CHANGED:
+* Upgraded from .NET Framework 4.8 to .NET 10
+* Updated BlueM.Wave to v3.1.1
+ 
 Version 2.7.0
 -------------
 NEW:
