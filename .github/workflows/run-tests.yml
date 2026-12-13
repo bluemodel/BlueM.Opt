@@ -23,8 +23,8 @@ jobs:
           copy /Y nul > "BlueM.Opt\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
         shell: cmd
 
-      - name: Build BlueM.Opt.Tests
-        run: dotnet test BlueM.Opt\Tests\BlueM.Opt.Tests\BlueM.Opt.Tests.vbproj --settings BlueM.Opt\Tests\BlueM.Opt.Tests\.runsettings
+      - name: Build and test BlueM.Opt.Tests
+        run: dotnet test --project BlueM.Opt\Tests\BlueM.Opt.Tests\BlueM.Opt.Tests.vbproj
 
       - name: Upload test results
         if: always()
