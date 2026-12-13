@@ -36,7 +36,7 @@ Public Class ScatterplotDialog
 
     Public ReadOnly Property selectedIndices() As Integer()
         Get
-            Dim selection(-1) As Integer
+            Dim selection() As Integer = Array.Empty(Of Integer)()
             For Each indexChecked As Integer In Me.CheckedListBox_Auswahl.CheckedIndices
                 ReDim Preserve selection(selection.GetUpperBound(0) + 1)
                 selection(selection.GetUpperBound(0)) = indexChecked

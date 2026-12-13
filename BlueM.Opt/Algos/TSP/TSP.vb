@@ -64,8 +64,8 @@ Public Class TSP
     End Structure
 
     '************************************* Listen ******************************
-    Public ChildrenList() As Faksimile_Type = {}
-    Public ParentList() As Faksimile_Type = {}
+    Public ChildrenList() As Faksimile_Type = Array.Empty(Of Faksimile_Type)()
+    Public ParentList() As Faksimile_Type = Array.Empty(Of Faksimile_Type)()
 
     ''' <summary>
     ''' Initialisierung

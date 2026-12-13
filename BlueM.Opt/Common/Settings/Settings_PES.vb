@@ -481,8 +481,7 @@ Public Class Settings_PES
 
     Public ReadOnly Property PopPenaltyOptions() As EVO_POP_PENALTY()
         Get
-            Dim Items() As EVO_POP_PENALTY
-            Items = New EVO_POP_PENALTY() {}
+            Dim Items() As EVO_POP_PENALTY = Array.Empty(Of EVO_POP_PENALTY)()
             Select Case Me._OptModus
                 Case EVO_MODE.Single_Objective
                     Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average, EVO_POP_PENALTY.Worst}

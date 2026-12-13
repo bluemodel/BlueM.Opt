@@ -307,7 +307,7 @@ Public MustInherit Class Individuum
 
         Dim i As Integer
 
-        Dim inds(-1) As Individuum
+        Dim inds() As Individuum = Array.Empty(Of Individuum)()
 
         Select Case klasse
             Case Individuumsklassen.Individuum_PES
