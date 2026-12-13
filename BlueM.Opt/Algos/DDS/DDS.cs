@@ -77,7 +77,7 @@ namespace modelEAU.DDS
         private double[,] stests;
         private double Fbest;
         private int[] f_count;
-        internal System.Random ranval = new System.Random();
+        internal System.Random ranval = new();
         
 
         #endregion
