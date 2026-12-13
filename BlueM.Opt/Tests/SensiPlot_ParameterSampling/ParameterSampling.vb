@@ -48,13 +48,13 @@ Public Class ParameterSampling
         Dim parameterCombinations As List(Of Double())
         Dim sampler As New Algos.SensiPlot.ParameterSampler()
 
-        parameterCombinations = sampler.Sample(NumParams, NumSteps, Settings_Sensiplot.SensiType.evenDistribution)
+        parameterCombinations = Algos.SensiPlot.ParameterSampler.Sample(NumParams, NumSteps, Settings_Sensiplot.SensiType.evenDistribution)
         plotParameterCombinations(parameterCombinations, "even distribution")
 
-        parameterCombinations = sampler.Sample(NumParams, NumSteps, Settings_Sensiplot.SensiType.randomDistribution)
+        parameterCombinations = Algos.SensiPlot.ParameterSampler.Sample(NumParams, NumSteps, Settings_Sensiplot.SensiType.randomDistribution)
         plotParameterCombinations(parameterCombinations, "random distribution")
 
-        parameterCombinations = sampler.Sample(NumParams, NumSteps, Settings_Sensiplot.SensiType.latinHypercube)
+        parameterCombinations = Algos.SensiPlot.ParameterSampler.Sample(NumParams, NumSteps, Settings_Sensiplot.SensiType.latinHypercube)
         plotParameterCombinations(parameterCombinations, "latin hypercube sampling")
 
     End Sub

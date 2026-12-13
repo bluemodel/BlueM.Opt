@@ -190,7 +190,7 @@ namespace modelEAU.DDS
 
             //Check
             if (initials_in.GetUpperBound(0) != _num_dec - 1)
-            {CreateAndThrowException("Dimension of initials Array <> num_dec!");}
+            { CreateAndThrowException("Dimension of initials Array <> num_dec!");}
             initials = (double[])initials_in.Clone();
             ini_fevals_typ = 2;
             DDS_ini_fevals();
@@ -438,7 +438,7 @@ namespace modelEAU.DDS
         /// <summary>
         /// Error handling
         /// </summary>
-        private void CreateAndThrowException(string error)
+        private static void CreateAndThrowException(string error)
         {
             throw new Exception(error);
         }

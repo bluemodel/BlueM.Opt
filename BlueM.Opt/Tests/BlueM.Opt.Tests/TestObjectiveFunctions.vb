@@ -22,7 +22,7 @@ Imports BlueM.Wave
 <TestClass>
 Public Class TestObjectiveFunctions
 
-    Private Function CreateTimeSeries(values As Double(), Optional title As String = "Test") As TimeSeries
+    Private Shared Function CreateTimeSeries(values As Double(), Optional title As String = "Test") As TimeSeries
         Dim ts As New TimeSeries()
         ts.Title = title
         ts.Interpretation = TimeSeries.InterpretationEnum.BlockRight

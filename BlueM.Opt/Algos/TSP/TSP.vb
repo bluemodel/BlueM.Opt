@@ -667,7 +667,7 @@ Public Class TSP
     ''' Hilfsfunktion: Validierung der Paths
     ''' UPGRADE:Option zum ein und Ausschalten dieser Function
     ''' </summary>
-    Public Function PathValid(ByVal path() As Integer) As Boolean
+    Public Shared Function PathValid(ByVal path() As Integer) As Boolean
         Dim i As Integer
         Array.Sort(path)
         For i = 0 To path.GetUpperBound(0)
@@ -681,7 +681,7 @@ Public Class TSP
     ''' <summary>
     ''' Hilfsfunktion um zu Prüfen ob eine Zahl bereits in einem Array vorhanden ist oder nicht
     ''' </summary>
-    Public Function Is_No_OK(ByRef No As Integer, ByRef Path() As Integer) As Boolean
+    Public Shared Function Is_No_OK(ByRef No As Integer, ByRef Path() As Integer) As Boolean
         Is_No_OK = True
 
         'Dim i As Integer
@@ -703,7 +703,7 @@ Public Class TSP
     ''' <summary>
     ''' Hilfsfunktion zum sortieren der Faksimile
     ''' </summary>
-    Public Sub Sort_Faksimile(ByRef FaksimileList() As Faksimile_Type)
+    Public Shared Sub Sort_Faksimile(ByRef FaksimileList() As Faksimile_Type)
         'Sortiert die Fiksimile anhand des Abstandes
         Dim i, j As Integer
         Dim swap As TSP.Faksimile_Type
@@ -740,7 +740,7 @@ Public Class TSP
     ''' <summary>
     ''' Hilfsfunktion generiert Bernoulli verteilte Zufallszahl
     ''' </summary>
-    Public Function Bernoulli() As Boolean
+    Public Shared Function Bernoulli() As Boolean
         Dim lowerb As Integer = 0
         Dim upperbo As Integer = 1
         Bernoulli = CInt(Int(2 * Rnd()))
@@ -749,7 +749,7 @@ Public Class TSP
     ''' <summary>
     ''' Hilfsfunktion: Gerade oder Ungerade Zahl
     ''' </summary>
-    Public Function Even_Number(ByVal Number As Integer) As Boolean
+    Public Shared Function Even_Number(ByVal Number As Integer) As Boolean
         Dim tmp_a As Double
         Dim tmp_b As Double
         Dim tmp_c As Double
@@ -763,7 +763,7 @@ Public Class TSP
     ''' Anzahl der mglichen Kombinationen
     ''' mit n_comb=(n-1)/2
     ''' </summary>
-    Public Function n_Comb(ByVal n As Double) As String
+    Public Shared Function n_Comb(ByVal n As Double) As String
 
         n = n - 1
 
@@ -782,12 +782,12 @@ Public Class TSP
         Else
             Summe = 0
             For i = 1 To n
-                Summe = Summe + math.log(i)
+                Summe = Summe + Math.Log(i)
             Next i
-            Summe = Summe / math.log(10)
+            Summe = Summe / Math.Log(10)
             Expo = Int(Summe)
             Mant = 10 ^ (Summe - Expo)
-            n_Comb = (Mant/2) & " E+" & Expo
+            n_Comb = (Mant / 2) & " E+" & Expo
         End If
 
     End Function

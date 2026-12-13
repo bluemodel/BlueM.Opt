@@ -116,7 +116,7 @@ Public Class SensiPlotController
         'sample optparameters
         Dim parameterCombinations As New List(Of Double())
         Dim sampler As New ParameterSampler()
-        parameterCombinations = sampler.Sample(NumParams, NumSteps, Me.mySettings.SensiPlot.Selected_Mode)
+        parameterCombinations = ParameterSampler.Sample(NumParams, NumSteps, Me.mySettings.SensiPlot.Selected_Mode)
 
         'Progress initialisieren
         Call Me.myProgress.Initialize(0, 0, 0, parameterCombinations.Count)

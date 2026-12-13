@@ -514,7 +514,7 @@ Public Class Problem
                             End If
 
                             'Referenzreihe einlesen
-                            .RefSeries = Me.Read_OBF_RefSeries(IO.Path.Combine(Me.mWorkDir, .RefSeriesFile), .RefName, .EvalStart, .EvalEnde)
+                            .RefSeries = Read_OBF_RefSeries(IO.Path.Combine(Me.mWorkDir, .RefSeriesFile), .RefName, .EvalStart, .EvalEnde)
 
                         End With
 
@@ -692,17 +692,17 @@ Public Class Problem
     ''' <param name="EvalStart">Start date of evaluation period</param>
     ''' <param name="EvalEnde">End date of evaluation period</param>
     ''' <returns>Zeitreihe</returns>
-    Private Function Read_OBF_RefSeries(ByVal filePath As String, ByVal refName As String, ByVal EvalStart As DateTime, ByVal EvalEnde As DateTime) As Wave.TimeSeries
+    Private Shared Function Read_OBF_RefSeries(ByVal filePath As String, ByVal refName As String, ByVal EvalStart As DateTime, ByVal EvalEnde As DateTime) As Wave.TimeSeries
 
         Dim refSeries As Wave.TimeSeries
 
         'Referenzreihe aus Datei einlesen
         Try
-            Dim fileInstance As Wave.TimeSeriesFile = Wave.TimeSeriesFile.getInstance(filePath)
+            Dim fileInstance As Wave.TimeSeriesFile = Wave.TimeSeriesFile.GetInstance(filePath)
             If refName = "" Then
-                refSeries = fileInstance.getTimeSeries()
+                refSeries = fileInstance.GetTimeSeries()
             Else
-                refSeries = fileInstance.getTimeSeries(refName)
+                refSeries = fileInstance.GetTimeSeries(refName)
             End If
         Catch ex As Exception
             Throw New Exception($"Unable to read reference series '{filePath}'!{Constants.eol}Error: {ex.Message}", ex)

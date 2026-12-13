@@ -157,7 +157,7 @@ Public MustInherit Class Sim
         Call Me.createThreadWorkDirs()
 
         'Standardmäßig in Ordner Thread_0 simulieren
-        Me.WorkDir_Current = Me.getThreadWorkDir(0)
+        Me.WorkDir_Current = getThreadWorkDir(0)
 
     End Sub
 
@@ -319,7 +319,7 @@ Public MustInherit Class Sim
                     'Falls eine Simulation frei, verarbeitet und nicht Pause
                     '-------------------------------------------------------
 
-                    Me.WorkDir_Current = Me.getThreadWorkDir(ThreadID_Free)
+                    Me.WorkDir_Current = getThreadWorkDir(ThreadID_Free)
 
                     'Simulation vorbereiten
                     '----------------------
@@ -336,7 +336,7 @@ Public MustInherit Class Sim
                     'Falls Simulation fertig und erfolgreich
                     '---------------------------------------
 
-                    Me.WorkDir_Current = Me.getThreadWorkDir(ThreadID_Ready)
+                    Me.WorkDir_Current = getThreadWorkDir(ThreadID_Ready)
 
                     'HACK: Individuum für Auswertung temporär kopieren um ArrayMismatchException zu umgehen
                     tmpind = inds(n_ind_Ready)
@@ -712,7 +712,7 @@ Public MustInherit Class Sim
 
                 'remove NaN values
                 If constr.GrenzReihe.NaNCount > 0 Then
-                    thresholdSeries = thresholdSeries.removeNaNValues()
+                    thresholdSeries = thresholdSeries.RemoveNaNValues()
                     BlueM.Wave.TimeSeries.Synchronize(SimReihe, thresholdSeries)
                 End If
 
@@ -787,7 +787,7 @@ Public MustInherit Class Sim
         Dim binPath As String = System.Windows.Forms.Application.StartupPath()
 
         'Alte Thread-Ordner löschen
-        isOK = Me.deleteThreadWorkDirs()
+        isOK = deleteThreadWorkDirs()
 
         'Datensatz in alle Thread-Ordner kopieren
         For i = 0 To Me.n_Threads - 1
@@ -858,7 +858,7 @@ Public MustInherit Class Sim
     ''' </summary>
     ''' <returns>True wenn fertig</returns>
     ''' <remarks>löscht die Ordner Thread_0 bis Thread_9 im bin-Verzeichnis</remarks>
-    Private Function deleteThreadWorkDirs() As Boolean
+    Private Shared Function deleteThreadWorkDirs() As Boolean
 
         Dim i As Integer
         Dim dir As String
@@ -881,7 +881,7 @@ Public MustInherit Class Sim
     ''' Gibt den Datensatz Ordner eines Threads zurück
     ''' </summary>
     ''' <param name="Thread_ID">Die ID des Threads</param>
-    Protected Function getThreadWorkDir(ByVal Thread_ID As Integer) As String
+    Protected Shared Function getThreadWorkDir(ByVal Thread_ID As Integer) As String
 
         Dim dir As String
 

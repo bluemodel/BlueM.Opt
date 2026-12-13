@@ -85,7 +85,7 @@ Public Class TSPController
 
         'Log
         Log.AddMessage(Log.levels.info, "Cities: " & Me.mySettings.TSP.N_Cities)
-        Log.AddMessage(Log.levels.info, "Combinations: " & TSP1.n_Comb(Me.mySettings.TSP.N_Cities))
+        Log.AddMessage(Log.levels.info, "Combinations: " & TSP.n_Comb(Me.mySettings.TSP.N_Cities))
         Log.AddMessage(Log.levels.info, "Parents: " & Me.mySettings.TSP.N_Parents)
         Log.AddMessage(Log.levels.info, "Children: " & Me.mySettings.TSP.N_Children)
         Log.AddMessage(Log.levels.info, "Generations: " & Me.mySettings.TSP.N_Gen)
@@ -193,7 +193,7 @@ Public Class TSPController
             Call TSP1.Evaluate_child_Quality()
 
             'Sortieren der Kinden anhand der Qualität
-            Call TSP1.Sort_Faksimile(TSP1.ChildrenList)
+            Call TSP.Sort_Faksimile(TSP1.ChildrenList)
 
             'Selections Prozess (Übergabe der Kinder an die Eltern je nach Strategie)
             Call TSP1.Selection_Process()

@@ -256,7 +256,7 @@ Public Class Functions
     ''' <param name="inds">zu sortierendes Array von Individuen</param>
     ''' <returns>Anzahl dominanter Individuen (Front)</returns>
     ''' <remarks></remarks>
-    Private Function Pareto_Non_Dominated_Count_and_Sort(ByRef inds() As Individuum) As Integer
+    Private Shared Function Pareto_Non_Dominated_Count_and_Sort(ByRef inds() As Individuum) As Integer
 
         Dim NFrontMembers As Integer
 
@@ -268,7 +268,7 @@ Public Class Functions
         'Nicht-dominierte Individuen zählen
         NFrontMembers = 0
         For Each ind As Individuum In inds
-            If ind.Dominated = False
+            If ind.Dominated = False Then
                 NFrontMembers += 1
             Else
                 Exit For
@@ -310,7 +310,7 @@ Public Class Functions
     ''' <summary>
     ''' COUNT_FRONT_MEMBERS
     ''' </summary>
-    Private Function Pareto_Count_Front_Members(ByVal aktuell_Front As Integer, ByVal _Individ() As Individuum) As Integer
+    Private Shared Function Pareto_Count_Front_Members(ByVal aktuell_Front As Integer, ByVal _Individ() As Individuum) As Integer
 
         Dim i As Integer
         Pareto_Count_Front_Members = 0

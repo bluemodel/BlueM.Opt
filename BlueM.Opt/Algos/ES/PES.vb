@@ -928,7 +928,7 @@ Public Class PES
                         'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(varanz)
                         'Z = Math.Sqrt(-2 * Math.Log(1 - Rnd()) / Me.mProblem.NumParams) * Math.Sin(6.2832 * Rnd())
                         'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(var.anz), , Mittelwert 0
-                        Z = Me.NormalDistributationRND(1 / Math.Sqrt(Me.mProblem.NumOptParams), 0.0)
+                        Z = NormalDistributationRND(1 / Math.Sqrt(Me.mProblem.NumOptParams), 0.0)
 
                         'Mutation wird durchgeführt
                         '**************************
@@ -949,7 +949,7 @@ Public Class PES
                 If Not mSettings.PES.SetMutation.IsDnVektor Then
                     tau = mSettings.PES.SetMutation.DnC / Math.Sqrt(Me.mProblem.NumOptParams)
                     'Normalverteilte Zufallszahl (SD = 1, mean = 0)
-                    Z = Me.NormalDistributationRND(1.0, 0.0)
+                    Z = NormalDistributationRND(1.0, 0.0)
                     'Neue Schrittweite
                     DnTemp(0) = AktPara(0).Dn * Math.Exp(tau * Z)
                     'Mindestschrittweite muss eingehalten werden
@@ -958,7 +958,7 @@ Public Class PES
                 ElseIf mSettings.PES.SetMutation.IsDnVektor Then
                     'mit Vektor
                     taufix = mSettings.PES.SetMutation.DnC / Math.Sqrt(2 * Me.mProblem.NumOptParams)
-                    ZFix = Me.NormalDistributationRND(1.0, 0.0)
+                    ZFix = NormalDistributationRND(1.0, 0.0)
                 End If
 
                 'Über alle Parameter
@@ -981,7 +981,7 @@ Public Class PES
                         If mSettings.PES.SetMutation.IsDnVektor Then
                             tau = mSettings.PES.SetMutation.DnC / Math.Sqrt(2 * Math.Sqrt(Me.mProblem.NumOptParams))
                             'Normalverteilte Zufallszahl (SD = 1, mean = 0)
-                            Z = Me.NormalDistributationRND(1.0, 0.0)
+                            Z = NormalDistributationRND(1.0, 0.0)
                             'Neue Schrittweite
                             DnTemp(v) = AktPara(v).Dn * Math.Exp(taufix * ZFix + tau * Z)
                             'Mindestschrittweite muss eingehalten werden
@@ -993,7 +993,7 @@ Public Class PES
                         'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(varanz)
                         'Z = Math.Sqrt(-2 * Math.Log(1 - Rnd()) / Me.mProblem.NumParams) * Math.Sin(6.2832 * Rnd())
                         'Normalverteilte Zufallszahl mit Standardabweichung 1, Mittelwert 0
-                        Z = Me.NormalDistributationRND(1.0, 0.0)
+                        Z = NormalDistributationRND(1.0, 0.0)
 
                         'Mutation wird durchgeführt
                         '**************************
@@ -1016,7 +1016,7 @@ Public Class PES
     ''' <summary>
     ''' normalverteilte Zufallszahl für Schwefelmutation
     ''' </summary>
-    Public Function NormalDistributationRND(ByVal sd As Double, ByVal mean As Double) As Double
+    Public Shared Function NormalDistributationRND(ByVal sd As Double, ByVal mean As Double) As Double
         Dim fac As Double
         Dim r As Double
         Dim V1 As Double
