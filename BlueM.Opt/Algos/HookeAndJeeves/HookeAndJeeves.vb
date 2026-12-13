@@ -31,7 +31,6 @@ Public Class HookeAndJeeves
     Private dblAktuelleParameter() As Double
     Private dblExtrapolationsschritt() As Double
 
-
     Public Enum TastschrittRichtung As Integer
         Vorwärts = 1
         Rückwärts = -1
@@ -80,7 +79,6 @@ Public Class HookeAndJeeves
             Return dblAktuelleSchrittweite
         End Get
     End Property
-
 
     'Konstruktor mit setzen der Anfangsbedingungen
     Public Sub New(ByVal Anzahlparameter As Integer, ByVal StartSchrittweite As Double, ByVal MinimaleSchrittweite As Double)

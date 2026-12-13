@@ -19,9 +19,6 @@ jobs:
         with:
           submodules: true
 
-      - name: Add msbuild to PATH
-        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
-
       - name: Create TeeChart license file from secret
         uses: lukasa1993/secret-file-action@eb2230640a85a7dd02728cbad59d593fa98df11a # v1.0.4
         id: teechart-license
@@ -36,10 +33,10 @@ jobs:
           copy ${{ steps.teechart-license.outputs.file }} "BlueM.Opt\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
 
       - name: Build BlueM.Opt
-        run: msbuild BlueM.Opt.sln -restore -property:Platform=x64 -property:Configuration=Release
+        run: dotnet build BlueM.Opt.slnx --configuration Release
 
       - name: Create zip archive
-        run: Compress-Archive -Path bin\x64\Release\* -DestinationPath BlueM.Opt_${{ steps.version.outputs.full }}_x64.zip
+        run: Compress-Archive -Path bin\x64\Release\net10.0-windows\* -DestinationPath BlueM.Opt_${{ steps.version.outputs.full }}_x64.zip
 
       - name: Create release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5

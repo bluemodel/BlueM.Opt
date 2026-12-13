@@ -141,7 +141,6 @@ Public Class DependentParameters
         surface.SideBrush.Transparency = 70
         surface.Add(ArrayX, ArrayY, ArrayZ)
 
-
     End Sub
 
     ''' <summary>

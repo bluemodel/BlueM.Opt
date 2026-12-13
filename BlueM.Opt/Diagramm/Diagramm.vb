@@ -25,8 +25,6 @@ Imports BlueM.Opt.Common
 Public Class Diagramm
     Inherits Steema.TeeChart.TChart
 
-#Region "Eigenschaften"
-
     Public Structure Achse
         Public Title As String
         Public Automatic As Boolean
@@ -34,10 +32,6 @@ Public Class Diagramm
         Public Maximum As Double
         Public Increment As Double
     End Structure
-
-#End Region
-
-#Region "Diagrammfunktionen"
 
     ''' <summary>
     ''' Constructor overload which adds some default chart settings
@@ -47,8 +41,9 @@ Public Class Diagramm
         Me.Chart.Axes.Bottom.Grid.Visible = True
     End Sub
 
-    'Diagramm zurücksetzen
-    '*********************
+    ''' <summary>
+    ''' Diagramm zurücksetzen
+    ''' </summary>
     Public Sub Reset()
         With Me
             .Clear()
@@ -58,8 +53,9 @@ Public Class Diagramm
         End With
     End Sub
 
-    'Diagramm bearbeiten
-    '*******************
+    ''' <summary>
+    ''' Diagramm bearbeiten
+    ''' </summary>
     Public Sub TChartEdit(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Me.DoubleClick
         Try
             Call Steema.TeeChart.Editor.Show(Me)
@@ -68,13 +64,10 @@ Public Class Diagramm
         End Try
     End Sub
 
-#End Region 'Diagrammfunktionen
-
-#Region "Serienverwaltung"
-
-    'Serien-Initialisierung (Punkt)
-    'gibt die Serie zurück
-    '******************************
+    ''' <summary>
+    ''' Serien-Initialisierung (Punkt)
+    ''' gibt die Serie zurück
+    ''' </summary>
     Public Function getSeriesPoint(ByVal title As String, _
                                       Optional ByVal colorName As String = "", _
                                       Optional ByVal style As Steema.TeeChart.Styles.PointerStyles = Steema.TeeChart.Styles.PointerStyles.Circle, _
@@ -110,16 +103,17 @@ Public Class Diagramm
         End If
 
         Call Me.add_MarksTips(serie)
-        serie.Cursor = Windows.Forms.Cursors.Hand
+        serie.Cursor = Steema.TeeChart.Drawing.Cursors.Hand
 
         Return serie
 
     End Function
 
-    'Serien-Initialisierung (Linie)
-    'gibt die Serie zurück
-    '******************************
-    Public Function getSeriesLine(ByVal title As String, _
+    ''' <summary>
+    ''' Serien-Initialisierung (Linie)
+    ''' gibt die Serie zurück
+    ''' </summary>
+    Public Function getSeriesLine(ByVal title As String,
                                       Optional ByVal colorName As String = "") As Steema.TeeChart.Styles.Line
 
         Dim i As Integer
@@ -147,13 +141,14 @@ Public Class Diagramm
 
     End Function
 
-    'Serien-Initialisierung (3DPunkt)
-    'gibt die Serie zurück
-    '********************************
-    Public Function getSeries3DPoint(ByVal title As String, _
-                                      Optional ByVal colorName As String = "", _
-                                      Optional ByVal style As Steema.TeeChart.Styles.PointerStyles = Steema.TeeChart.Styles.PointerStyles.Circle, _
-                                      Optional ByVal size As Integer = 3, _
+    ''' <summary>
+    ''' Serien-Initialisierung (3DPunkt)
+    ''' gibt die Serie zurück
+    ''' </summary>
+    Public Function getSeries3DPoint(ByVal title As String,
+                                      Optional ByVal colorName As String = "",
+                                      Optional ByVal style As Steema.TeeChart.Styles.PointerStyles = Steema.TeeChart.Styles.PointerStyles.Circle,
+                                      Optional ByVal size As Integer = 3,
                                       Optional ByVal ColEach As Boolean = False) As Steema.TeeChart.Styles.Points3D
 
         Dim i As Integer
@@ -189,14 +184,15 @@ Public Class Diagramm
 
         'TODO: MarksTip funktioniert momentan nur in der XY-Ebene korrekt (#165)
         Call Me.add_MarksTips(serie)
-        serie.Cursor = Windows.Forms.Cursors.Hand
+        serie.Cursor = Steema.TeeChart.Drawing.Cursors.Hand
 
         Return serie
 
     End Function
 
-    'Serien werden von Hinten gelöscht
-    '*********************************
+    ''' <summary>
+    ''' Serien werden von Hinten gelöscht
+    ''' </summary>
     Sub DeleteSeries(ByVal Max As Integer, ByVal Min As Integer)
 
         Dim i As Integer
@@ -208,8 +204,9 @@ Public Class Diagramm
 
     End Sub
 
-    'MarksTips zu einer Serie hinzufügen
-    '***********************************
+    ''' <summary>
+    ''' MarksTips zu einer Serie hinzufügen
+    ''' </summary>
     Public Sub add_MarksTips(ByVal serie As Steema.TeeChart.Styles.Series, Optional ByVal style As Steema.TeeChart.Styles.MarksStyles = Steema.TeeChart.Styles.MarksStyles.Label)
 
         Dim myMarksTip As Steema.TeeChart.Tools.MarksTip
@@ -221,10 +218,6 @@ Public Class Diagramm
         }
 
     End Sub
-
-#End Region 'Serienverwaltung
-
-#Region "Misc"
 
     ''' <summary>
     ''' Erzeugt von einer übergebenen Farbe eine etwas dunklere Farbe
@@ -241,7 +234,5 @@ Public Class Diagramm
         Return newColor
 
     End Function
-
-#End Region 'Misc
 
 End Class

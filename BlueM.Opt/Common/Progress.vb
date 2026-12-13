@@ -26,8 +26,6 @@
 ''' </remarks>
 Public Class Progress
 
-#Region "Events"
-
     ''' <summary>
     ''' Es wurde eine Neu-Initialisierung durchgeführt
     ''' </summary>
@@ -53,10 +51,6 @@ Public Class Progress
     ''' </summary>
     Public Event iNachfChanged()
 
-#End Region 'Events
-
-#Region "Eigenschaften"
-
     Private m_NRunden As Integer
     Private m_NPopul As Integer
     Private m_NGen As Integer
@@ -66,10 +60,6 @@ Public Class Progress
     Private m_iPopul As Integer
     Private m_iGen As Integer
     Private m_iNachf As Integer
-
-#End Region 'Eigenschaften
-
-#Region "Properties"
 
     ''' <summary>
     ''' aktuelle Runde
@@ -171,10 +161,6 @@ Public Class Progress
         End Get
     End Property
 
-#End Region 'Properties
-
-#Region "Methoden"
-
     ''' <summary>
     ''' Konstruktor
     ''' </summary>
@@ -243,7 +229,5 @@ Public Class Progress
     Public Sub NextNachf()
         Me.iNachf += 1
     End Sub
-
-#End Region 'Methoden
 
 End Class

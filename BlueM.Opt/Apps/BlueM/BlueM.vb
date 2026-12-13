@@ -26,8 +26,6 @@ Imports BlueM.DllAdapter
 Public Class BlueMSim
     Inherits Sim
 
-#Region "Eigenschaften"
-
     'Eigenschaften
     '#############
 
@@ -43,10 +41,6 @@ Public Class BlueMSim
     '**** Multithreading ****
     Dim MyBlueMThreads() As BlueMSimThread
     Dim MyThreads() As Thread
-
-#End Region 'Eigenschaften
-
-#Region "Properties"
 
     ''' <summary>
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
@@ -77,15 +71,12 @@ Public Class BlueMSim
         End Get
     End Property
 
-#End Region 'Properties
-
-#Region "Methoden"
-
     'Methoden
     '########
 
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         Call MyBase.New()
@@ -96,7 +87,7 @@ Public Class BlueMSim
 
         'Pfad zu BlueM.DLL bestimmen
         '---------------------------
-        dll_path = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "BlueM\BlueM.Sim.dll")
+        dll_path = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "BlueM\BlueM.Sim.dll")
 
         If Not IO.File.Exists(dll_path) Then
             Throw New Exception("BlueM.Sim.dll nicht gefunden!")
@@ -155,10 +146,9 @@ Public Class BlueMSim
 
     End Sub
 
-#Region "Eingabedateien lesen"
-
-    'Simulationsparameter einlesen
-    '*****************************
+    ''' <summary>
+    ''' Simulationsparameter einlesen
+    ''' </summary>
     Protected Overrides Sub Read_SimParameter()
 
         Dim SimStart_str As String = ""
@@ -219,15 +209,11 @@ Public Class BlueMSim
             Throw New Exception("Das CSV Format für die .WEL Datei ist nicht eingeschaltet. Bitte in .ALL unter '... CSV-Format' einschalten.")
         End If
 
-
     End Sub
 
-#End Region 'Eingabedateien lesen
-
-#Region "Evaluierung"
-
-    'Gibt zurück ob ein beliebiger Thread beendet ist und ibt die ID diesen freien Threads zurück
-    '********************************************************************************************
+    ''' <summary>
+    ''' Gibt zurück ob ein beliebiger Thread beendet ist und ibt die ID diesen freien Threads zurück
+    ''' </summary>
     Protected Overrides Function ThreadFree(ByRef Thread_ID As Integer) As Boolean
         ThreadFree = False
 
@@ -241,9 +227,10 @@ Public Class BlueMSim
 
     End Function
 
-    'BlauesModell ausführen (simulieren)
-    'Startet einen neuen Thread und übergibt ihm die Child ID
-    '********************************************************
+    ''' <summary>
+    ''' BlauesModell ausführen (simulieren)
+    ''' Startet einen neuen Thread und übergibt ihm die Child ID
+    ''' </summary>
     Protected Overrides Function launchSim(ByVal Thread_ID As Integer, ByVal Child_ID As Integer) As Boolean
 
         launchSim = False
@@ -261,8 +248,9 @@ Public Class BlueMSim
 
     End Function
 
-    'BlueM ohne Thread ausführen
-    '***************************
+    ''' <summary>
+    ''' BlueM ohne Thread ausführen
+    ''' </summary>
     Protected Overrides Function launchSim() As Boolean
 
         Dim simOK As Boolean
@@ -307,9 +295,10 @@ Public Class BlueMSim
 
     End Function
 
-    'Prüft ob des aktuelle Child mit der ID die oben übergeben wurde fertig ist
-    'Gibt die Thread ID zurück um zum auswerten in das Arbeitsverzeichnis zu wechseln
-    '********************************************************************************
+    ''' <summary>
+    ''' Prüft ob des aktuelle Child mit der ID die oben übergeben wurde fertig ist
+    ''' Gibt die Thread ID zurück um zum auswerten in das Arbeitsverzeichnis zu wechseln
+    ''' </summary>
     Protected Overrides Function ThreadReady(ByRef Thread_ID As Integer, ByRef SimIsOK As Boolean, ByVal Child_ID As Integer) As Boolean
         ThreadReady = False
 
@@ -326,8 +315,9 @@ Public Class BlueMSim
 
     End Function
 
-    'Simulationsergebnis verarbeiten
-    '-------------------------------
+    ''' <summary>
+    ''' Simulationsergebnis verarbeiten
+    ''' </summary>
     Protected Overrides Sub SIM_Ergebnis_Lesen()
 
         'Altes Simulationsergebnis löschen
@@ -392,13 +382,10 @@ Public Class BlueMSim
 
     End Sub
 
-#End Region 'Evaluierung
-
-#Region "Qualitätswertberechnung"
-
-    'Qualitätswert aus PRB-Datei
-    'TODO: PRB geht nicht (#153)
-    '***********************
+    ''' <summary>
+    ''' Qualitätswert aus PRB-Datei
+    ''' TODO: PRB geht nicht (#153)
+    ''' </summary>
     Private Function CalculateObjective_PRB(ByVal objective As ObjectiveFunction) As Double
 
         'Dim i As Integer
@@ -460,8 +447,9 @@ Public Class BlueMSim
 
     End Function
 
-    'Ein Ergebnis aus einer PRB-Datei einlesen
-    '*****************************************
+    ''' <summary>
+    ''' Ein Ergebnis aus einer PRB-Datei einlesen
+    ''' </summary>
     Private Function Read_PRB(ByVal DateiPfad As String, ByVal ZielGr As String, ByRef PRB(,) As Object) As Boolean
 
         Dim ZeileStart As Integer = 0
@@ -522,9 +510,5 @@ Public Class BlueMSim
         PRB = PRBtmp
 
     End Function
-
-#End Region 'Qualitätswertberechnung
-
-#End Region 'Methoden
 
 End Class

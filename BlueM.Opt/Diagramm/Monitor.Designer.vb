@@ -26,7 +26,7 @@ Partial Class Monitor
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Monitor))
         Me.TabControl1 = New System.Windows.Forms.TabControl()
         Me.TabPage_Diagramm = New System.Windows.Forms.TabPage()
-        Me.Diag = New BlueM.Opt.Diagramm.Diagramm()
+        Me._diag = New BlueM.Opt.Diagramm.Diagramm()
         Me.TabPage_Log = New System.Windows.Forms.TabPage()
         Me.TextBox_Log = New System.Windows.Forms.TextBox()
         Me.TabControl1.SuspendLayout()

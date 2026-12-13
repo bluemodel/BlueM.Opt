@@ -192,14 +192,14 @@ Partial Class TALSIM5_Dialog
     Friend WithEvents TableLayoutPanel1 As System.Windows.Forms.TableLayoutPanel
     Friend WithEvents OK_Button As System.Windows.Forms.Button
     Friend WithEvents Cancel_Button As System.Windows.Forms.Button
-    Friend WithEvents Label_Database As Windows.Forms.Label
-    Friend WithEvents Label_Scenario As Windows.Forms.Label
-    Friend WithEvents Label_Simulation As Windows.Forms.Label
-    Friend WithEvents Label_TimeseriesFolder As Windows.Forms.Label
-    Friend WithEvents Label_PathDatabase As Windows.Forms.Label
-    Friend WithEvents ComboBox_Scenario As Windows.Forms.ComboBox
-    Friend WithEvents ComboBox_Simulation As Windows.Forms.ComboBox
-    Friend WithEvents TextBox_TimeseriesPath As Windows.Forms.TextBox
-    Friend WithEvents Button_BrowseFolder As Windows.Forms.Button
-    Friend WithEvents FolderBrowserDialog1 As Windows.Forms.FolderBrowserDialog
+    Friend WithEvents Label_Database As System.Windows.Forms.Label
+    Friend WithEvents Label_Scenario As System.Windows.Forms.Label
+    Friend WithEvents Label_Simulation As System.Windows.Forms.Label
+    Friend WithEvents Label_TimeseriesFolder As System.Windows.Forms.Label
+    Friend WithEvents Label_PathDatabase As System.Windows.Forms.Label
+    Friend WithEvents ComboBox_Scenario As System.Windows.Forms.ComboBox
+    Friend WithEvents ComboBox_Simulation As System.Windows.Forms.ComboBox
+    Friend WithEvents TextBox_TimeseriesPath As System.Windows.Forms.TextBox
+    Friend WithEvents Button_BrowseFolder As System.Windows.Forms.Button
+    Friend WithEvents FolderBrowserDialog1 As System.Windows.Forms.FolderBrowserDialog
 End Class

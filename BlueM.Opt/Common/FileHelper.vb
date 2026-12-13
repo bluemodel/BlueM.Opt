@@ -18,8 +18,9 @@
 
 Public Module FileHelper
 
-    'Ändert rekursiv die Attribute von Dateien und Unterverzeichnissen von Read-Only zu Normal
-    '*****************************************************************************************
+    ''' <summary>
+    ''' Ändert rekursiv die Attribute von Dateien und Unterverzeichnissen von Read-Only zu Normal
+    ''' </summary>
     Public Sub purgeReadOnly(ByVal path As String)
 
         Dim mainDir As New IO.DirectoryInfo(path)

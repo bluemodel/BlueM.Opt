@@ -155,7 +155,7 @@ Public Class ScatterplotDialog
         'Mindestens 2 Variablen müssen ausgewählt sein
         If Me.CheckedListBox_Auswahl.CheckedIndices.Count < 2 Then
             MsgBox("Bitte mindestens 2 Variablen auswählen!", MsgBoxStyle.Exclamation)
-            Me.DialogResult = Windows.Forms.DialogResult.None
+            Me.DialogResult = System.Windows.Forms.DialogResult.None
             Exit Sub
         End If
     End Sub

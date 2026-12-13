@@ -37,7 +37,6 @@ Public Class Individuum_MetaEvo
     '### Initialisierung
     Public Sub New(ByVal type As String, ByVal id As Integer, ByVal numberOptparas_input As Integer)
 
-
         'Basisindividuum instanzieren
         Call MyBase.New(type, id)
 

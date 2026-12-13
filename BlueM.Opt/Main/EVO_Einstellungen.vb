@@ -18,20 +18,15 @@
 Imports BlueM.Opt.Common
 
 Public Class EVO_Einstellungen
-    Inherits Windows.Forms.UserControl
-
-#Region "Eigenschaften"
+    Inherits System.Windows.Forms.UserControl
 
     Private mSettings As Settings
     Private mProblem As Problem           'Das Problem
     Private isInitializing As Boolean
 
-#End Region
-
-#Region "Methoden"
-
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         Me.isInitializing = True
@@ -276,8 +271,6 @@ Public Class EVO_Einstellungen
 
     End Sub
 
-#Region "Events"
-
     Private Sub SensiPlot_Validate() Handles _
         SensiPlot_ListBox_OptParameter.SelectedIndexChanged,
         SensiPlot_ListBox_Objectives.SelectedIndexChanged,
@@ -377,9 +370,5 @@ Public Class EVO_Einstellungen
         End Try
 
     End Sub
-
-#End Region 'Events
-
-#End Region 'Methoden
 
 End Class

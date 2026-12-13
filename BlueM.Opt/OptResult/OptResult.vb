@@ -87,10 +87,9 @@ Public Class OptResult
 
     End Sub
 
-#Region "Ergebnisspeicher"
-
-    'Eine Lösung auswählen
-    '*********************
+    ''' <summary>
+    ''' Eine Lösung auswählen
+    ''' </summary>
     Public Function selectSolution(ByVal ID As Integer) As Boolean
 
         'Überprüfen, ob Lösung bereits ausgewählt ist      
@@ -108,8 +107,9 @@ Public Class OptResult
 
     End Function
 
-    'Ausgewählte Lösungen holen
-    '**************************
+    ''' <summary>
+    ''' Ausgewählte Lösungen holen
+    ''' </summary>
     Public ReadOnly Property getSelectedSolutions() As Individuum()
         Get
             Dim solutions() As Individuum
@@ -120,16 +120,18 @@ Public Class OptResult
         End Get
     End Property
 
-    'Lösungsauswahl zurücksetzen
-    '***************************
+    ''' <summary>
+    ''' Lösungsauswahl zurücksetzen
+    ''' </summary>
     Public Sub clearSelectedSolutions()
 
         ReDim Me.selSolutionIDs(-1)
 
     End Sub
 
-    'Eine Lösung zum Optimierungsergebnis hinzufügen
-    '***********************************************
+    ''' <summary>
+    ''' Eine Lösung zum Optimierungsergebnis hinzufügen
+    ''' </summary>
     Public Sub addSolution(ByVal Ind As Individuum)
 
         'Lösung zu OptResult hinzufügen
@@ -141,8 +143,9 @@ Public Class OptResult
 
     End Sub
 
-    'Eine Lösung identifizieren
-    '**************************
+    ''' <summary>
+    ''' Eine Lösung identifizieren
+    ''' </summary>
     Public Function getSolution(ByVal ID As Integer) As Individuum
 
         Dim i As Integer
@@ -157,8 +160,9 @@ Public Class OptResult
 
     End Function
 
-    'Sekundäre Population hinzufügen
-    '*******************************
+    ''' <summary>
+    ''' Sekundäre Population hinzufügen
+    ''' </summary>
     Public Sub setSekPop(ByVal pop() As Individuum, ByVal _igen As Integer)
 
         Dim SekPop As Struct_SekPop
@@ -178,8 +182,9 @@ Public Class OptResult
 
     End Sub
 
-    'Sekundäre Population zu OptResult hinzufügen
-    '********************************************
+    ''' <summary>
+    ''' Sekundäre Population zu OptResult hinzufügen
+    ''' </summary>
     Private Sub addSekPop(ByVal _sekpop As Struct_SekPop)
 
         'Array von Sekundären Populationen um eins erweitern
@@ -189,8 +194,9 @@ Public Class OptResult
 
     End Sub
 
-    'Sekundäre Population holen
-    '**************************
+    ''' <summary>
+    ''' Sekundäre Population holen
+    ''' </summary>
     Public Function getSekPop(Optional ByVal _igen As Integer = -1) As Individuum()
 
         Dim sekpopsolutions() As Individuum
@@ -216,8 +222,9 @@ Public Class OptResult
 
     End Function
 
-    'Gibt die Penalty-Werte einer Sekundären Population zurück
-    '*********************************************************
+    ''' <summary>
+    ''' Gibt die Penalty-Werte einer Sekundären Population zurück
+    ''' </summary>
     Public Function getSekPopValues(Optional ByVal igen As Integer = -1) As Double(,)
 
         Dim inds() As Individuum
@@ -249,8 +256,9 @@ Public Class OptResult
 
     End Function
 
-    'Lösungen anhand von IDs holen
-    '*****************************
+    ''' <summary>
+    ''' Lösungen anhand von IDs holen
+    ''' </summary>
     Private Function getSolutions(ByVal IDs() As Integer) As Individuum()
 
         Dim i As Integer
@@ -266,8 +274,9 @@ Public Class OptResult
 
     End Function
 
-    'Beste Lösung zurückgeben
-    '************************
+    ''' <summary>
+    ''' Beste Lösung zurückgeben
+    ''' </summary>
     Public Function getBestSolution() As Individuum
 
         Dim i As Integer
@@ -284,10 +293,6 @@ Public Class OptResult
         Return bestInd
 
     End Function
-
-#End Region 'Ergebnisspeicher
-
-#Region "Ergebnisdatenbank"
 
     'Methoden für die Ergebnisdatenbank
     '##################################
@@ -308,7 +313,7 @@ Public Class OptResult
         Me.db_path = IO.Path.Combine(workdir, filename)
 
         'Pfad zur Vorlage
-        Dim db_source_path As String = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "EVO.mdb")
+        Dim db_source_path As String = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "EVO.mdb")
 
         'Datei kopieren
         My.Computer.FileSystem.CopyFile(db_source_path, Me.db_path, True)
@@ -331,8 +336,9 @@ Public Class OptResult
 
     End Sub
 
-    'Ergebnisdatenbank vorbereiten
-    '*****************************
+    ''' <summary>
+    ''' Ergebnisdatenbank vorbereiten
+    ''' </summary>
     Private Sub db_prepare()
 
         'Tabellen anpassen
@@ -370,8 +376,9 @@ Public Class OptResult
 
     End Sub
 
-    'Ergebnisdatenbank für PES vorbereiten
-    '*************************************
+    ''' <summary>
+    ''' Ergebnisdatenbank für PES vorbereiten
+    ''' </summary>
     Private Sub db_prepare_PES()
 
         Call db_connect()
@@ -392,14 +399,16 @@ Public Class OptResult
 
     End Sub
 
-    'Mit Ergebnisdatenbank verbinden
-    '*******************************
+    ''' <summary>
+    ''' Mit Ergebnisdatenbank verbinden
+    ''' </summary>
     Private Sub db_connect()
         Call db_connect(Me.db_path)
     End Sub
 
-    'Mit einer benutzerdefinierten Ergebnisdatenbank verbinden
-    '*********************************************************
+    ''' <summary>
+    ''' Mit einer benutzerdefinierten Ergebnisdatenbank verbinden
+    ''' </summary>
     Private Sub db_connect(ByVal file As String)
         Try
             'Try using Microsoft.Jet.OLEDB.4.0
@@ -414,14 +423,16 @@ Public Class OptResult
         End Try
     End Sub
 
-    'Verbindung zu Ergebnisdatenbank schließen
-    '*****************************************
+    ''' <summary>
+    ''' Verbindung zu Ergebnisdatenbank schließen
+    ''' </summary>
     Private Sub db_disconnect()
         db.Close()
     End Sub
 
-    'Eine PES-Lösung in die ErgebnisDB schreiben
-    '*******************************************
+    ''' <summary>
+    ''' Eine PES-Lösung in die ErgebnisDB schreiben
+    ''' </summary>
     Private Overloads Function db_insert(ByVal ind As Individuum) As Boolean
 
         Call db_connect()
@@ -476,8 +487,9 @@ Public Class OptResult
 
     End Function
 
-    'Sekundäre Population in DB speichern
-    '************************************
+    ''' <summary>
+    ''' Sekundäre Population in DB speichern
+    ''' </summary>
     Private Sub db_setSekPop(ByVal SekPop(,) As Double, ByVal igen As Integer)
 
         Call db_connect()
@@ -513,8 +525,9 @@ Public Class OptResult
 
     End Sub
 
-    'SekPop aus DB lesen
-    '*******************
+    ''' <summary>
+    ''' SekPop aus DB lesen
+    ''' </summary>
     Private Function db_getSekPop(ByVal iGen As Integer) As Struct_SekPop
 
         Dim i As Integer
@@ -552,8 +565,9 @@ Public Class OptResult
 
     End Function
 
-    'Letzte Generation bestimmen
-    '***************************
+    ''' <summary>
+    ''' Letzte Generation bestimmen
+    ''' </summary>
     Private Function db_getLastGenNo() As Integer
 
         Dim command As OleDbCommand
@@ -617,8 +631,9 @@ Public Class OptResult
 
     End Sub
 
-    'Alle Lösungen aus der DB als PES-Individuen einlesen
-    '****************************************************
+    ''' <summary>
+    ''' Alle Lösungen aus der DB als PES-Individuen einlesen
+    ''' </summary>
     Private Sub db_getIndividuen_PES()
 
         Dim i, j As Integer
@@ -687,8 +702,9 @@ Public Class OptResult
 
     End Sub
 
-    'Sekundärpopulationen aus DB laden
-    '*********************************
+    ''' <summary>
+    ''' Sekundärpopulationen aus DB laden
+    ''' </summary>
     Private Sub db_loadSekPops()
 
         Dim i, igen As Integer
@@ -706,7 +722,5 @@ Public Class OptResult
         Next
 
     End Sub
-
-#End Region 'Ergebnisdatenbank
 
 End Class

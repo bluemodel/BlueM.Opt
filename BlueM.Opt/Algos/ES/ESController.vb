@@ -51,8 +51,6 @@ Public Class ESController
     Private Line_Dn() As Steema.TeeChart.Styles.Line
     Private Line_Hypervolume As Steema.TeeChart.Styles.Line
 
-#Region "Methoden"
-
     ''' <summary>
     ''' Initialisiert den ES-Controller und übergibt alle erforderlichen Objekte
     ''' </summary>
@@ -122,10 +120,9 @@ Public Class ESController
         Call Me.processIndividuum_PES(ind, iNachfahre)
     End Sub
 
-#Region "PES"
-
-    'Anwendung Evolutionsstrategie für Parameter Optimierung - hier Steuerung       
-    '************************************************************************
+    ''' <summary>
+    ''' Anwendung Evolutionsstrategie für Parameter Optimierung - hier Steuerung       
+    ''' </summary>
     Private Sub STARTEN_PES()
 
         Dim i_Nachf, durchlauf As Integer
@@ -360,11 +357,11 @@ Public Class ESController
                     Me.myProgress.iNachf = 0
                     Me.myProgress.iGen = PES1.PES_iAkt.iAktGen + 1
 
-                    Windows.Forms.Application.DoEvents()
+                    System.Windows.Forms.Application.DoEvents()
 
                 Next 'Ende alle Generationen
                 'xxxxxxxxxxxxxxxxxxxxxxxxxxx
-                Windows.Forms.Application.DoEvents()
+                System.Windows.Forms.Application.DoEvents()
 
                 'POPULATIONS SELEKTIONSPROZESS  Schritt 1
                 '########################################
@@ -437,13 +434,9 @@ Public Class ESController
         'Verlauf aktualisieren (don't use iNachf as they are not always processed in order)
         Me.myProgress.NextNachf()
 
-        Windows.Forms.Application.DoEvents()
+        System.Windows.Forms.Application.DoEvents()
 
     End Sub
-
-#End Region 'PES
-
-#Region "Ausgabe"
 
     ''' <summary>
     ''' Bereitet das Monitordiagramm vor
@@ -573,9 +566,5 @@ Public Class ESController
         End If
 
     End Sub
-
-#End Region 'Ausgabe
-
-#End Region 'Methoden
 
 End Class

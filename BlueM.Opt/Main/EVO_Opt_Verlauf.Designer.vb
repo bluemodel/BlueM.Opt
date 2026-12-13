@@ -7,11 +7,11 @@ Partial Public Class EVO_Opt_Verlauf
 
     Public Sub New()
         MyBase.New()
-        'Dieser Aufruf ist für den Windows Form-Designer erforderlich.
+        'Dieser Aufruf ist fÃ¼r den Windows Form-Designer erforderlich.
         InitializeComponent()
     End Sub
 
-    'Das Formular überschreibt den Löschvorgang, um die Komponentenliste zu bereinigen.
+    'Das Formular Ã¼berschreibt den LÃ¶schvorgang, um die Komponentenliste zu bereinigen.
     Protected Overloads Overrides Sub Dispose(ByVal Disposing As Boolean)
         If Disposing Then
             If Not components Is Nothing Then
@@ -21,267 +21,265 @@ Partial Public Class EVO_Opt_Verlauf
         MyBase.Dispose(Disposing)
     End Sub
 
-    'Wird vom Windows Form-Designer benötigt.
+    'Wird vom Windows Form-Designer benÃ¶tigt.
     Private components As System.ComponentModel.IContainer
-    'Hinweis: Die folgende Prozedur wird vom Windows Form-Designer benötigt.
-    'Das Verändern mit dem Windows Form-Designer ist nicht möglich.
-    'Das Verändern mit dem Code-Editor ist nicht möglich.
+    'Hinweis: Die folgende Prozedur wird vom Windows Form-Designer benÃ¶tigt.
+    'Das VerÃ¤ndern mit dem Windows Form-Designer ist nicht mÃ¶glich.
+    'Das VerÃ¤ndern mit dem Code-Editor ist nicht mÃ¶glich.
     <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
-        Me.Anzeige_Verlauf = New System.Windows.Forms.GroupBox
-        Me.ProgressBarRunde = New System.Windows.Forms.ProgressBar
-        Me.ProgressBarPop = New System.Windows.Forms.ProgressBar
-        Me.ProgressBarGen = New System.Windows.Forms.ProgressBar
-        Me.ProgressBarNach = New System.Windows.Forms.ProgressBar
-        Me.lblNachfolger = New System.Windows.Forms.Label
-        Me.lblGeneration = New System.Windows.Forms.Label
-        Me.lblPopulation = New System.Windows.Forms.Label
-        Me.lblRunde = New System.Windows.Forms.Label
-        Me.lblvon_4 = New System.Windows.Forms.Label
-        Me.lblvon_3 = New System.Windows.Forms.Label
-        Me.lblvon_2 = New System.Windows.Forms.Label
-        Me.lblvon_1 = New System.Windows.Forms.Label
-        Me.LabelaktNachf = New System.Windows.Forms.Label
-        Me.LabelaktGen = New System.Windows.Forms.Label
-        Me.LabelaktPop = New System.Windows.Forms.Label
-        Me.LabelaktRunde = New System.Windows.Forms.Label
-        Me.LabelAnzNachf = New System.Windows.Forms.Label
-        Me.LabelAnzGen = New System.Windows.Forms.Label
-        Me.LabelAnzPop = New System.Windows.Forms.Label
-        Me.LabelAnzRunden = New System.Windows.Forms.Label
-        Me.Anzeige_Verlauf.SuspendLayout()
-        Me.SuspendLayout()
-        '
-        'Anzeige_Verlauf
-        '
-        Me.Anzeige_Verlauf.Anchor = CType(((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left) _
-                    Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Anzeige_Verlauf.BackColor = System.Drawing.SystemColors.Control
-        Me.Anzeige_Verlauf.Controls.Add(Me.ProgressBarRunde)
-        Me.Anzeige_Verlauf.Controls.Add(Me.ProgressBarPop)
-        Me.Anzeige_Verlauf.Controls.Add(Me.ProgressBarGen)
-        Me.Anzeige_Verlauf.Controls.Add(Me.ProgressBarNach)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblNachfolger)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblGeneration)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblPopulation)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblRunde)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblvon_4)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblvon_3)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblvon_2)
-        Me.Anzeige_Verlauf.Controls.Add(Me.lblvon_1)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelaktNachf)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelaktGen)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelaktPop)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelaktRunde)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelAnzNachf)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelAnzGen)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelAnzPop)
-        Me.Anzeige_Verlauf.Controls.Add(Me.LabelAnzRunden)
-        Me.Anzeige_Verlauf.Location = New System.Drawing.Point(0, -4)
-        Me.Anzeige_Verlauf.Name = "Anzeige_Verlauf"
-        Me.Anzeige_Verlauf.Size = New System.Drawing.Size(464, 76)
-        Me.Anzeige_Verlauf.TabIndex = 0
-        Me.Anzeige_Verlauf.TabStop = False
-        Me.Anzeige_Verlauf.Text = "Optimization progress"
-        '
-        'ProgressBarRunde
-        '
-        Me.ProgressBarRunde.Location = New System.Drawing.Point(139, 24)
-        Me.ProgressBarRunde.Name = "ProgressBarRunde"
-        Me.ProgressBarRunde.Size = New System.Drawing.Size(73, 17)
-        Me.ProgressBarRunde.TabIndex = 1
-        '
-        'ProgressBarPop
-        '
-        Me.ProgressBarPop.Location = New System.Drawing.Point(139, 40)
-        Me.ProgressBarPop.Name = "ProgressBarPop"
-        Me.ProgressBarPop.Size = New System.Drawing.Size(73, 17)
-        Me.ProgressBarPop.TabIndex = 2
-        '
-        'ProgressBarGen
-        '
-        Me.ProgressBarGen.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ProgressBarGen.Location = New System.Drawing.Point(381, 24)
-        Me.ProgressBarGen.Name = "ProgressBarGen"
-        Me.ProgressBarGen.Size = New System.Drawing.Size(73, 17)
-        Me.ProgressBarGen.TabIndex = 3
-        '
-        'ProgressBarNach
-        '
-        Me.ProgressBarNach.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.ProgressBarNach.Location = New System.Drawing.Point(381, 40)
-        Me.ProgressBarNach.Name = "ProgressBarNach"
-        Me.ProgressBarNach.Size = New System.Drawing.Size(73, 17)
-        Me.ProgressBarNach.TabIndex = 4
-        '
-        'lblNachfolger
-        '
-        Me.lblNachfolger.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblNachfolger.AutoSize = True
-        Me.lblNachfolger.Location = New System.Drawing.Point(221, 42)
-        Me.lblNachfolger.Name = "lblNachfolger"
-        Me.lblNachfolger.Size = New System.Drawing.Size(30, 13)
-        Me.lblNachfolger.TabIndex = 20
-        Me.lblNachfolger.Text = "Child"
-        '
-        'lblGeneration
-        '
-        Me.lblGeneration.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblGeneration.AutoSize = True
-        Me.lblGeneration.Location = New System.Drawing.Point(221, 24)
-        Me.lblGeneration.Name = "lblGeneration"
-        Me.lblGeneration.Size = New System.Drawing.Size(59, 13)
-        Me.lblGeneration.TabIndex = 19
-        Me.lblGeneration.Text = "Generation"
-        '
-        'lblPopulation
-        '
-        Me.lblPopulation.AutoSize = True
-        Me.lblPopulation.Cursor = System.Windows.Forms.Cursors.Default
-        Me.lblPopulation.Location = New System.Drawing.Point(8, 42)
-        Me.lblPopulation.Name = "lblPopulation"
-        Me.lblPopulation.Size = New System.Drawing.Size(57, 13)
-        Me.lblPopulation.TabIndex = 18
-        Me.lblPopulation.Text = "Population"
-        '
-        'lblRunde
-        '
-        Me.lblRunde.AutoSize = True
-        Me.lblRunde.Location = New System.Drawing.Point(8, 24)
-        Me.lblRunde.Name = "lblRunde"
-        Me.lblRunde.Size = New System.Drawing.Size(39, 13)
-        Me.lblRunde.TabIndex = 17
-        Me.lblRunde.Text = "Round"
-        '
-        'lblvon_4
-        '
-        Me.lblvon_4.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblvon_4.AutoSize = True
-        Me.lblvon_4.Location = New System.Drawing.Point(316, 42)
-        Me.lblvon_4.Name = "lblvon_4"
-        Me.lblvon_4.Size = New System.Drawing.Size(16, 13)
-        Me.lblvon_4.TabIndex = 16
-        Me.lblvon_4.Text = "of"
-        '
-        'lblvon_3
-        '
-        Me.lblvon_3.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.lblvon_3.AutoSize = True
-        Me.lblvon_3.Location = New System.Drawing.Point(316, 24)
-        Me.lblvon_3.Name = "lblvon_3"
-        Me.lblvon_3.Size = New System.Drawing.Size(16, 13)
-        Me.lblvon_3.TabIndex = 15
-        Me.lblvon_3.Text = "of"
-        '
-        'lblvon_2
-        '
-        Me.lblvon_2.AutoSize = True
-        Me.lblvon_2.Location = New System.Drawing.Point(86, 42)
-        Me.lblvon_2.Name = "lblvon_2"
-        Me.lblvon_2.Size = New System.Drawing.Size(16, 13)
-        Me.lblvon_2.TabIndex = 14
-        Me.lblvon_2.Text = "of"
-        '
-        'lblvon_1
-        '
-        Me.lblvon_1.AutoSize = True
-        Me.lblvon_1.Location = New System.Drawing.Point(86, 24)
-        Me.lblvon_1.Name = "lblvon_1"
-        Me.lblvon_1.Size = New System.Drawing.Size(16, 13)
-        Me.lblvon_1.TabIndex = 13
-        Me.lblvon_1.Text = "of"
-        '
-        'LabelaktNachf
-        '
-        Me.LabelaktNachf.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.LabelaktNachf.ForeColor = System.Drawing.Color.Blue
-        Me.LabelaktNachf.Location = New System.Drawing.Point(277, 42)
-        Me.LabelaktNachf.Name = "LabelaktNachf"
-        Me.LabelaktNachf.Size = New System.Drawing.Size(40, 13)
-        Me.LabelaktNachf.TabIndex = 12
-        Me.LabelaktNachf.Text = "0"
-        Me.LabelaktNachf.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'LabelaktGen
-        '
-        Me.LabelaktGen.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.LabelaktGen.ForeColor = System.Drawing.Color.Blue
-        Me.LabelaktGen.Location = New System.Drawing.Point(277, 24)
-        Me.LabelaktGen.Name = "LabelaktGen"
-        Me.LabelaktGen.Size = New System.Drawing.Size(40, 13)
-        Me.LabelaktGen.TabIndex = 11
-        Me.LabelaktGen.Text = "0"
-        Me.LabelaktGen.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'LabelaktPop
-        '
-        Me.LabelaktPop.ForeColor = System.Drawing.Color.Blue
-        Me.LabelaktPop.Location = New System.Drawing.Point(63, 42)
-        Me.LabelaktPop.Name = "LabelaktPop"
-        Me.LabelaktPop.Size = New System.Drawing.Size(23, 13)
-        Me.LabelaktPop.TabIndex = 10
-        Me.LabelaktPop.Text = "0"
-        Me.LabelaktPop.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'LabelaktRunde
-        '
-        Me.LabelaktRunde.ForeColor = System.Drawing.Color.Blue
-        Me.LabelaktRunde.Location = New System.Drawing.Point(63, 24)
-        Me.LabelaktRunde.Name = "LabelaktRunde"
-        Me.LabelaktRunde.Size = New System.Drawing.Size(23, 13)
-        Me.LabelaktRunde.TabIndex = 9
-        Me.LabelaktRunde.Text = "0"
-        Me.LabelaktRunde.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'LabelAnzNachf
-        '
-        Me.LabelAnzNachf.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.LabelAnzNachf.ForeColor = System.Drawing.Color.Blue
-        Me.LabelAnzNachf.Location = New System.Drawing.Point(334, 42)
-        Me.LabelAnzNachf.Name = "LabelAnzNachf"
-        Me.LabelAnzNachf.Size = New System.Drawing.Size(44, 15)
-        Me.LabelAnzNachf.TabIndex = 8
-        Me.LabelAnzNachf.Text = "0"
-        Me.LabelAnzNachf.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'LabelAnzGen
-        '
-        Me.LabelAnzGen.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.LabelAnzGen.ForeColor = System.Drawing.Color.Blue
-        Me.LabelAnzGen.Location = New System.Drawing.Point(337, 24)
-        Me.LabelAnzGen.Name = "LabelAnzGen"
-        Me.LabelAnzGen.Size = New System.Drawing.Size(41, 17)
-        Me.LabelAnzGen.TabIndex = 7
-        Me.LabelAnzGen.Text = "0"
-        Me.LabelAnzGen.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'LabelAnzPop
-        '
-        Me.LabelAnzPop.ForeColor = System.Drawing.Color.Blue
-        Me.LabelAnzPop.Location = New System.Drawing.Point(108, 42)
-        Me.LabelAnzPop.Name = "LabelAnzPop"
-        Me.LabelAnzPop.Size = New System.Drawing.Size(25, 15)
-        Me.LabelAnzPop.TabIndex = 6
-        Me.LabelAnzPop.Text = "0"
-        Me.LabelAnzPop.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'LabelAnzRunden
-        '
-        Me.LabelAnzRunden.ForeColor = System.Drawing.Color.Blue
-        Me.LabelAnzRunden.Location = New System.Drawing.Point(108, 24)
-        Me.LabelAnzRunden.Name = "LabelAnzRunden"
-        Me.LabelAnzRunden.Size = New System.Drawing.Size(25, 17)
-        Me.LabelAnzRunden.TabIndex = 5
-        Me.LabelAnzRunden.Text = "0"
-        Me.LabelAnzRunden.TextAlign = System.Drawing.ContentAlignment.TopRight
-        '
-        'EVO_Opt_Verlauf
-        '
-        Me.Controls.Add(Me.Anzeige_Verlauf)
-        Me.Name = "EVO_Opt_Verlauf"
-        Me.Size = New System.Drawing.Size(467, 75)
-        Me.Anzeige_Verlauf.ResumeLayout(False)
-        Me.Anzeige_Verlauf.PerformLayout()
-        Me.ResumeLayout(False)
+        Anzeige_Verlauf = New GroupBox()
+        ProgressBarRunde = New ProgressBar()
+        ProgressBarPop = New ProgressBar()
+        ProgressBarGen = New ProgressBar()
+        ProgressBarNach = New ProgressBar()
+        lblNachfolger = New Label()
+        lblGeneration = New Label()
+        lblPopulation = New Label()
+        lblRunde = New Label()
+        lblvon_4 = New Label()
+        lblvon_3 = New Label()
+        lblvon_2 = New Label()
+        lblvon_1 = New Label()
+        LabelaktNachf = New Label()
+        LabelaktGen = New Label()
+        LabelaktPop = New Label()
+        LabelaktRunde = New Label()
+        LabelAnzNachf = New Label()
+        LabelAnzGen = New Label()
+        LabelAnzPop = New Label()
+        LabelAnzRunden = New Label()
+        Anzeige_Verlauf.SuspendLayout()
+        SuspendLayout()
+        ' 
+        ' Anzeige_Verlauf
+        ' 
+        Anzeige_Verlauf.Anchor = AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+        Anzeige_Verlauf.BackColor = SystemColors.Control
+        Anzeige_Verlauf.Controls.Add(ProgressBarRunde)
+        Anzeige_Verlauf.Controls.Add(ProgressBarPop)
+        Anzeige_Verlauf.Controls.Add(ProgressBarGen)
+        Anzeige_Verlauf.Controls.Add(ProgressBarNach)
+        Anzeige_Verlauf.Controls.Add(lblNachfolger)
+        Anzeige_Verlauf.Controls.Add(lblGeneration)
+        Anzeige_Verlauf.Controls.Add(lblPopulation)
+        Anzeige_Verlauf.Controls.Add(lblRunde)
+        Anzeige_Verlauf.Controls.Add(lblvon_4)
+        Anzeige_Verlauf.Controls.Add(lblvon_3)
+        Anzeige_Verlauf.Controls.Add(lblvon_2)
+        Anzeige_Verlauf.Controls.Add(lblvon_1)
+        Anzeige_Verlauf.Controls.Add(LabelaktNachf)
+        Anzeige_Verlauf.Controls.Add(LabelaktGen)
+        Anzeige_Verlauf.Controls.Add(LabelaktPop)
+        Anzeige_Verlauf.Controls.Add(LabelaktRunde)
+        Anzeige_Verlauf.Controls.Add(LabelAnzNachf)
+        Anzeige_Verlauf.Controls.Add(LabelAnzGen)
+        Anzeige_Verlauf.Controls.Add(LabelAnzPop)
+        Anzeige_Verlauf.Controls.Add(LabelAnzRunden)
+        Anzeige_Verlauf.Location = New Point(0, -4)
+        Anzeige_Verlauf.Name = "Anzeige_Verlauf"
+        Anzeige_Verlauf.Size = New Size(464, 76)
+        Anzeige_Verlauf.TabIndex = 0
+        Anzeige_Verlauf.TabStop = False
+        Anzeige_Verlauf.Text = "Optimization progress"
+        ' 
+        ' ProgressBarRunde
+        ' 
+        ProgressBarRunde.Location = New Point(139, 24)
+        ProgressBarRunde.Name = "ProgressBarRunde"
+        ProgressBarRunde.Size = New Size(73, 17)
+        ProgressBarRunde.TabIndex = 1
+        ' 
+        ' ProgressBarPop
+        ' 
+        ProgressBarPop.Location = New Point(139, 47)
+        ProgressBarPop.Name = "ProgressBarPop"
+        ProgressBarPop.Size = New Size(73, 17)
+        ProgressBarPop.TabIndex = 2
+        ' 
+        ' ProgressBarGen
+        ' 
+        ProgressBarGen.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        ProgressBarGen.Location = New Point(381, 24)
+        ProgressBarGen.Name = "ProgressBarGen"
+        ProgressBarGen.Size = New Size(73, 17)
+        ProgressBarGen.TabIndex = 3
+        ' 
+        ' ProgressBarNach
+        ' 
+        ProgressBarNach.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        ProgressBarNach.Location = New Point(381, 47)
+        ProgressBarNach.Name = "ProgressBarNach"
+        ProgressBarNach.Size = New Size(73, 17)
+        ProgressBarNach.TabIndex = 4
+        ' 
+        ' lblNachfolger
+        ' 
+        lblNachfolger.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        lblNachfolger.AutoSize = True
+        lblNachfolger.Location = New Point(221, 48)
+        lblNachfolger.Name = "lblNachfolger"
+        lblNachfolger.Size = New Size(35, 15)
+        lblNachfolger.TabIndex = 20
+        lblNachfolger.Text = "Child"
+        ' 
+        ' lblGeneration
+        ' 
+        lblGeneration.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        lblGeneration.AutoSize = True
+        lblGeneration.Location = New Point(221, 24)
+        lblGeneration.Name = "lblGeneration"
+        lblGeneration.Size = New Size(65, 15)
+        lblGeneration.TabIndex = 19
+        lblGeneration.Text = "Generation"
+        ' 
+        ' lblPopulation
+        ' 
+        lblPopulation.AutoSize = True
+        lblPopulation.Location = New Point(8, 48)
+        lblPopulation.Name = "lblPopulation"
+        lblPopulation.Size = New Size(65, 15)
+        lblPopulation.TabIndex = 18
+        lblPopulation.Text = "Population"
+        ' 
+        ' lblRunde
+        ' 
+        lblRunde.AutoSize = True
+        lblRunde.Location = New Point(8, 24)
+        lblRunde.Name = "lblRunde"
+        lblRunde.Size = New Size(42, 15)
+        lblRunde.TabIndex = 17
+        lblRunde.Text = "Round"
+        ' 
+        ' lblvon_4
+        ' 
+        lblvon_4.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        lblvon_4.AutoSize = True
+        lblvon_4.Location = New Point(316, 48)
+        lblvon_4.Name = "lblvon_4"
+        lblvon_4.Size = New Size(18, 15)
+        lblvon_4.TabIndex = 16
+        lblvon_4.Text = "of"
+        ' 
+        ' lblvon_3
+        ' 
+        lblvon_3.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        lblvon_3.AutoSize = True
+        lblvon_3.Location = New Point(316, 24)
+        lblvon_3.Name = "lblvon_3"
+        lblvon_3.Size = New Size(18, 15)
+        lblvon_3.TabIndex = 15
+        lblvon_3.Text = "of"
+        ' 
+        ' lblvon_2
+        ' 
+        lblvon_2.AutoSize = True
+        lblvon_2.Location = New Point(86, 48)
+        lblvon_2.Name = "lblvon_2"
+        lblvon_2.Size = New Size(18, 15)
+        lblvon_2.TabIndex = 14
+        lblvon_2.Text = "of"
+        ' 
+        ' lblvon_1
+        ' 
+        lblvon_1.AutoSize = True
+        lblvon_1.Location = New Point(86, 24)
+        lblvon_1.Name = "lblvon_1"
+        lblvon_1.Size = New Size(18, 15)
+        lblvon_1.TabIndex = 13
+        lblvon_1.Text = "of"
+        ' 
+        ' LabelaktNachf
+        ' 
+        LabelaktNachf.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        LabelaktNachf.ForeColor = Color.Blue
+        LabelaktNachf.Location = New Point(277, 48)
+        LabelaktNachf.Name = "LabelaktNachf"
+        LabelaktNachf.Size = New Size(40, 13)
+        LabelaktNachf.TabIndex = 12
+        LabelaktNachf.Text = "0"
+        LabelaktNachf.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' LabelaktGen
+        ' 
+        LabelaktGen.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        LabelaktGen.ForeColor = Color.Blue
+        LabelaktGen.Location = New Point(277, 24)
+        LabelaktGen.Name = "LabelaktGen"
+        LabelaktGen.Size = New Size(40, 13)
+        LabelaktGen.TabIndex = 11
+        LabelaktGen.Text = "0"
+        LabelaktGen.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' LabelaktPop
+        ' 
+        LabelaktPop.ForeColor = Color.Blue
+        LabelaktPop.Location = New Point(63, 48)
+        LabelaktPop.Name = "LabelaktPop"
+        LabelaktPop.Size = New Size(23, 13)
+        LabelaktPop.TabIndex = 10
+        LabelaktPop.Text = "0"
+        LabelaktPop.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' LabelaktRunde
+        ' 
+        LabelaktRunde.ForeColor = Color.Blue
+        LabelaktRunde.Location = New Point(63, 24)
+        LabelaktRunde.Name = "LabelaktRunde"
+        LabelaktRunde.Size = New Size(23, 13)
+        LabelaktRunde.TabIndex = 9
+        LabelaktRunde.Text = "0"
+        LabelaktRunde.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' LabelAnzNachf
+        ' 
+        LabelAnzNachf.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        LabelAnzNachf.ForeColor = Color.Blue
+        LabelAnzNachf.Location = New Point(334, 48)
+        LabelAnzNachf.Name = "LabelAnzNachf"
+        LabelAnzNachf.Size = New Size(44, 15)
+        LabelAnzNachf.TabIndex = 8
+        LabelAnzNachf.Text = "0"
+        LabelAnzNachf.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' LabelAnzGen
+        ' 
+        LabelAnzGen.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        LabelAnzGen.ForeColor = Color.Blue
+        LabelAnzGen.Location = New Point(337, 24)
+        LabelAnzGen.Name = "LabelAnzGen"
+        LabelAnzGen.Size = New Size(41, 17)
+        LabelAnzGen.TabIndex = 7
+        LabelAnzGen.Text = "0"
+        LabelAnzGen.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' LabelAnzPop
+        ' 
+        LabelAnzPop.ForeColor = Color.Blue
+        LabelAnzPop.Location = New Point(108, 48)
+        LabelAnzPop.Name = "LabelAnzPop"
+        LabelAnzPop.Size = New Size(25, 15)
+        LabelAnzPop.TabIndex = 6
+        LabelAnzPop.Text = "0"
+        LabelAnzPop.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' LabelAnzRunden
+        ' 
+        LabelAnzRunden.ForeColor = Color.Blue
+        LabelAnzRunden.Location = New Point(108, 24)
+        LabelAnzRunden.Name = "LabelAnzRunden"
+        LabelAnzRunden.Size = New Size(25, 17)
+        LabelAnzRunden.TabIndex = 5
+        LabelAnzRunden.Text = "0"
+        LabelAnzRunden.TextAlign = ContentAlignment.TopRight
+        ' 
+        ' EVO_Opt_Verlauf
+        ' 
+        Controls.Add(Anzeige_Verlauf)
+        Name = "EVO_Opt_Verlauf"
+        Size = New Size(467, 75)
+        Anzeige_Verlauf.ResumeLayout(False)
+        Anzeige_Verlauf.PerformLayout()
+        ResumeLayout(False)
 
     End Sub
     Private WithEvents Anzeige_Verlauf As System.Windows.Forms.GroupBox

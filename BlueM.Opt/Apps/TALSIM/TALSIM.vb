@@ -25,8 +25,6 @@ Imports BlueM.Opt.Common
 Public Class Talsim
     Inherits Sim
 
-#Region "Eigenschaften"
-
     Private ReadOnly exe_path As String
 
     ''' <summary>
@@ -37,10 +35,6 @@ Public Class Talsim
     '**** Multithreading ****
     Dim MyTalsimThreads() As TalsimThread
     Dim MyThreads() As Thread
-
-#End Region 'Eigenschaften
-
-#Region "Properties"
 
     ''' <summary>
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
@@ -72,15 +66,12 @@ Public Class Talsim
         End Get
     End Property
 
-#End Region 'Properties
-
-#Region "Methoden"
-
     'Methoden
     '########
 
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         Call MyBase.New()
@@ -96,7 +87,7 @@ Public Class Talsim
 
         If Not IO.File.Exists(exe_path) Then
             'use default location instead
-            exe_path = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "TALSIM\talsimw64.exe")
+            exe_path = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "TALSIM\talsimw64.exe")
             If My.Settings.TALSIM_path.Trim() <> "" Then
                 MsgBox($"UserSetting for TALSIM_path {My.Settings.TALSIM_path} was not found.{Constants.eol}Using default {exe_path} instead.", MsgBoxStyle.Information)
             End If
@@ -153,10 +144,9 @@ Public Class Talsim
 
     End Sub
 
-#Region "Eingabedateien lesen"
-
-    'Simulationsparameter einlesen
-    '*****************************
+    ''' <summary>
+    ''' Simulationsparameter einlesen
+    ''' </summary>
     Protected Overrides Sub Read_SimParameter()
 
         Dim line As String
@@ -223,10 +213,6 @@ Public Class Talsim
         Me.SimDT = New TimeSpan(0, settings("TIMESTEP_MIN"), 0)
 
     End Sub
-
-#End Region 'Eingabedateien lesen
-
-#Region "Evaluierung"
 
     ''' <summary>
     ''' Gibt zurück ob ein beliebiger Thread beendet ist und gibt die ID diesen freien Threads zurück
@@ -337,7 +323,7 @@ Public Class Talsim
             'wait until finished
             Do
                 isFinished = proc.WaitForExit(100)
-                Windows.Forms.Application.DoEvents()
+                System.Windows.Forms.Application.DoEvents()
             Loop Until isFinished
             'close the process
             proc.Close()
@@ -456,9 +442,5 @@ Public Class Talsim
         Next
 
     End Sub
-
-#End Region 'Evaluierung
-
-#End Region 'Methoden
 
 End Class

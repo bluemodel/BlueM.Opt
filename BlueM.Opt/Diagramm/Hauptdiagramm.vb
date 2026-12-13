@@ -36,8 +36,9 @@ Public Class Hauptdiagramm
     'Flag, der anzeigt, ob es sich um ein 3D-Diagramm handelt
     Private is3D As Boolean
 
-    'Diagramm Initialisierung (Titel und Achsen)
-    '*******************************************
+    ''' <summary>
+    ''' Diagramm Initialisierung (Titel und Achsen)
+    ''' </summary>
     Public Sub DiagInitialise(ByVal Titel As String, ByVal Achsen As Collection, ByRef prob As Problem)
 
         Dim xachse, yachse, zachse As Diagramm.Achse
@@ -111,13 +112,12 @@ Public Class Hauptdiagramm
                 .Chart.Aspect.Orthogonal = False
                 .Chart.Aspect.Perspective = 62
                 .Chart.Aspect.Rotation = 329
-                .Chart.Aspect.SmoothingMode = Drawing2D.SmoothingMode.HighQuality
                 .Chart.Aspect.VertOffset = -20
                 .Chart.Aspect.Zoom = 66
 
                 'Rotate Tool
                 Dim rotate As New Steema.TeeChart.Tools.Rotate(.Chart) With {
-                    .Button = Windows.Forms.MouseButtons.Right
+                    .Button = Steema.TeeChart.Drawing.MouseButtons.Right
                 }
 
             End If
@@ -137,11 +137,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-
-#Region "Zeichenfunktionen"
-
-    'Lösung zeichnen
-    '***************
+    ''' <summary>
+    ''' Lösung zeichnen
+    ''' </summary>
     Public Sub ZeichneIndividuum(ByVal ind As Individuum, ByVal runde As Integer, ByVal pop As Integer, ByVal gen As Integer, ByVal nachf As Integer,
                                ByVal Farbe As Color, Optional ByVal ColEach As Boolean = False)
 
@@ -234,8 +232,9 @@ Public Class Hauptdiagramm
         End If
     End Sub
 
-    'Population zeichnen
-    '*******************
+    ''' <summary>
+    ''' Population zeichnen
+    ''' </summary>
     Public Sub ZeichneSekPopulation(ByVal pop() As Individuum)
 
         Dim i As Integer
@@ -280,8 +279,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-    'Alte Generation im Hauptdiagramm löschen
-    '****************************************
+    ''' <summary>
+    ''' Alte Generation im Hauptdiagramm löschen
+    ''' </summary>
     Public Sub LöscheLetzteGeneration(ByVal pop As Integer)
 
         Dim serie As Steema.TeeChart.Styles.Series
@@ -316,8 +316,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-    'IstWerte im Hauptdiagramm darstellen
-    '************************************
+    ''' <summary>
+    ''' IstWerte im Hauptdiagramm darstellen
+    ''' </summary>
     Public Sub ZeichneIstWerte()
 
         'Hinweis:
@@ -366,10 +367,6 @@ Public Class Hauptdiagramm
         End If
 
     End Sub
-
-#End Region 'Zeichenfunktionen
-
-#Region "Lösungsauswahl"
 
     ''' <summary>
     ''' Draw a selected solution in the diagram
@@ -427,8 +424,9 @@ Public Class Hauptdiagramm
 
     End Sub
 
-    'Serie der ausgewählten Lösungen löschen
-    '***************************************
+    ''' <summary>
+    ''' Serie der ausgewählten Lösungen löschen
+    ''' </summary>
     Public Sub LöscheAusgewählteLösungen()
 
         If Not Me.is3D Then
@@ -449,8 +447,5 @@ Public Class Hauptdiagramm
         Call Me.Refresh()
 
     End Sub
-
-
-#End Region
 
 End Class

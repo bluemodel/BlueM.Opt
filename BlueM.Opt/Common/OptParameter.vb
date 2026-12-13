@@ -21,8 +21,6 @@
 ''' </summary>
 Public Class OptParameter
 
-#Region "Eigenschaften"
-
     'Metadaten
     Public Bezeichnung As String
     Public Einheit As String
@@ -51,15 +49,12 @@ Public Class OptParameter
     'Beziehung
     Public Beziehung As Constants.Relationship
 
-#End Region 'Eigenschaften
-
-#Region "Methoden"
-
     'Methoden
     '########
 
-    'Konstruktor
-    '***********
+    ''' <summary>
+    ''' Konstruktor
+    ''' </summary>
     Public Sub New()
 
         'Default Werte setzen
@@ -74,14 +69,16 @@ Public Class OptParameter
 
     End Sub
 
-    'ToString
-    '********
+    ''' <summary>
+    ''' ToString
+    ''' </summary>
     Public Overrides Function ToString() As String
         Return Me.Bezeichnung
     End Function
 
-    'Duplizieren eines OptParameters
-    '*******************************
+    ''' <summary>
+    ''' Duplizieren eines OptParameters
+    ''' </summary>
     Public Function Clone() As OptParameter
 
         Clone = New OptParameter With {
@@ -99,8 +96,9 @@ Public Class OptParameter
 
     End Function
 
-    'Kopiert ein Array von OptParametern
-    '*********************************
+    ''' <summary>
+    ''' Kopiert ein Array von OptParametern
+    ''' </summary>
     Public Shared Function Clone_Array(ByVal sourcearray() As OptParameter) As OptParameter()
 
         Dim i As Integer
@@ -116,8 +114,9 @@ Public Class OptParameter
 
     End Function
 
-    'Konvertiert eine Liste von OptParametern in ein Array von Doubles (Xn)
-    '**********************************************************************
+    ''' <summary>
+    ''' Konvertiert eine Liste von OptParametern in ein Array von Doubles (Xn)
+    ''' </summary>
     Public Shared Function Get_OptParas_Xn(ByVal OptParameter() As OptParameter) As Double()
 
         Dim i As Integer
@@ -132,7 +131,5 @@ Public Class OptParameter
         Return Xn
 
     End Function
-
-#End Region 'Methoden
 
 End Class

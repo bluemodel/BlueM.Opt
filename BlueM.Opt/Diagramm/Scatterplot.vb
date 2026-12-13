@@ -93,7 +93,6 @@ Partial Public Class Scatterplot
                 End If
             End If
 
-
             Application.DoEvents()
 
             'Anzeigen
@@ -105,8 +104,9 @@ Partial Public Class Scatterplot
 
     End Sub
 
-    'Scatterplot-Matrix anzeigen
-    '***************************
+    ''' <summary>
+    ''' Scatterplot-Matrix anzeigen
+    ''' </summary>
     Private Sub Display()
 
         'Matrix dimensionieren
@@ -135,8 +135,9 @@ Partial Public Class Scatterplot
 
     End Sub
 
-    'Lösungsraum zeichnen
-    '********************
+    ''' <summary>
+    ''' Lösungsraum zeichnen
+    ''' </summary>
     Private Sub draw_solutionspace()
 
         Dim i, j As Integer
@@ -374,7 +375,6 @@ Partial Public Class Scatterplot
                         serie.Add(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, ind.Objectives(Me.selectedIndices(j)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).Direction, ind.ID.ToString())
                     End If
 
-
                     'Vergleichsergebnis anzeigen
                     '===========================
                     If Me.ShowRefResult Then
@@ -393,9 +393,9 @@ Partial Public Class Scatterplot
                         .Tools.Clear(True)
                         'Serien unsichtbar machen
                         For Each s As Steema.TeeChart.Styles.Points In .Series
-                            s.Cursor = Cursors.Default          'Kein Hand-Cursor
-                            s.Pointer.Color = Color.Empty       'Punkte unsichtbar
-                            s.Pointer.Pen.Color = Color.Empty   'Punkte unsichtbar
+                            s.Cursor = Steema.TeeChart.Drawing.Cursors.Default   'Kein Hand-Cursor
+                            s.Pointer.Color = Color.Empty                        'Punkte unsichtbar
+                            s.Pointer.Pen.Color = Color.Empty                    'Punkte unsichtbar
                         Next
                     Else
                         'add event handlers
@@ -475,8 +475,9 @@ Partial Public Class Scatterplot
         End Try
     End Sub
 
-    'Entscheidungsraum zeichnen
-    '**************************
+    ''' <summary>
+    ''' Entscheidungsraum zeichnen
+    ''' </summary>
     Private Sub draw_decisionspace()
 
         Dim i, j As Integer
@@ -644,9 +645,9 @@ Partial Public Class Scatterplot
                         .Tools.Clear(True)
                         'Serien unsichtbar machen
                         For Each s As Steema.TeeChart.Styles.Points In .Series
-                            s.Cursor = Cursors.Default          'Kein Hand-Cursor
-                            s.Pointer.Color = Color.Empty       'Punkte unsichtbar
-                            s.Pointer.Pen.Color = Color.Empty   'Punkte unsichtbar
+                            s.Cursor = Steema.TeeChart.Drawing.Cursors.Default   'Kein Hand-Cursor
+                            s.Pointer.Color = Color.Empty                        'Punkte unsichtbar
+                            s.Pointer.Pen.Color = Color.Empty                    'Punkte unsichtbar
                         Next
                     Else
                         'add event handlers
@@ -661,8 +662,9 @@ Partial Public Class Scatterplot
 
     End Sub
 
-    'Matrix dimensionieren
-    '*********************
+    ''' <summary>
+    ''' Matrix dimensionieren
+    ''' </summary>
     Private Sub dimensionieren(ByVal _dimension As Integer)
 
         Me.dimension = _dimension
@@ -719,9 +721,10 @@ Partial Public Class Scatterplot
         End If
     End Sub
 
-    'Einen Punkt auswählen
-    '*********************
-    Private Sub seriesClick(ByVal sender As Object, ByVal s As Steema.TeeChart.Styles.Series, ByVal valueIndex As Integer, ByVal e As System.Windows.Forms.MouseEventArgs)
+    ''' <summary>
+    ''' Einen Punkt auswählen
+    ''' </summary>
+    Private Sub seriesClick(ByVal sender As Object, ByVal s As Steema.TeeChart.Styles.Series, ByVal valueIndex As Integer, ByVal e As Steema.TeeChart.Drawing.MouseEventArgs)
 
         Dim indID_clicked As Integer
         Dim ind As Individuum

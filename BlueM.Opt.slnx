@@ -1,0 +1,62 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/BlueM.Opt.Algos/">
+    <Project Path="BlueM.Opt/Algos/DDS/DDS.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlueM.Opt/Algos/ES/ES.vbproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlueM.Opt/Algos/HookeAndJeeves/HookeAndJeeves.vbproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlueM.Opt/Algos/IController/IController.vbproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlueM.Opt/Algos/MetaEvo/MetaEvo.csproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlueM.Opt/Algos/SensiPlot/SensiPlot.vbproj">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="BlueM.Opt/Algos/TSP/TSP.vbproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/BlueM.Opt.Tests/">
+    <Project Path="BlueM.Opt/Tests/BlueM.Opt.Tests/BlueM.Opt.Tests.vbproj">
+      <Platform Project="x64" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="BlueM.Opt/Tests/SensiPlot_ParameterSampling/SensiPlot_ParameterSampling.vbproj">
+      <Platform Project="x64" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Project Path="BlueM.Opt/Apps/BlueM.Opt.Apps.vbproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="BlueM.Opt/Common/BlueM.Opt.Common.vbproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="BlueM.Opt/Diagramm/BlueM.Opt.Diagramm.vbproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="BlueM.Opt/Main/BlueM.Opt.vbproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="BlueM.Opt/MO_Indicators/MO_Indicators/BlueM.Opt.MO_Indicators.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="BlueM.Opt/OptResult/BlueM.Opt.OptResult.vbproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="BlueM.Wave/source/Wave.vbproj">
+    <Platform Project="x64" />
+  </Project>
+</Solution>

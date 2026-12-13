@@ -263,8 +263,6 @@ Public Class TSPController
 
     End Sub
 
-#Region "Diagrammfunktionen"
-
     ''' <summary>
     ''' Diagramm initialisieren
     ''' </summary>
@@ -375,7 +373,5 @@ Public Class TSPController
         Next
 
     End Sub
-
-#End Region 'Diagrammfunktionen
 
 End Class

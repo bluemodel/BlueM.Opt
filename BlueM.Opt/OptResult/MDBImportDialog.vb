@@ -31,8 +31,9 @@ Public Class MDBImportDialog
 
     End Sub
 
-    'Form load
-    '*********
+    ''' <summary>
+    ''' Form load
+    ''' </summary>
     Private Sub MDBImportDialog_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
 
         'Listboxen füllen
@@ -64,14 +65,15 @@ Public Class MDBImportDialog
         End If
     End Sub
 
-    'Überprüfung der Benutzereingabe
-    '*******************************
+    ''' <summary>
+    ''' Überprüfung der Benutzereingabe
+    ''' </summary>
     Private Sub OK_Button_Click(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles OK_Button.Click
         If Me.ListBox_ZieleY.Enabled Then
             'Mindestens eine X- und Y-Achse ausgewählt?
             If Me.ListBox_ZieleX.SelectedIndex = -1 Or Me.ListBox_ZieleY.SelectedIndex = -1 Then
                 MsgBox("Please select at least one X and Y axis!", MsgBoxStyle.Exclamation)
-                Me.DialogResult = Windows.Forms.DialogResult.None
+                Me.DialogResult = System.Windows.Forms.DialogResult.None
                 Exit Sub
             End If
         End If
@@ -83,7 +85,7 @@ Public Class MDBImportDialog
                     (Me.ListBox_ZieleX.SelectedIndex = Me.ListBox_ZieleZ.SelectedIndex Or
                     Me.ListBox_ZieleY.SelectedIndex = Me.ListBox_ZieleZ.SelectedIndex)) Then
                 MsgBox("Please select different axes for each objective function!", MsgBoxStyle.Exclamation)
-                Me.DialogResult = Windows.Forms.DialogResult.None
+                Me.DialogResult = System.Windows.Forms.DialogResult.None
                 Exit Sub
             End If
         End If

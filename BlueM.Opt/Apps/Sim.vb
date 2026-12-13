@@ -23,8 +23,6 @@ Imports BlueM.Opt.Common
 ''' </summary>
 Public MustInherit Class Sim
 
-#Region "Eigenschaften"
-
     'Eigenschaften
     '#############
 
@@ -88,10 +86,6 @@ Public MustInherit Class Sim
     Private _isPaused As Boolean
     Private _isStopped As Boolean
 
-#End Region 'Eigenschaften
-
-#Region "Events"
-
     ''' <summary>
     ''' Wird ausgelöst, wenn ein Individuum,
     ''' das in einem Array an die Evaluate() Methode übergeben wurde,
@@ -100,10 +94,6 @@ Public MustInherit Class Sim
     ''' <param name="ind">das evaluierte Individuum</param>
     ''' <param name="i_Nachf">0-basierte Nachfahren-Nummer</param>
     Public Event IndividuumEvaluated(ByRef ind As Individuum, ByVal i_Nachf As Integer)
-
-#End Region
-
-#Region "Properties"
 
     ''' <summary>
     ''' Gibt an, ob evaluierte Individuen abgespeichert werden sollen
@@ -141,13 +131,6 @@ Public MustInherit Class Sim
             Me._isStopped = value
         End Set
     End Property
-
-
-#End Region 'Properties
-
-#Region "Methoden"
-
-#Region "Initialisierung"
 
     ''' <summary>
     ''' Konstruktor
@@ -256,10 +239,6 @@ Public MustInherit Class Sim
             Me.OptResult = New BlueM.Opt.OptResult.OptResult(Me.Datensatz, Me.mProblem, True, starttime)
         End If
     End Sub
-
-#End Region 'Initialisierung
-
-#Region "Evaluierung"
 
     ''' <summary>
     ''' Evaluiert ein einzelnes Individuum. 
@@ -407,14 +386,14 @@ Public MustInherit Class Sim
 
                     Do While Me.isPause
                         Threading.Thread.Sleep(20)
-                        Windows.Forms.Application.DoEvents()
+                        System.Windows.Forms.Application.DoEvents()
                     Loop
 
                 Else
                     'Falls total im Stress
                     '---------------------
                     Threading.Thread.Sleep(400)
-                    Windows.Forms.Application.DoEvents()
+                    System.Windows.Forms.Application.DoEvents()
 
                 End If
 
@@ -441,8 +420,9 @@ Public MustInherit Class Sim
 
     End Function
 
-    'Evaluierung des SimModells für ParameterOptimierung - Steuerungseinheit
-    '***********************************************************************
+    ''' <summary>
+    ''' Evaluierung des SimModells für ParameterOptimierung - Steuerungseinheit
+    ''' </summary>
     Private Sub PREPARE_Evaluation_PES(ByVal OptParams() As OptParameter)
 
         'Wenn Fehler: guckst du ob der Elementname richtig angegeben ist!!
@@ -529,8 +509,9 @@ Public MustInherit Class Sim
 
     End Sub
 
-    'ModellParameter aus OptParametern errechnen
-    '*******************************************
+    ''' <summary>
+    ''' ModellParameter aus OptParametern errechnen
+    ''' </summary>
     Protected Sub OptParameter_to_ModellParameter()
         Dim i As Integer
         Dim j As Integer
@@ -550,8 +531,9 @@ Public MustInherit Class Sim
 
     End Sub
 
-    'Die ModellParameter in die Eingabedateien des SimModells schreiben
-    '******************************************************************
+    ''' <summary>
+    ''' Die ModellParameter in die Eingabedateien des SimModells schreiben
+    ''' </summary>
     Public Overridable Sub Write_ModellParameter()
 
         Dim WertStr As String
@@ -661,24 +643,26 @@ Public MustInherit Class Sim
 
     End Sub
 
-    'SimModell ausführen (simulieren)
-    '********************************
+    ''' <summary>
+    ''' SimModell ausführen (simulieren)
+    ''' </summary>
     Protected MustOverride Overloads Function launchSim() As Boolean
-    'mit Threads:
+
+    ''' <summary>
+    ''' SimModell ausführen (simulieren), mit Threads
+    ''' </summary>
     Protected MustOverride Overloads Function launchSim(ByVal Thread_ID As Integer, ByVal Child_ID As Integer) As Boolean
     Protected MustOverride Function ThreadFree(ByRef Thread_ID As Integer) As Boolean
     Protected MustOverride Function ThreadReady(ByRef Thread_ID As Integer, ByRef SimIsOK As Boolean, ByVal Child_ID As Integer) As Boolean
 
-    'Simulationsergebnis einlesen
-    '----------------------------
+    ''' <summary>
+    ''' Simulationsergebnis einlesen
+    ''' </summary>
     Protected MustOverride Sub SIM_Ergebnis_Lesen()
 
-#End Region 'Evaluierung
-
-#Region "Constraintberechnung"
-
-    'Constraint berechnen (Constraint < 0 ist Grenzverletzung)
-    '*********************************************************
+    ''' <summary>
+    ''' Constraint berechnen (Constraint <![CDATA[<]]> 0 ist Grenzverletzung)
+    ''' </summary>
     Private Function CalculateConstraint(ByVal constr As Constraintfunction) As Double
 
         Dim i As Integer
@@ -755,10 +739,6 @@ Public MustInherit Class Sim
 
     End Function
 
-#End Region 'Constraintberechnung
-
-#Region "Multithreading"
-
     ''' <summary>
     ''' Number of threads to use for simulation
     ''' </summary>
@@ -804,7 +784,7 @@ Public MustInherit Class Sim
         Dim i As Integer
         Dim isOK As Boolean
         Dim threadDir As String
-        Dim binPath As String = Windows.Forms.Application.StartupPath()
+        Dim binPath As String = System.Windows.Forms.Application.StartupPath()
 
         'Alte Thread-Ordner löschen
         isOK = Me.deleteThreadWorkDirs()
@@ -885,7 +865,7 @@ Public MustInherit Class Sim
 
         For i = 0 To 9
 
-            dir = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "Thread_" & i.ToString())
+            dir = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "Thread_" & i.ToString())
 
             If IO.Directory.Exists(dir) Then
                 Call FileHelper.purgeReadOnly(dir)
@@ -905,14 +885,10 @@ Public MustInherit Class Sim
 
         Dim dir As String
 
-        dir = IO.Path.Combine(Windows.Forms.Application.StartupPath(), "Thread_" & Thread_ID.ToString())
+        dir = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "Thread_" & Thread_ID.ToString())
 
         Return dir
 
     End Function
-
-#End Region  'Multithreading
-
-#End Region 'Methoden
 
 End Class

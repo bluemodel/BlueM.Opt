@@ -75,6 +75,6 @@ Partial Public Class Scatterplot
 
     End Sub
     Friend WithEvents matrix As System.Windows.Forms.TableLayoutPanel
-    Friend WithEvents ToolStrip1 As Windows.Forms.ToolStrip
-    Friend WithEvents ToolStripButton_highlight As Windows.Forms.ToolStripButton
+    Friend WithEvents ToolStrip1 As System.Windows.Forms.ToolStrip
+    Friend WithEvents ToolStripButton_highlight As System.Windows.Forms.ToolStripButton
 End Class

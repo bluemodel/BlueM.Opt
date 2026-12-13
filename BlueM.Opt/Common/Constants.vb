@@ -48,31 +48,41 @@ Public Module Constants
     Public Const METH_DDS As String = "DDS"
     Public Const METH_TSP As String = "TSP"
 
-    'Lösungs- / Entscheidungsraum
+    ''' <summary>
+    ''' Lösungs- / Entscheidungsraum
+    ''' </summary>
     Public Enum SPACE As Integer
         DecisionSpace = 0
         SolutionSpace = 1
     End Enum
 
-    'Option für Startvorgabe für Optimierung
+    ''' <summary>
+    ''' Option für Startvorgabe für Optimierung
+    ''' </summary>
     Public Enum EVO_STARTPARAMETERS As Integer
         Random = 1
         Original = 2
     End Enum
 
-    'Modus der Optimierung
+    ''' <summary>
+    ''' Modus der Optimierung
+    ''' </summary>
     Public Enum EVO_MODE As Integer
         Single_Objective = 0
         Multi_Objective = 1
     End Enum
 
-    'Evo-Strategie-Typ
+    ''' <summary>
+    ''' Evo-Strategie-Typ
+    ''' </summary>
     Public Enum EVO_STRATEGY As Integer
         Plus_Strategy = 1                                'Eltern + Nachfolger
         Comma_Strategy = 2                               'nur Nachfolger
     End Enum
 
-    'Option zur Erzeugung der Eltern
+    ''' <summary>
+    ''' Option zur Erzeugung der Eltern
+    ''' </summary>
     Public Enum PES_REPRODOP As Integer
         Selection = 1                           'zufällige Selektion as Bestwertspeicher
         XX_Discrete = 2                         'Rekombination nach x/x-Schema, diskretes vertauschen der Gene
@@ -84,21 +94,26 @@ Public Module Constants
         XY_Average_Discrete = 8                 'Rekombination nach x/y-Schema, diskretes vertauschen der Gene, miteln der Strategieparameter
     End Enum
 
-    'Option für die Mutation
+    ''' <summary>
+    ''' Option für die Mutation
+    ''' </summary>
     Public Enum PES_MUTATIONSOP As Integer
         Rechenberg = 1
         Schwefel = 2
     End Enum
 
-
-    'Option zur Erzeugung der Pop-Eltern
+    ''' <summary>
+    ''' Option zur Erzeugung der Pop-Eltern
+    ''' </summary>
     Public Enum EVO_POP_ELTERN As Integer
         Recombination = 1                       'Rekombination aus den PopEltern
         Average = 2                             'Mittelwertbildung aus den PopEltern
         Selection = 3                           'zufällige Selektion aus Bestwertspeicher
     End Enum
 
-    'Option zur Ermittlung der Populationsqualität
+    ''' <summary>
+    ''' Option zur Ermittlung der Populationsqualität
+    ''' </summary>
     Public Enum EVO_POP_PENALTY As Integer
         Average = 1                             'SingleObjective
         Worst = 2                               'SingleObjective
@@ -106,7 +121,9 @@ Public Module Constants
         Span = 4                                'MultiObjective
     End Enum
 
-    'Beziehung
+    ''' <summary>
+    ''' Beziehung
+    ''' </summary>
     Public Enum Relationship As Integer
         none = 0
         smaller_than = 1
@@ -115,8 +132,9 @@ Public Module Constants
         larger_equal = 4
     End Enum
 
-    'String in der Form < >, <=, >= in Beziehung umwandeln
-    '*****************************************************
+    ''' <summary>
+    ''' String in der Form <![CDATA[< >, <=, >=]]> in Beziehung umwandeln
+    ''' </summary>
     Public Function getRelationship(ByVal rel_str As String) As Relationship
         Select Case rel_str
             Case "<"
@@ -132,13 +150,17 @@ Public Module Constants
         End Select
     End Function
 
-    'Richtung einer Zielfunktion
+    ''' <summary>
+    ''' Richtung einer Zielfunktion
+    ''' </summary>
     Public Enum EVO_DIRECTION As Integer
         Minimization = 1
         Maximization = -1
     End Enum
 
-    'TSP Enums
+    ''' <summary>
+    ''' TSP Enums
+    ''' </summary>
     Enum EnReprodOperator
         Order_Crossover_OX = 1
         Partially_Mapped_Crossover_PMX = 2

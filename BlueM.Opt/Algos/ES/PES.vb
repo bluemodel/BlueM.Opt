@@ -113,8 +113,9 @@ Public Class PES
     'Methoden
     '########
 
-    'Initialisierung der PES
-    '***************************************
+    ''' <summary>
+    ''' Initialisierung der PES
+    ''' </summary>
     Public Sub PesInitialise(ByRef settings As Settings, ByRef prob As Problem)
 
         'Problem speichern
@@ -134,9 +135,10 @@ Public Class PES
 
     End Sub
 
-    'Schritt 1: SETTINGS
-    'Function ES_SETTINGS übergibt Optionen für Evolutionsstrategie und Prüft die eingestellten Optionen
-    '***************************************************************************************************
+    ''' <summary>
+    ''' Schritt 1: SETTINGS
+    ''' Function ES_SETTINGS übergibt Optionen für Evolutionsstrategie und Prüft die eingestellten Optionen
+    ''' </summary>
     Private Sub PES_Form_Settings(ByRef settings As Settings)
 
         'Überprüfung der Übergebenen Werte
@@ -204,12 +206,13 @@ Public Class PES
 
     End Sub
 
-    'Schritt 2: PREPARE
-    'Initialisiert benötigte dynamische Arrays und legt Anzahl der Zielfunktionen fest
-    'Initialisiert alle internen Arrays und setzt den
-    'Bestwertspeicher auf sehr großen Wert (Strategie minimiert in dieser Umsetzung)
-    'TODO: ESPrepare Für Paretooptimierung noch nicht fertig!!!!
-    '*******************************************************************************
+    ''' <summary>
+    ''' Schritt 2: PREPARE
+    ''' Initialisiert benötigte dynamische Arrays und legt Anzahl der Zielfunktionen fest
+    ''' Initialisiert alle internen Arrays und setzt den
+    ''' Bestwertspeicher auf sehr großen Wert (Strategie minimiert in dieser Umsetzung)
+    ''' TODO: ESPrepare Für Paretooptimierung noch nicht fertig!!!!
+    ''' </summary>
     Private Sub PES_Prepare()
         Dim m, n, l As Integer
 
@@ -302,12 +305,13 @@ Public Class PES
 
     End Sub
 
-    'Schritt 1: Function ES_STARTVALUES setzt die Startwerte - Vorsicht: ÜBERLADEN
-    'PES_Settings.iStartPar 1: Zufällige Startwert  -> Schrittweite = Startschrittweite
-    '                                               -> Parameterwert = zufällig [0,1]
-    'PES_Settings.iStartPar 2: Originalparameter    -> Schrittweite = Startschrittweite
-    '                                               -> Parameterwert = Originalparameter
-    '***********************************************************************************
+    ''' <summary>
+    ''' Schritt 1: Function ES_STARTVALUES setzt die Startwerte - Vorsicht: ÜBERLADEN
+    ''' PES_Settings.iStartPar 1: Zufällige Startwert  -> Schrittweite = Startschrittweite
+    '''                                                -> Parameterwert = zufällig [0,1]
+    ''' PES_Settings.iStartPar 2: Originalparameter    -> Schrittweite = Startschrittweite
+    '''                                                -> Parameterwert = Originalparameter
+    ''' </summary>
     Public Sub PES_Startvalues()
 
         Dim i As Integer
@@ -359,16 +363,18 @@ Public Class PES
 
     End Sub
 
-    'ES_GET_PARAMETER - dient zur Rückgabe der mutierten Parameter
-    '*************************************************************
+    ''' <summary>
+    ''' ES_GET_PARAMETER - dient zur Rückgabe der mutierten Parameter
+    ''' </summary>
     Public Function EsGetParameter() As OptParameter()
 
         Return AktPara
 
     End Function
 
-    'ES_GET_BESTWERT - gibt den kompletten Bestwertspeicher aus
-    '**********************************************************
+    ''' <summary>
+    ''' ES_GET_BESTWERT - gibt den kompletten Bestwertspeicher aus
+    ''' </summary>
     Public Function EsGetBestwert() As Double(,)
 
         Dim i, j As Integer
@@ -386,8 +392,9 @@ Public Class PES
 
     End Function
 
-    'ES_POP_VARIA - REPRODUKTIONSPROZESS - ToDo: Beschreibung fehlt
-    '*******************************************************************************
+    ''' <summary>
+    ''' ES_POP_VARIA - REPRODUKTIONSPROZESS - ToDo: Beschreibung fehlt
+    ''' </summary>
     Public Sub EsPopReproduktion()
 
         Dim m, n, v As Integer
@@ -437,8 +444,9 @@ Public Class PES
 
     End Sub
 
-    'ES_VARIA - REPRODUKTIONSPROZESS - Ermitteln der neuen Ausgangswerte für Nachkommen aus den Eltern
-    '*************************************************************************************************
+    ''' <summary>
+    ''' ES_VARIA - REPRODUKTIONSPROZESS - Ermitteln der neuen Ausgangswerte für Nachkommen aus den Eltern
+    ''' </summary>
     Public Sub EsReproduktion()
 
         Dim i, v, n, j As Integer
@@ -497,7 +505,6 @@ Public Class PES
                     'Selektion des Elter
                     AktPara(v).Xn = Xe(v, R, PES_iAkt.iAktPop)
                 Next v
-
 
             Case PES_REPRODOP.XY_Discrete 'Multi-Rekombination nach X/Y-Schema, diskrete Vertauschung
                 'Realisierungsspeicher und Elternspeicher initialisieren
@@ -560,7 +567,6 @@ Public Class PES
                     'Selektion des Elter
                     AktPara(v).Xn = Xe(v, Realisierungsspeicher(R), PES_iAkt.iAktPop)
                 Next v
-
 
             Case PES_REPRODOP.XY_Average 'Multi-Rekombination nach X/Y-Schema, Mittelung der Gene
 
@@ -695,7 +701,6 @@ Public Class PES
                     AktPara(v).Xn = Xe(v, Realisierungsspeicher(R), PES_iAkt.iAktPop)
                 Next v
 
-
             Case PES_REPRODOP.Neighborhood 'Neighbourhood Rekombination
 
                 'Z1 = Int(Settings.PES.n_Eltern * Rnd())
@@ -783,8 +788,9 @@ Public Class PES
 
     End Sub
 
-    'ES_POP_MUTATION - ToDo: Beschreibung fehlt
-    '******************************************
+    ''' <summary>
+    ''' ES_POP_MUTATION - ToDo: Beschreibung fehlt
+    ''' </summary>
     Public Sub EsPopMutation()
 
         Dim i, v, n As Integer
@@ -861,8 +867,9 @@ Public Class PES
 
     End Sub
 
-    'ES_MUTATION - Mutieren der Ausgangswerte
-    '****************************************
+    ''' <summary>
+    ''' ES_MUTATION - Mutieren der Ausgangswerte
+    ''' </summary>
     Public Sub EsMutation()
 
         Dim v, i As Integer
@@ -997,7 +1004,6 @@ Public Class PES
 
         End Select
 
-
         'Mutierte Werte übernehmen
         '-------------------------
         For v = 0 To Me.mProblem.NumOptParams - 1
@@ -1007,8 +1013,9 @@ Public Class PES
 
     End Sub
 
-    'normalverteilte Zufallszahl für Schwefelmutation
-    '************************************************
+    ''' <summary>
+    ''' normalverteilte Zufallszahl für Schwefelmutation
+    ''' </summary>
     Public Function NormalDistributationRND(ByVal sd As Double, ByVal mean As Double) As Double
         Dim fac As Double
         Dim r As Double
@@ -1026,8 +1033,9 @@ Public Class PES
         Return gauss
     End Function
 
-    'ES_POP_BEST - Einordnen der Qualitätsfunktion im PopulationsBestwertspeicher
-    '****************************************************************************
+    ''' <summary>
+    ''' ES_POP_BEST - Einordnen der Qualitätsfunktion im PopulationsBestwertspeicher
+    ''' </summary>
     Public Sub EsPopBest()
 
         Dim m, i, j, n As Integer
@@ -1132,8 +1140,9 @@ Public Class PES
 
     End Sub
 
-    'ES_BEST - Einordnen der Qualitätsfunktion im Bestwertspeicher
-    '*************************************************************
+    ''' <summary>
+    ''' ES_BEST - Einordnen der Qualitätsfunktion im Bestwertspeicher
+    ''' </summary>
     Public Sub EsBest(ByVal Ind As Individuum)
 
         Dim m, j, v As Integer
@@ -1177,9 +1186,10 @@ Public Class PES
 
     End Sub
 
-    'ES_BESTWERTSPEICHER
-    'Führt einen Reset des Bestwertspeicher durch, falls eine Komma-Strategie gewählt ist
-    '************************************************************************************
+    ''' <summary>
+    ''' ES_BESTWERTSPEICHER
+    ''' Führt einen Reset des Bestwertspeicher durch, falls eine Komma-Strategie gewählt ist
+    ''' </summary>
     Public Sub EsResetBWSpeicher()
         Dim n, i As Integer
 
@@ -1193,9 +1203,10 @@ Public Class PES
 
     End Sub
 
-    'ES_POP_BESTWERTSPEICHER
-    'Führt einen Reset des Bestwertspeicher auf Populationsebene durch, falls eine Komma-Strategie gewählt ist
-    '*********************************************************************************************************
+    ''' <summary>
+    ''' ES_POP_BESTWERTSPEICHER
+    ''' Führt einen Reset des Bestwertspeicher auf Populationsebene durch, falls eine Komma-Strategie gewählt ist
+    ''' </summary>
     Public Sub EsResetPopBWSpeicher()
         Dim n, i As Integer
 
@@ -1209,8 +1220,9 @@ Public Class PES
 
     End Sub
 
-    'ES_POP_ELTERN - Eltern Population
-    '*********************************
+    ''' <summary>
+    ''' ES_POP_ELTERN - Eltern Population
+    ''' </summary>
     Public Sub EsPopEltern()
 
         Dim n, m, v As Integer
@@ -1296,11 +1308,11 @@ Public Class PES
 
     End Sub
 
-    'ES_ELTERN - Die neuen Eltern werden generiert
-    '*********************************************
+    ''' <summary>
+    ''' ES_ELTERN - Die neuen Eltern werden generiert
+    ''' </summary>
     Public Sub EsEltern()
         Dim i, v As Integer
-
 
         If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             'Standard ES nach Rechenberg
@@ -1371,13 +1383,13 @@ Public Class PES
                 Call Neighbourhood_Crowding_Distance()
             End If
 
-
         End If
 
     End Sub
 
-    'Kopiert ein Individuum in den Bestwertspeicher
-    '----------------------------------------------
+    ''' <summary>
+    ''' Kopiert ein Individuum in den Bestwertspeicher
+    ''' </summary>
     Public Sub Copy_Individuum_to_Bestwert(ByVal i As Integer, ByVal Individ() As Individuum)
         Dim j, v As Integer
 
@@ -1403,8 +1415,9 @@ Public Class PES
         End If
     End Sub
 
-    'Kopiert den Bestwertspeicher in ein Individuum
-    '----------------------------------------------
+    ''' <summary>
+    ''' Kopiert den Bestwertspeicher in ein Individuum
+    ''' </summary>
     Public Sub Copy_Bestwert_to_Individuum(ByVal i_indi As Integer, ByVal i_best As Integer, ByRef Individ() As Individuum)
 
         Dim i, j, v As Integer
@@ -1437,8 +1450,9 @@ Public Class PES
 
     End Sub
 
-    'NDS_Crowding_Distance_Count
-    '***************************
+    ''' <summary>
+    ''' NDS_Crowding_Distance_Count
+    ''' </summary>
     Private Function NDS_Crowding_Distance_Count(ByRef Spannweite As Double) As Double
 
         Dim i As Integer
@@ -1502,8 +1516,9 @@ Public Class PES
 
     End Function
 
-    'Neighbourhood_AbstandsArray - Bestimme Array der Raumabstände für Neighbourhood-Rekombination
-    '*********************************************************************************************
+    ''' <summary>
+    ''' Neighbourhood_AbstandsArray - Bestimme Array der Raumabstände für Neighbourhood-Rekombination
+    ''' </summary>
     Private Sub Neighbourhood_AbstandsArray()
 
         Dim i As Integer
@@ -1547,9 +1562,10 @@ Public Class PES
 
     End Sub
 
-    'Neighbourhood_Eltern
-    'Bestimme die NAnzahlEltern mit geringsten Raumabständen für Neighbourhood-Rekombination
-    '***************************************************************************************
+    ''' <summary>
+    ''' Neighbourhood_Eltern
+    ''' Bestimme die NAnzahlEltern mit geringsten Raumabständen für Neighbourhood-Rekombination
+    ''' </summary>
     Private Sub Neighbourhood_Eltern(ByVal IndexElter As Integer, ByRef IndexEltern() As Integer)
 
         Dim i As Integer
@@ -1585,9 +1601,10 @@ Public Class PES
 
     End Sub
 
-    'Neighbourhood_Crowding_Distance
-    'Bestimme die NAnzahlEltern mit geringsten Raumabständen für Neighbourhood-Rekombination
-    '***************************************************************************************
+    ''' <summary>
+    ''' Neighbourhood_Crowding_Distance
+    ''' Bestimme die NAnzahlEltern mit geringsten Raumabständen für Neighbourhood-Rekombination
+    ''' </summary>
     Private Sub Neighbourhood_Crowding_Distance()
 
         Dim i As Integer
@@ -1628,8 +1645,9 @@ Public Class PES
 
     End Sub
 
-    'Einen Parameterwert auf Einhaltung der Beziehung überprüfen
-    '***********************************************************
+    ''' <summary>
+    ''' Einen Parameterwert auf Einhaltung der Beziehung überprüfen
+    ''' </summary>
     Private Function checkBeziehung(ByVal ipara As Integer, ByVal XnTemp() As Double) As Boolean
 
         'ipara ist der Index des zu überprüfenden Parameters,
@@ -1659,8 +1677,9 @@ Public Class PES
 
     End Function
 
-    'Einen Parameterwert auf Einhaltung der Beziehung überprüfen (Populationsebene)
-    '******************************************************************************
+    ''' <summary>
+    ''' Einen Parameterwert auf Einhaltung der Beziehung überprüfen (Populationsebene)
+    ''' </summary>
     Private Function checkBeziehungPop(ByVal ipara As Integer, ByVal iElter As Integer, ByVal XeTemp(,,) As Double) As Boolean
 
         'ipara ist der Index des zu überprüfenden Parameters,

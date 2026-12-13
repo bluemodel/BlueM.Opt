@@ -56,8 +56,9 @@ Public Class Settings_DDS
         End Set
     End Property
 
-    'Standardwerte setzen
-    '********************
+    ''' <summary>
+    ''' Standardwerte setzen
+    ''' </summary>
     Public Sub setStandard()
         Me.MaxIter = 1000
         Me.R_val = 0.2
