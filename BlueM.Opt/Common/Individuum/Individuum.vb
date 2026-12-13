@@ -70,9 +70,9 @@ Public MustInherit Class Individuum
             Dim i As Integer
             Dim Xn() As Double
 
-            ReDim Xn(Individuum.mProblem.NumOptParams - 1)
+            ReDim Xn(mProblem.NumOptParams - 1)
 
-            For i = 0 To Individuum.mProblem.NumOptParams - 1
+            For i = 0 To mProblem.NumOptParams - 1
                 Xn(i) = Me.OptParameter(i).Xn
             Next
 
@@ -82,7 +82,7 @@ Public MustInherit Class Individuum
         Set(ByVal values As Double())
 
             'Prüfung: Anzahl Parameter
-            If values.Length <> Individuum.mProblem.NumOptParams Then
+            If values.Length <> mProblem.NumOptParams Then
                 Throw New Exception("Falsche Anzahl Parameter übergeben!")
             End If
 
@@ -95,7 +95,7 @@ Public MustInherit Class Individuum
 
             Dim i As Integer
 
-            For i = 0 To Individuum.mProblem.NumOptParams - 1
+            For i = 0 To mProblem.NumOptParams - 1
                 Me.OptParameter(i).Xn = values(i)
             Next
 
@@ -110,9 +110,9 @@ Public MustInherit Class Individuum
             Dim i As Integer
             Dim RWerte() As Double
 
-            ReDim RWerte(Individuum.mProblem.NumOptParams - 1)
+            ReDim RWerte(mProblem.NumOptParams - 1)
 
-            For i = 0 To Individuum.mProblem.NumOptParams - 1
+            For i = 0 To mProblem.NumOptParams - 1
                 RWerte(i) = Me.OptParameter(i).RWert
             Next
 
@@ -122,13 +122,13 @@ Public MustInherit Class Individuum
         Set(ByVal values As Double())
 
             'Prüfung: Anzahl Parameter
-            If values.Length <> Individuum.mProblem.NumOptParams Then
+            If values.Length <> mProblem.NumOptParams Then
                 Throw New Exception("Falsche Anzahl Parameter übergeben!")
             End If
 
             Dim i As Integer
 
-            For i = 0 To Individuum.mProblem.NumOptParams - 1
+            For i = 0 To mProblem.NumOptParams - 1
                 Me.OptParameter(i).RWert = values(i)
             Next
 
@@ -156,12 +156,12 @@ Public MustInherit Class Individuum
             Dim i, j As Integer
             Dim Array() As Double
 
-            ReDim Array(Individuum.mProblem.NumPrimObjective - 1)
+            ReDim Array(mProblem.NumPrimObjective - 1)
 
             j = 0
-            For i = 0 To Individuum.mProblem.NumObjectives - 1
+            For i = 0 To mProblem.NumObjectives - 1
                 'Nur die Objective-Werte von PrimaryObjective-Funktionen zurückgeben!
-                If Individuum.mProblem.List_ObjectiveFunctions(i).isPrimObjective Then
+                If mProblem.List_ObjectiveFunctions(i).isPrimObjective Then
                     Array(j) = Me.Objectives(i)
                     j += 1
                 End If
@@ -242,7 +242,7 @@ Public MustInherit Class Individuum
     Public Shared Sub Initialise(ByRef prob As Problem)
 
         'Problem speichern
-        Individuum.mProblem = prob
+        mProblem = prob
 
     End Sub
 
@@ -256,7 +256,7 @@ Public MustInherit Class Individuum
         Dim i As Integer
 
         'Check Initialisierung
-        If IsNothing(Individuum.mProblem) Then
+        If IsNothing(mProblem) Then
             Throw New Exception("Die Individuumsklasse wurde noch nicht mit einem Problem initialisiert!")
         End If
 
@@ -267,14 +267,14 @@ Public MustInherit Class Individuum
         Me.mID = id
 
         'Feature-Werte
-        ReDim Me.Objectives(Individuum.mProblem.NumObjectives - 1)
-        For i = 0 To Individuum.mProblem.NumObjectives - 1
+        ReDim Me.Objectives(mProblem.NumObjectives - 1)
+        For i = 0 To mProblem.NumObjectives - 1
             Me.Objectives(i) = Double.MaxValue           'mit maximalem Double-Wert initialisieren
         Next
 
         'Contraint-Werte
-        ReDim Me.Constraints(Individuum.mProblem.NumConstraints - 1)
-        For i = 0 To Individuum.mProblem.NumConstraints - 1
+        ReDim Me.Constraints(mProblem.NumConstraints - 1)
+        For i = 0 To mProblem.NumConstraints - 1
             Me.Constraints(i) = Double.MinValue        'mit minimalem Double-Wert initialisieren
         Next
 
@@ -352,10 +352,10 @@ Public MustInherit Class Individuum
         Dim j, i As Integer
         Dim Array(,) As Double
 
-        ReDim Array(Indi_Array.GetUpperBound(0), Individuum.mProblem.NumPrimObjective - 1)
+        ReDim Array(Indi_Array.GetUpperBound(0), mProblem.NumPrimObjective - 1)
 
         For i = 0 To Indi_Array.GetUpperBound(0)
-            For j = 0 To Individuum.mProblem.NumPrimObjective - 1
+            For j = 0 To mProblem.NumPrimObjective - 1
                 Array(i, j) = Indi_Array(i).PrimObjectives(j)
             Next j
         Next i

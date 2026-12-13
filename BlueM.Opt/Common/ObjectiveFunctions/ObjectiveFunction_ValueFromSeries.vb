@@ -90,7 +90,7 @@ Public Class ObjectiveFunction_ValueFromSeries
         End Select
 
         'Wertevergleich durchführen
-        objectiveValue = ObjectiveFunction.compareValues(SimValue, Me.RefValue, Me.Function)
+        objectiveValue = compareValues(SimValue, Me.RefValue, Me.Function)
 
         'Zielrichtung berücksichtigen
         objectiveValue *= Me.Direction

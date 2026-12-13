@@ -235,7 +235,7 @@ Public Class SensiPlotController
 
             End If
 
-            System.Windows.Forms.Application.DoEvents()
+            Application.DoEvents()
 
         Next
 

@@ -928,7 +928,7 @@ namespace BlueM.Opt.Algos.MetaEvo
                         if ((generation_input[i].get_status() == "true") || (generation_input[i].get_status() == "false"))
                         {
                             hauptdiagramm_input.ZeichneIndividuum(generation_input[i], 1, 1, 1, generation_input[i].ID % generation_input.Length, System.Drawing.Color.Orange, false);
-                            System.Windows.Forms.Application.DoEvents();
+                            Application.DoEvents();
                         }
                     }
 

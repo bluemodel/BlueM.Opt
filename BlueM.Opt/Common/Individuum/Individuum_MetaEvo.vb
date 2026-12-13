@@ -49,9 +49,9 @@ Public Class Individuum_MetaEvo
         'Initialisieren der Optparameter
         For i = 0 To numberOptparas - 1
             Me.mOptparameter(i) = New OptParameter With {
-                .Min = Individuum.mProblem.List_OptParameter(i).Min,
-                .Max = Individuum.mProblem.List_OptParameter(i).Max,
-                .Bezeichnung = Individuum.mProblem.List_OptParameter(i).Bezeichnung
+                .Min = mProblem.List_OptParameter(i).Min,
+                .Max = mProblem.List_OptParameter(i).Max,
+                .Bezeichnung = mProblem.List_OptParameter(i).Bezeichnung
             }
         Next
 

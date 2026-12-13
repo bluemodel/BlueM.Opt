@@ -386,14 +386,14 @@ Public MustInherit Class Sim
 
                     Do While Me.isPause
                         Threading.Thread.Sleep(20)
-                        System.Windows.Forms.Application.DoEvents()
+                        Application.DoEvents()
                     Loop
 
                 Else
                     'Falls total im Stress
                     '---------------------
                     Threading.Thread.Sleep(400)
-                    System.Windows.Forms.Application.DoEvents()
+                    Application.DoEvents()
 
                 End If
 
@@ -784,7 +784,7 @@ Public MustInherit Class Sim
         Dim i As Integer
         Dim isOK As Boolean
         Dim threadDir As String
-        Dim binPath As String = System.Windows.Forms.Application.StartupPath()
+        Dim binPath As String = Application.StartupPath()
 
         'Alte Thread-Ordner löschen
         isOK = deleteThreadWorkDirs()
@@ -865,7 +865,7 @@ Public MustInherit Class Sim
 
         For i = 0 To 9
 
-            dir = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "Thread_" & i.ToString())
+            dir = IO.Path.Combine(Application.StartupPath(), "Thread_" & i.ToString())
 
             If IO.Directory.Exists(dir) Then
                 Call FileHelper.purgeReadOnly(dir)
@@ -885,7 +885,7 @@ Public MustInherit Class Sim
 
         Dim dir As String
 
-        dir = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "Thread_" & Thread_ID.ToString())
+        dir = IO.Path.Combine(Application.StartupPath(), "Thread_" & Thread_ID.ToString())
 
         Return dir
 

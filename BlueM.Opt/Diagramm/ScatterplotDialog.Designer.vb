@@ -46,7 +46,7 @@ Partial Class ScatterplotDialog
         'Button_OK
         '
         Me.Button_OK.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button_OK.DialogResult = System.Windows.Forms.DialogResult.OK
+        Me.Button_OK.DialogResult = DialogResult.OK
         Me.Button_OK.Location = New System.Drawing.Point(188, 275)
         Me.Button_OK.Name = "Button_OK"
         Me.Button_OK.Size = New System.Drawing.Size(67, 23)
@@ -56,7 +56,7 @@ Partial Class ScatterplotDialog
         'Button_Cancel
         '
         Me.Button_Cancel.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
-        Me.Button_Cancel.DialogResult = System.Windows.Forms.DialogResult.Cancel
+        Me.Button_Cancel.DialogResult = DialogResult.Cancel
         Me.Button_Cancel.Location = New System.Drawing.Point(261, 275)
         Me.Button_Cancel.Name = "Button_Cancel"
         Me.Button_Cancel.Size = New System.Drawing.Size(67, 23)
