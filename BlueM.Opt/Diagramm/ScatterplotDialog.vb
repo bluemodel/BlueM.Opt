@@ -20,9 +20,9 @@ Imports BlueM.Opt.Common
 
 Public Class ScatterplotDialog
 
-    Private mProblem As Problem
-    Private isInitializing As Boolean
-    Private RefResultExists As Boolean
+    Private ReadOnly mProblem As Problem
+    Private ReadOnly isInitializing As Boolean
+    Private ReadOnly RefResultExists As Boolean
 
     Public ReadOnly Property selectedSpace() As Constants.SPACE
         Get

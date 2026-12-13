@@ -53,7 +53,7 @@ Public Class TSP
     Public circumference As Double 'Kreisumfang
 
     'Anzahl der SubPaths bei beim n_Opt 0perator
-    Dim n_SP As Integer = 2
+    ReadOnly n_SP As Integer = 2
 
     '************************************* Struktur *****************************
     Public Structure Faksimile_Type

@@ -26,15 +26,15 @@ Partial Public Class Scatterplot
     Inherits System.Windows.Forms.Form
 
     'Das Problem
-    Private mProblem As Problem
+    Private ReadOnly mProblem As Problem
 
     Private Diags(,) As Diagramm
     Private NearestPointTools(,) As Steema.TeeChart.Tools.NearestPoint
     Private dimension As Integer
-    Private OptResult, OptResultRef As OptResult.OptResult
-    Private selectedIndices() As Integer
-    Private ShowSekPopOnly, ShowStartValue, ShowIstWerte, ShowRefResult As Boolean
-    Private ShownSpace As SPACE
+    Private ReadOnly OptResult, OptResultRef As OptResult.OptResult
+    Private ReadOnly selectedIndices() As Integer
+    Private ReadOnly ShowSekPopOnly, ShowStartValue, ShowIstWerte, ShowRefResult As Boolean
+    Private ReadOnly ShownSpace As SPACE
 
     Private ReadOnly Property HighlightingIsActive As Boolean
         Get

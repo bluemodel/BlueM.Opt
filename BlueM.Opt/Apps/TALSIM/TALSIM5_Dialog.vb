@@ -21,7 +21,7 @@ Imports BlueM.Opt.Common
 
 Friend Class TALSIM5_Dialog
 
-    Private dbPath As String
+    Private ReadOnly dbPath As String
 
     ''' <summary>
     ''' Selected scenario in the dialog, or null if no scenario is selected

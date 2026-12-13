@@ -19,7 +19,7 @@ Imports BlueM.Opt.Common
 
 Public Class MDBImportDialog
 
-    Private mProblem As Problem
+    Private ReadOnly mProblem As Problem
 
     Public Sub New(ByRef prob As Problem)
 

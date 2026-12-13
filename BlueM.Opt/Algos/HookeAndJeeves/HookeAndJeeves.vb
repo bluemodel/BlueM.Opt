@@ -23,13 +23,13 @@ Public Class HookeAndJeeves
     Private dblStartSchrittweite As Double
     Private dblMinimaleSchrittweite As Double
     'Startwerte der zu optimierende Parameter
-    Private dblStartparameter() As Double
+    Private ReadOnly dblStartparameter() As Double
     'Aktuelle Schrittweite
     Private dblAktuelleSchrittweite As Double
     Private dblLetzteParameter() As Double
-    Private dblLetzteParameterBackup() As Double
-    Private dblAktuelleParameter() As Double
-    Private dblExtrapolationsschritt() As Double
+    Private ReadOnly dblLetzteParameterBackup() As Double
+    Private ReadOnly dblAktuelleParameter() As Double
+    Private ReadOnly dblExtrapolationsschritt() As Double
 
     Public Enum TastschrittRichtung As Integer
         Vorwärts = 1

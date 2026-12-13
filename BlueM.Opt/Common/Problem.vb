@@ -47,7 +47,7 @@ Public Class Problem
     Private mWorkDir As String
     Private mDatensatz As String
 
-    Private mMethod As String
+    Private ReadOnly mMethod As String
 
     ''' <summary>
     ''' Liste der Modellparameter

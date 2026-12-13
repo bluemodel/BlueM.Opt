@@ -21,15 +21,15 @@ Imports BlueM.Opt.Common
 ''' </summary>
 Public Class CustomPlot
 
-    Private _isInitializing As Boolean
+    Private ReadOnly _isInitializing As Boolean
 
-    Private _problem As Problem
+    Private ReadOnly _problem As Problem
     Private _optresult As OptResult.OptResult
 
-    Private _series_StartValue As Steema.TeeChart.Styles.Points
-    Private _series_Population As Steema.TeeChart.Styles.Points
-    Private _series_SekPop As Steema.TeeChart.Styles.Points
-    Private _series_Selected As Steema.TeeChart.Styles.Points
+    Private ReadOnly _series_StartValue As Steema.TeeChart.Styles.Points
+    Private ReadOnly _series_Population As Steema.TeeChart.Styles.Points
+    Private ReadOnly _series_SekPop As Steema.TeeChart.Styles.Points
+    Private ReadOnly _series_Selected As Steema.TeeChart.Styles.Points
 
     ''' <summary>
     ''' Is raised when a solution is selected

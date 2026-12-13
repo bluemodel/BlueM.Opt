@@ -25,10 +25,10 @@ Imports BlueM.Opt.Common
 Public Class OptResult
 
     'Allgemeine Einstellungen
-    Private Datensatz As String
+    Private ReadOnly Datensatz As String
 
     'Das Problem
-    Private mProblem As Problem
+    Private ReadOnly mProblem As Problem
 
     'Ergebnisdatenbank
     Public Ergebnisdb As Boolean = True              'Gibt an, ob die Ergebnisdatenbank geschrieben werden soll

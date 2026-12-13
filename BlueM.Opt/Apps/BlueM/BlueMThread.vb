@@ -23,11 +23,11 @@ Imports BlueM.Opt.Common
 ''' </summary>
 Public Class BlueMSimThread
 
-    Private Thread_ID As Integer
-    Private Child_ID As Integer
-    Private WorkFolder As String
-    Private DS_Name As String
-    Private bluem_dll As BlueM_EngineDotNetAccess
+    Private ReadOnly Thread_ID As Integer
+    Private ReadOnly Child_ID As Integer
+    Private ReadOnly WorkFolder As String
+    Private ReadOnly DS_Name As String
+    Private ReadOnly bluem_dll As BlueM_EngineDotNetAccess
     Private SimIsOK As Boolean
     Private launchReady As Boolean
 

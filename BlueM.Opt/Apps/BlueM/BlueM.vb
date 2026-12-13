@@ -31,7 +31,7 @@ Public Class BlueMSim
 
     'BlueM DLL
     '---------
-    Private dll_path As String
+    Private ReadOnly dll_path As String
     Private bluem_dll() As BlueM_EngineDotNetAccess
 
     'Misc

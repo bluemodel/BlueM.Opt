@@ -34,11 +34,11 @@ namespace BlueM.Opt.Algos.MetaEvo
         MySqlDataReader myReader;
         BlueM.Opt.Diagramm.Monitor monitor1;
 
-        Network network1;
+        readonly Network network1;
 
-        int number_optparas;     //Anzahl Optimierungsparameter
-        int number_constraints;  //Anzahl Constraints
-        int number_objectives;   //Anzahl Objectivefunctionwerte (inkl. primary objectives !!!)
+        readonly int number_optparas;     //Anzahl Optimierungsparameter
+        readonly int number_constraints;  //Anzahl Constraints
+        readonly int number_objectives;   //Anzahl Objectivefunctionwerte (inkl. primary objectives !!!)
 
         //### Konstruktor ###
         public Networkmanager(ref BlueM.Opt.Common.Individuum_MetaEvo individuum_input, ref BlueM.Opt.Common.Settings settings_input, ref BlueM.Opt.Common.Problem prob_input)

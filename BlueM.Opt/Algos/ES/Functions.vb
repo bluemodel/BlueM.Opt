@@ -22,15 +22,15 @@ Imports BlueM.Opt.Common
 ''' </summary>
 Public Class Functions
 
-    Dim mProblem As Problem
-    Dim NNachf As Integer
-    Dim NEltern As Integer
-    Dim isSekPopBegrenzung As Boolean
-    Dim NMaxMemberSekPop As Integer
-    Dim NInteract As Integer
-    Dim isInteract As Boolean
-    Dim iAktGen As Integer
-    Dim iAktPop As Integer
+    Private ReadOnly mProblem As Problem
+    Private ReadOnly NNachf As Integer
+    Private ReadOnly NEltern As Integer
+    Private ReadOnly isSekPopBegrenzung As Boolean
+    Private ReadOnly NMaxMemberSekPop As Integer
+    Private ReadOnly NInteract As Integer
+    Private ReadOnly isInteract As Boolean
+    Private ReadOnly iAktGen As Integer
+    Private ReadOnly iAktPop As Integer
 
     ''' <summary>
     ''' Die Statische Variablen werden im Konstruktor übergeben
