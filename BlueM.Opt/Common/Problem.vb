@@ -314,7 +314,6 @@ Public Class Problem
         FiStr.Seek(0, IO.SeekOrigin.Begin)
 
         Dim array() As String
-        Dim Bez_str As String = ""
         Dim i As Integer = 0
         Do
             Zeile = StrRead.ReadLine()

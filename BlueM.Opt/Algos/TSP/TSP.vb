@@ -692,8 +692,7 @@ Public Class TSP
         '    End If
         'Next
 
-        Dim Index As Integer = -7
-        Index = Array.IndexOf(Path, No)
+        Dim Index As Integer = Array.IndexOf(Path, No)
         If Index <> -1 Then
             Is_No_OK = False
         End If

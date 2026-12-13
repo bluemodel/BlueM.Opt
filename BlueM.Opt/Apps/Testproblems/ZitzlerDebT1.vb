@@ -70,8 +70,6 @@ Public Class ZitzlerDebT1
         Dim achsen As Collection
         Dim xachse, yachse As BlueM.Opt.Diagramm.Diagramm.Achse
 
-        title = "Test problem"
-
         'Achsen
         '------
         achsen = New Collection()

@@ -75,8 +75,6 @@ Public Class TSPController
         Call InitDiagramm()
         Call Zeichnen_TSP_cities(TSP1.ListOfCities)
 
-        'Batch_Mode
-        Dim Batch_Mode As Boolean = True
         'Anzahl der Tests
         Dim n As Integer = 3
 

@@ -90,8 +90,7 @@ Public Class ParameterSampler
 
                 'store parameter combinations
                 For i = 0 To NumSteps - 1
-                    Dim parameterCombination(NumParams - 1) As Double
-                    parameterCombination = lhsMatrix(i)
+                    Dim parameterCombination() As Double = lhsMatrix(i)
                     parameterCombinations.Add(parameterCombination)
                 Next
 
