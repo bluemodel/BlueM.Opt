@@ -71,7 +71,7 @@ Public Class Sinus
         Dim array_y() As Double
         Dim i As Integer
         Dim Unterteilung_X As Double
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Line
         Dim achsen As Collection
         Dim achse As BlueM.Opt.Diagramm.Diagramm.Achse
 
@@ -139,8 +139,8 @@ Public Class Sinus
     ''' <param name="Diag">chart</param>
     Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
 
-        Dim array_x() As Double = {}
-        Dim array_y() As Double = {}
+        Dim array_x() As Double
+        Dim array_y() As Double
 
         ReDim array_x(Me.mAnzOptPara - 1)
         ReDim array_y(Me.mAnzOptPara - 1)

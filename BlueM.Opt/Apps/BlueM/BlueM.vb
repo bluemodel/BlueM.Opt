@@ -31,7 +31,7 @@ Public Class BlueMSim
 
     'BlueM DLL
     '---------
-    Private dll_path As String
+    Private ReadOnly dll_path As String
     Private bluem_dll() As BlueM_EngineDotNetAccess
 
     'Misc
@@ -46,18 +46,16 @@ Public Class BlueMSim
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
     ''' </summary>
     ''' <remarks>Die erste Dateiendung in dieser Collection repräsentiert den Datensatz (wird z.B. als Filter für OpenFile-Dialoge verwendet)</remarks>
-    Public Overrides ReadOnly Property DatensatzDateiendungen() As Collections.Specialized.StringCollection
+    Public Overrides ReadOnly Property DatensatzDateiendungen() As List(Of String)
         Get
-            Dim exts As New Collections.Specialized.StringCollection()
-
-            exts.AddRange(New String() {"ALL", "SYS", "FKT", "KTR", "EXT", "JGG", "WGG",
-                                        "TGG", "TAL", "HYA", "TRS", "EZG", "EIN", "URB",
-                                        "VER", "RUE", "BEK", "BOA", "BOD", "LNZ", "EFL",
-                                        "DIF", "ZRE", "BIN", "FKA", "YSP", "AUA", "SMZ",
-                                        "SBF", "WTP"})
-
+            Dim exts As New List(Of String)() From {
+                "ALL", "SYS", "FKT", "KTR", "EXT", "JGG", "WGG",
+                "TGG", "TAL", "HYA", "TRS", "EZG", "EIN", "URB",
+                "VER", "RUE", "BEK", "BOA", "BOD", "LNZ", "EFL",
+                "DIF", "ZRE", "BIN", "FKA", "YSP", "AUA", "SMZ",
+                "SBF", "WTP"
+            }
             Return exts
-
         End Get
     End Property
 
@@ -87,7 +85,7 @@ Public Class BlueMSim
 
         'Pfad zu BlueM.DLL bestimmen
         '---------------------------
-        dll_path = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "BlueM\BlueM.Sim.dll")
+        dll_path = IO.Path.Combine(Application.StartupPath(), "BlueM\BlueM.Sim.dll")
 
         If Not IO.File.Exists(dll_path) Then
             Throw New Exception("BlueM.Sim.dll nicht gefunden!")
@@ -132,13 +130,13 @@ Public Class BlueMSim
         'KWL: Feststellen, ob irgendeine Zielfunktion die KWL-Datei benutzt
         '------------------------------------------------------------------
         For Each objective In Me.mProblem.List_ObjectiveFunctions
-            If objective.FileExtension.ToUpper() = "KWL" Then
+            If objective.FileExtension.Equals("KWL", StringComparison.CurrentCultureIgnoreCase) Then
                 Me.useKWL = True
                 Exit For
             End If
         Next
         For Each constr As Constraintfunction In Me.mProblem.List_Constraintfunctions
-            If constr.Datei.ToUpper() = "KWL" Then
+            If constr.Datei.Equals("KWL", StringComparison.CurrentCultureIgnoreCase) Then
                 Me.useKWL = True
                 Exit For
             End If
@@ -381,134 +379,5 @@ Public Class BlueMSim
         End If
 
     End Sub
-
-    ''' <summary>
-    ''' Qualitätswert aus PRB-Datei
-    ''' TODO: PRB geht nicht (#153)
-    ''' </summary>
-    Private Function CalculateObjective_PRB(ByVal objective As ObjectiveFunction) As Double
-
-        'Dim i As Integer
-        'Dim IsOK As Boolean
-        'Dim QWert As Double
-        'Dim SimReihe As Object(,) = {}
-
-        ''Simulationsergebnis auslesen
-        'IsOK = Read_PRB(IO.Path.Combine(WorkDir, Datensatz & ".PRB"), ziel.SimGr, SimReihe)
-
-        ''Diff
-        ''----
-        ''Überflüssige Stützstellen (P) entfernen
-        ''---------------------------------------
-        ''Anzahl Stützstellen bestimmen
-        'Dim stuetz As Integer = 0
-        'Dim P_vorher As Double = -99
-        'For i = 0 To SimReihe.GetUpperBound(0)
-        '    If (i = 0 Or Not SimReihe(i, 1) = P_vorher) Then
-        '        stuetz += 1
-        '        P_vorher = SimReihe(i, 1)
-        '    End If
-        'Next
-        ''Werte in neues Array schreiben
-        'Dim PRBtmp(stuetz, 1) As Object
-        'stuetz = 0
-        'For i = 0 To SimReihe.GetUpperBound(0)
-        '    If (i = 0 Or Not SimReihe(i, 1) = P_vorher) Then
-        '        PRBtmp(stuetz, 0) = SimReihe(i, 0)
-        '        PRBtmp(stuetz, 1) = SimReihe(i, 1)
-        '        P_vorher = SimReihe(i, 1)
-        '        stuetz += 1
-        '    End If
-        'Next
-        ''Reihe um eine Stützstelle erweitern
-        ''PRBtmp(stuetz, 0) = PRBtmp(stuetz - 1, 0)
-        ''PRBtmp(stuetz, 1) = PRBtmp(stuetz - 1, 1)
-
-        ''An Stützstellen der ZielReihe interpolieren
-        ''-------------------------------------------
-        'Dim PRBintp(ziel.ZielReihe.GetUpperBound(0), 1) As Object
-        'Dim j As Integer
-        'For i = 0 To ziel.ZielReihe.GetUpperBound(0)
-        '    'zugehörige Lamelle in SimReihe finden
-        '    j = 0
-        '    Do While (PRBtmp(j, 1) < ziel.ZielReihe(i, 1))
-        '        j += 1
-        '    Loop
-        '    'interpolieren
-        '    PRBintp(i, 0) = (PRBtmp(j + 1, 0) - PRBtmp(j, 0)) / (PRBtmp(j + 1, 1) - PRBtmp(j, 1)) * (ziel.ZielReihe(i, 1) - PRBtmp(j, 1)) + PRBtmp(j, 0)
-        '    PRBintp(i, 1) = ziel.ZielReihe(i, 1)
-        'Next
-
-        'For i = 0 To ziel.ZielReihe.GetUpperBound(0)
-        '    QWert += Math.Abs(ziel.ZielReihe(i, 0) - PRBintp(i, 0))
-        'Next
-
-        'Return QWert
-
-    End Function
-
-    ''' <summary>
-    ''' Ein Ergebnis aus einer PRB-Datei einlesen
-    ''' </summary>
-    Private Function Read_PRB(ByVal DateiPfad As String, ByVal ZielGr As String, ByRef PRB(,) As Object) As Boolean
-
-        Dim ZeileStart As Integer = 0
-        Dim AnzZeil As Integer = 26                   'Anzahl der Zeilen ist immer 26, definiert durch MAXSTZ in BM
-        Dim j As Integer = 0
-        Dim Zeile As String
-        Read_PRB = True
-
-        Dim FiStr As New IO.FileStream(DateiPfad, IO.FileMode.Open, IO.FileAccess.ReadWrite)
-        Dim StrRead As New IO.StreamReader(FiStr, Text.Encoding.GetEncoding("iso8859-1"))
-        Dim StrReadSync As IO.TextReader = IO.TextReader.Synchronized(StrRead)
-
-        'Array redimensionieren
-        ReDim PRB(AnzZeil - 1, 1)
-
-        'Anfangszeile suchen
-        Do
-            Zeile = StrRead.ReadLine.ToString
-            If Zeile.Contains("+ Wahrscheinlichkeitskeitsverteilung: " & ZielGr) Then
-                Exit Do
-            End If
-        Loop Until StrRead.Peek() = -1
-
-        'Zeile mit Spaltenüberschriften überspringen
-        Zeile = StrRead.ReadLine.ToString
-
-        For j = 0 To AnzZeil - 1
-            Zeile = StrRead.ReadLine.ToString()
-            PRB(j, 0) = Convert.ToDouble(Zeile.Substring(2, 10))        'X-Wert
-            PRB(j, 1) = Convert.ToDouble(Zeile.Substring(13, 8))        'P(Jahr)
-        Next
-        StrReadSync.Close()
-        StrRead.Close()
-        FiStr.Close()
-
-        'Überflüssige Stützstellen (P) entfernen
-        '---------------------------------------
-        'Anzahl Stützstellen bestimmen
-        Dim stuetz As Integer = 0
-        Dim P_vorher As Double = -99
-        For j = 0 To PRB.GetUpperBound(0)
-            If j = 0 Or Not PRB(j, 1) = P_vorher Then
-                stuetz += 1
-                P_vorher = PRB(j, 1)
-            End If
-        Next
-        'Werte in neues Array schreiben
-        Dim PRBtmp(stuetz - 1, 1) As Object
-        stuetz = 0
-        For j = 0 To PRB.GetUpperBound(0)
-            If j = 0 Or Not PRB(j, 1) = P_vorher Then
-                PRBtmp(stuetz, 0) = PRB(j, 0)
-                PRBtmp(stuetz, 1) = PRB(j, 1)
-                P_vorher = PRB(j, 1)
-                stuetz += 1
-            End If
-        Next
-        PRB = PRBtmp
-
-    End Function
 
 End Class

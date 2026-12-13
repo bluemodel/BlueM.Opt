@@ -16,6 +16,10 @@ GNU General Public License for more details.
 You should have received a copy of the GNU General Public License
 along with this program. If not, see <https://www.gnu.org/licenses/>.
 */
+
+// disable warnings for missing XML comments
+#pragma warning disable CS1591
+
 namespace modelEAU.DDS
 {
     /// <summary>
@@ -33,3 +37,5 @@ namespace modelEAU.DDS
         double[] determine_DV(int i);
     }
 }
+
+#pragma warning restore CS1591

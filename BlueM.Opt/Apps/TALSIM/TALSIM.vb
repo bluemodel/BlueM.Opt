@@ -40,19 +40,17 @@ Public Class Talsim
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
     ''' </summary>
     ''' <remarks>Die erste Dateiendung in dieser Collection repräsentiert den Datensatz (wird z.B. als Filter für OpenFile-Dialoge verwendet)</remarks>
-    Public Overrides ReadOnly Property DatensatzDateiendungen() As Collections.Specialized.StringCollection
+    Public Overrides ReadOnly Property DatensatzDateiendungen() As List(Of String)
         Get
-            Dim exts As New Collections.Specialized.StringCollection()
-
-            exts.AddRange(New String() {"ALL", "SYS", "FKT", "KTR", "EXT", "JGG", "WGG",
-                                        "TGG", "TAL", "HYA", "TRS", "EZG", "EIN", "URB",
-                                        "VER", "RUE", "BEK", "BOA", "BOD", "LNZ", "EFL",
-                                        "DIF", "FKA", "SCE", "QAB", "UPD", "OPF", "KAL",
-                                        "HYO", "TEM", "ZIE", "QUA", "PRO", "GRW", "IRR",
-                                        "RFD", "ABZ"})
-
+            Dim exts As New List(Of String)() From {
+                "ALL", "SYS", "FKT", "KTR", "EXT", "JGG", "WGG",
+                "TGG", "TAL", "HYA", "TRS", "EZG", "EIN", "URB",
+                "VER", "RUE", "BEK", "BOA", "BOD", "LNZ", "EFL",
+                "DIF", "FKA", "SCE", "QAB", "UPD", "OPF", "KAL",
+                "HYO", "TEM", "ZIE", "QUA", "PRO", "GRW", "IRR",
+                "RFD", "ABZ"
+            }
             Return exts
-
         End Get
     End Property
 
@@ -87,7 +85,7 @@ Public Class Talsim
 
         If Not IO.File.Exists(exe_path) Then
             'use default location instead
-            exe_path = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "TALSIM\talsimw64.exe")
+            exe_path = IO.Path.Combine(Application.StartupPath(), "TALSIM\talsimw64.exe")
             If My.Settings.TALSIM_path.Trim() <> "" Then
                 MsgBox($"UserSetting for TALSIM_path {My.Settings.TALSIM_path} was not found.{Constants.eol}Using default {exe_path} instead.", MsgBoxStyle.Information)
             End If
@@ -166,7 +164,7 @@ Public Class Talsim
 
                         If line.Length = 0 Then Continue Do
 
-                        If line.Contains("=") And Not (line.StartsWith("*") Or line.StartsWith("#") Or line.StartsWith("[")) Then
+                        If line.Contains("="c) And Not (line.StartsWith("*"c) Or line.StartsWith("#"c) Or line.StartsWith("["c)) Then
                             kvp = line.Split("=")
                             settings.Add(kvp(0).ToUpper(), kvp(1).ToUpper())
                         End If
@@ -323,7 +321,7 @@ Public Class Talsim
             'wait until finished
             Do
                 isFinished = proc.WaitForExit(100)
-                System.Windows.Forms.Application.DoEvents()
+                Application.DoEvents()
             Loop Until isFinished
             'close the process
             proc.Close()

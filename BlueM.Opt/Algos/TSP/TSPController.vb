@@ -75,8 +75,6 @@ Public Class TSPController
         Call InitDiagramm()
         Call Zeichnen_TSP_cities(TSP1.ListOfCities)
 
-        'Batch_Mode
-        Dim Batch_Mode As Boolean = True
         'Anzahl der Tests
         Dim n As Integer = 3
 
@@ -85,7 +83,7 @@ Public Class TSPController
 
         'Log
         Log.AddMessage(Log.levels.info, "Cities: " & Me.mySettings.TSP.N_Cities)
-        Log.AddMessage(Log.levels.info, "Combinations: " & TSP1.n_Comb(Me.mySettings.TSP.N_Cities))
+        Log.AddMessage(Log.levels.info, "Combinations: " & TSP.n_Comb(Me.mySettings.TSP.N_Cities))
         Log.AddMessage(Log.levels.info, "Parents: " & Me.mySettings.TSP.N_Parents)
         Log.AddMessage(Log.levels.info, "Children: " & Me.mySettings.TSP.N_Children)
         Log.AddMessage(Log.levels.info, "Generations: " & Me.mySettings.TSP.N_Gen)
@@ -193,7 +191,7 @@ Public Class TSPController
             Call TSP1.Evaluate_child_Quality()
 
             'Sortieren der Kinden anhand der Qualität
-            Call TSP1.Sort_Faksimile(TSP1.ChildrenList)
+            Call TSP.Sort_Faksimile(TSP1.ChildrenList)
 
             'Selections Prozess (Übergabe der Kinder an die Eltern je nach Strategie)
             Call TSP1.Selection_Process()
@@ -304,19 +302,21 @@ Public Class TSPController
             .Chart.Axes.Left.Maximum = 130
 
             'Series(0): Series für die Sädte.
-            Dim Point1 As New Steema.TeeChart.Styles.Points(.Chart)
-            Point1.Title = "Städte"
+            Dim Point1 As New Steema.TeeChart.Styles.Points(.Chart) With {
+                .Title = "Städte",
+                .Color = Color.Orange
+            }
             Point1.Pointer.Style = Steema.TeeChart.Styles.PointerStyles.Circle
-            Point1.Color = Color.Orange
             Point1.Pointer.HorizSize = 2
             Point1.Pointer.VertSize = 2
 
             'Series(n): für die Reisen
             For i = 1 To Me.mySettings.TSP.N_Cities
-                Dim Line1 As New Steema.TeeChart.Styles.Line(.Chart)
-                Line1.Title = "Reisen"
+                Dim Line1 As New Steema.TeeChart.Styles.Line(.Chart) With {
+                    .Title = "Reisen",
+                    .Color = Color.Blue
+                }
                 Line1.Pointer.Style = Steema.TeeChart.Styles.PointerStyles.Circle
-                Line1.Color = Color.Blue
                 Line1.Pointer.HorizSize = 3
                 Line1.Pointer.VertSize = 3
             Next

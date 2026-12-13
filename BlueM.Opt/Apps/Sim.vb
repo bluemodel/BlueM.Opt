@@ -32,7 +32,7 @@ Public MustInherit Class Sim
     ''' Eine StringCollection mit allen Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
     ''' </summary>
     ''' <remarks>Die erste Dateiendung in dieser Collection repräsentiert den Datensatz (wird z.B. als Filter für OpenFile-Dialoge verwendet)</remarks>
-    Public MustOverride ReadOnly Property DatensatzDateiendungen() As Collections.Specialized.StringCollection
+    Public MustOverride ReadOnly Property DatensatzDateiendungen() As List(Of String)
 
     ''' <summary>
     ''' Die einen Datensatz repräsentierende Dateiendung (mit Punkt)
@@ -157,7 +157,7 @@ Public MustInherit Class Sim
         Call Me.createThreadWorkDirs()
 
         'Standardmäßig in Ordner Thread_0 simulieren
-        Me.WorkDir_Current = Me.getThreadWorkDir(0)
+        Me.WorkDir_Current = getThreadWorkDir(0)
 
     End Sub
 
@@ -319,7 +319,7 @@ Public MustInherit Class Sim
                     'Falls eine Simulation frei, verarbeitet und nicht Pause
                     '-------------------------------------------------------
 
-                    Me.WorkDir_Current = Me.getThreadWorkDir(ThreadID_Free)
+                    Me.WorkDir_Current = getThreadWorkDir(ThreadID_Free)
 
                     'Simulation vorbereiten
                     '----------------------
@@ -336,7 +336,7 @@ Public MustInherit Class Sim
                     'Falls Simulation fertig und erfolgreich
                     '---------------------------------------
 
-                    Me.WorkDir_Current = Me.getThreadWorkDir(ThreadID_Ready)
+                    Me.WorkDir_Current = getThreadWorkDir(ThreadID_Ready)
 
                     'HACK: Individuum für Auswertung temporär kopieren um ArrayMismatchException zu umgehen
                     tmpind = inds(n_ind_Ready)
@@ -386,14 +386,14 @@ Public MustInherit Class Sim
 
                     Do While Me.isPause
                         Threading.Thread.Sleep(20)
-                        System.Windows.Forms.Application.DoEvents()
+                        Application.DoEvents()
                     Loop
 
                 Else
                     'Falls total im Stress
                     '---------------------
                     Threading.Thread.Sleep(400)
-                    System.Windows.Forms.Application.DoEvents()
+                    Application.DoEvents()
 
                 End If
 
@@ -712,7 +712,7 @@ Public MustInherit Class Sim
 
                 'remove NaN values
                 If constr.GrenzReihe.NaNCount > 0 Then
-                    thresholdSeries = thresholdSeries.removeNaNValues()
+                    thresholdSeries = thresholdSeries.RemoveNaNValues()
                     BlueM.Wave.TimeSeries.Synchronize(SimReihe, thresholdSeries)
                 End If
 
@@ -784,10 +784,10 @@ Public MustInherit Class Sim
         Dim i As Integer
         Dim isOK As Boolean
         Dim threadDir As String
-        Dim binPath As String = System.Windows.Forms.Application.StartupPath()
+        Dim binPath As String = Application.StartupPath()
 
         'Alte Thread-Ordner löschen
-        isOK = Me.deleteThreadWorkDirs()
+        isOK = deleteThreadWorkDirs()
 
         'Datensatz in alle Thread-Ordner kopieren
         For i = 0 To Me.n_Threads - 1
@@ -810,7 +810,7 @@ Public MustInherit Class Sim
         Dim DirInfo, Dirs() As IO.DirectoryInfo
         Dim paths(), subpaths(), ext As String
 
-        If rootdirectory.LastIndexOf("\") <> rootdirectory.Length - 1 Then
+        If rootdirectory.LastIndexOf("\"c) <> rootdirectory.Length - 1 Then
             rootdirectory &= "\"
         End If
 
@@ -837,7 +837,7 @@ Public MustInherit Class Sim
         Dirs = DirInfo.GetDirectories("*.*")
         For Each dir As IO.DirectoryInfo In Dirs
             'versteckte und solution- sowie sensiplot-Verzeichnisse überspringen
-            If Not (dir.Name.StartsWith(".") Or dir.Name.StartsWith("solution_") Or dir.Name.StartsWith("sensiplot_")) Then
+            If Not (dir.Name.StartsWith("."c) Or dir.Name.StartsWith("solution_") Or dir.Name.StartsWith("sensiplot_")) Then
                 'Pfade aus Unterverzeichnis holen
                 subpaths = Me.getDatensatzFiles(dir.FullName)
                 'Pfade zu Array hinzufügen
@@ -858,14 +858,14 @@ Public MustInherit Class Sim
     ''' </summary>
     ''' <returns>True wenn fertig</returns>
     ''' <remarks>löscht die Ordner Thread_0 bis Thread_9 im bin-Verzeichnis</remarks>
-    Private Function deleteThreadWorkDirs() As Boolean
+    Private Shared Function deleteThreadWorkDirs() As Boolean
 
         Dim i As Integer
         Dim dir As String
 
         For i = 0 To 9
 
-            dir = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "Thread_" & i.ToString())
+            dir = IO.Path.Combine(Application.StartupPath(), "Thread_" & i.ToString())
 
             If IO.Directory.Exists(dir) Then
                 Call FileHelper.purgeReadOnly(dir)
@@ -881,11 +881,11 @@ Public MustInherit Class Sim
     ''' Gibt den Datensatz Ordner eines Threads zurück
     ''' </summary>
     ''' <param name="Thread_ID">Die ID des Threads</param>
-    Protected Function getThreadWorkDir(ByVal Thread_ID As Integer) As String
+    Protected Shared Function getThreadWorkDir(ByVal Thread_ID As Integer) As String
 
         Dim dir As String
 
-        dir = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "Thread_" & Thread_ID.ToString())
+        dir = IO.Path.Combine(Application.StartupPath(), "Thread_" & Thread_ID.ToString())
 
         Return dir
 

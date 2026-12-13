@@ -47,7 +47,7 @@ Public Class Problem
     Private mWorkDir As String
     Private mDatensatz As String
 
-    Private mMethod As String
+    Private ReadOnly mMethod As String
 
     ''' <summary>
     ''' Liste der Modellparameter
@@ -302,7 +302,7 @@ Public Class Problem
         'Anzahl der Parameter feststellen
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             AnzParam += 1
@@ -314,11 +314,10 @@ Public Class Problem
         FiStr.Seek(0, IO.SeekOrigin.Begin)
 
         Dim array() As String
-        Dim Bez_str As String = ""
         Dim i As Integer = 0
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             'OptParameter instanzieren
@@ -370,7 +369,7 @@ Public Class Problem
         'Anzahl der Parameter feststellen
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             AnzParam += 1
@@ -386,7 +385,7 @@ Public Class Problem
 
         Do
             Zeile = StrRead.ReadLine()
-            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+            If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                 Continue Do
             End If
             array = Zeile.Split("|")
@@ -459,7 +458,7 @@ Public Class Problem
 
                 'Skip comment and empty lines
                 '----------------------------
-                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                     Continue Do
                 End If
 
@@ -514,7 +513,7 @@ Public Class Problem
                             End If
 
                             'Referenzreihe einlesen
-                            .RefSeries = Me.Read_OBF_RefSeries(IO.Path.Combine(Me.mWorkDir, .RefSeriesFile), .RefName, .EvalStart, .EvalEnde)
+                            .RefSeries = Read_OBF_RefSeries(IO.Path.Combine(Me.mWorkDir, .RefSeriesFile), .RefName, .EvalStart, .EvalEnde)
 
                         End With
 
@@ -591,11 +590,7 @@ Public Class Problem
 
                         'Spalten einlesen
                         With Objective_Aggregate
-                            If WerteArray(1).Trim().ToUpper() = "P" Then
-                                .isPrimObjective = True
-                            Else
-                                .isPrimObjective = False
-                            End If
+                            .isPrimObjective = WerteArray(1).Trim().Equals("P", StringComparison.CurrentCultureIgnoreCase)
                             .Description = WerteArray(2).Trim()
                             .Group = WerteArray(3).Trim()
                             If WerteArray(4).Trim() = "+" Then
@@ -657,11 +652,7 @@ Public Class Problem
         WerteArray = zeile.Split("|")
 
         With objective
-            If WerteArray(1).Trim().ToUpper() = "P" Then
-                .isPrimObjective = True
-            Else
-                .isPrimObjective = False
-            End If
+            .isPrimObjective = WerteArray(1).Trim().Equals("P", StringComparison.CurrentCultureIgnoreCase)
             .Description = WerteArray(2).Trim()
             .Group = WerteArray(3).Trim()
             If WerteArray(4).Trim() = "+" Then
@@ -692,17 +683,17 @@ Public Class Problem
     ''' <param name="EvalStart">Start date of evaluation period</param>
     ''' <param name="EvalEnde">End date of evaluation period</param>
     ''' <returns>Zeitreihe</returns>
-    Private Function Read_OBF_RefSeries(ByVal filePath As String, ByVal refName As String, ByVal EvalStart As DateTime, ByVal EvalEnde As DateTime) As Wave.TimeSeries
+    Private Shared Function Read_OBF_RefSeries(ByVal filePath As String, ByVal refName As String, ByVal EvalStart As DateTime, ByVal EvalEnde As DateTime) As Wave.TimeSeries
 
         Dim refSeries As Wave.TimeSeries
 
         'Referenzreihe aus Datei einlesen
         Try
-            Dim fileInstance As Wave.TimeSeriesFile = Wave.TimeSeriesFile.getInstance(filePath)
+            Dim fileInstance As Wave.TimeSeriesFile = Wave.TimeSeriesFile.GetInstance(filePath)
             If refName = "" Then
-                refSeries = fileInstance.getTimeSeries()
+                refSeries = fileInstance.GetTimeSeries()
             Else
-                refSeries = fileInstance.getTimeSeries(refName)
+                refSeries = fileInstance.GetTimeSeries(refName)
             End If
         Catch ex As Exception
             Throw New Exception($"Unable to read reference series '{filePath}'!{Constants.eol}Error: {ex.Message}", ex)
@@ -762,7 +753,7 @@ Public Class Problem
             Do
                 'Zeile einlesen
                 Zeile = StrRead.ReadLine()
-                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*") Then
+                If Zeile.Trim().Length = 0 Or Zeile.StartsWith("*"c) Then
                     Continue Do
                 End If
                 WerteArray = Zeile.Split("|")
@@ -991,13 +982,9 @@ Public Class Problem
     ''' <remarks>Das Individuum erhält die ID 1</remarks>
     Public Function getIndividuumStart() As Individuum
 
-        Dim startind As Individuum
-
-        Dim i As Integer
-
-        startind = New Individuum_PES("start", 1)
+        Dim startind As New Individuum_PES("start", 1)
         'Startwerte der OptParameter setzen
-        For i = 0 To Me.NumOptParams - 1
+        For i As Integer = 0 To Me.NumOptParams - 1
             startind.OptParameter(i).RWert = Me.List_OptParameter(i).StartWert
         Next
 

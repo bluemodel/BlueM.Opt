@@ -116,7 +116,7 @@ Public Class TalsimThread
                 'wait until finished
                 Do
                     isFinished = proc.WaitForExit(100)
-                    System.Windows.Forms.Application.DoEvents()
+                    Application.DoEvents()
                 Loop Until isFinished
                 'close the process
                 proc.Close()

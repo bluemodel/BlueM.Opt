@@ -26,7 +26,7 @@ Public Class Individuum_MetaEvo
 
     Private generator_id As Integer         'von welchem Algorithmus das Individuum gemacht wurde
     Private Client As String                'Welcher Rechner dieses Individuum berechnen soll [ip oder Rechnername]
-    Private numberOptparas As Integer       'Anzahl der Optparas des Problems
+    Private ReadOnly numberOptparas As Integer       'Anzahl der Optparas des Problems
     Private status As String                '{raw, calculate, finished, true, false}
     Private statusreason As String          '{false: dominated, crowding}
     Private statusopponent As Integer        'Individuen-ID durch den dieses Individuum gelöscht wurde
@@ -49,9 +49,9 @@ Public Class Individuum_MetaEvo
         'Initialisieren der Optparameter
         For i = 0 To numberOptparas - 1
             Me.mOptparameter(i) = New OptParameter With {
-                .Min = Individuum.mProblem.List_OptParameter(i).Min,
-                .Max = Individuum.mProblem.List_OptParameter(i).Max,
-                .Bezeichnung = Individuum.mProblem.List_OptParameter(i).Bezeichnung
+                .Min = mProblem.List_OptParameter(i).Min,
+                .Max = mProblem.List_OptParameter(i).Max,
+                .Bezeichnung = mProblem.List_OptParameter(i).Bezeichnung
             }
         Next
 

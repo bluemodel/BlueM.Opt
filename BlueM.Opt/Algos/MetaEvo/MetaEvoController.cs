@@ -252,7 +252,7 @@ namespace BlueM.Opt.Algos.MetaEvo
                     {
                         evaluate(ref generation[i], i);
                         Common.Log.AddMessage(Common.Log.levels.info, "Controller: Individuum " + generation[i].ID + " (" + Math.Round(((double)(i + 1) / (double)generation.Length), 2) * 100 + "%)");
-                        System.Windows.Forms.Application.DoEvents();
+                        Application.DoEvents();
                     }
 
                     //Genpool speichern
@@ -285,7 +285,7 @@ namespace BlueM.Opt.Algos.MetaEvo
                         {
                             Common.Log.AddMessage(Common.Log.levels.info, "Controller: Simulating Individuum " + generation[i].ID + " (" + Math.Round(((double)(i + 1) / (double)generation.Length), 2) * 100 + "%)...   " + algomanager.algos.algofeedbackarray[generation[i].get_generator()].name);
                             evaluate(ref generation[i], i);
-                            System.Windows.Forms.Application.DoEvents();
+                            Application.DoEvents();
 
                             progress1.NextNachf();
                             if (this.stopped) return false;
@@ -414,7 +414,7 @@ namespace BlueM.Opt.Algos.MetaEvo
                             {
                                 Common.Log.AddMessage(Common.Log.levels.info, "Controller: Simulating Individuum " + generation[i].ID + " (" + Math.Round(((double)(i + 1) / (double)generation.Length), 2) * 100 + "%)...   " + algomanager.algos.algofeedbackarray[generation[i].get_generator()].name);
                                 evaluate_multi_4single(ref generation);
-                                System.Windows.Forms.Application.DoEvents();
+                                Application.DoEvents();
 
                                 progress1.NextNachf();
                                 if (this.stopped) return false;
@@ -556,7 +556,7 @@ namespace BlueM.Opt.Algos.MetaEvo
         public void evaluate_multi_4single_Event(ref BlueM.Opt.Common.Individuum ind, int zahl)
         {
             Common.Log.AddMessage(Common.Log.levels.info, "Controller: Simulating Individuum " + ind.ID + "   (" + Math.Round(((double)(progress1.iNachf + 1) / (double)generation.Length), 2) * 100 + "%)...");
-            System.Windows.Forms.Application.DoEvents();
+            Application.DoEvents();
 
             progress1.NextNachf();
 
@@ -738,7 +738,7 @@ namespace BlueM.Opt.Algos.MetaEvo
                     //Simulieren
                     Common.Log.AddMessage(Common.Log.levels.info, "Controller: Individuum " + individuumForClient.ID + " simulating...");
                     evaluate(ref individuumForClient, individuumForClient.ID);
-                    System.Windows.Forms.Application.DoEvents();
+                    Application.DoEvents();
 
                     //Individuum in DB Updaten
                     networkmanager.Individuum_UpdateInDB(ref individuumForClient, "status feat const", individuumForClient.get_status());
@@ -975,7 +975,7 @@ namespace BlueM.Opt.Algos.MetaEvo
 
             //SekPop zeichnen
             this.hauptdiagramm1.ZeichneSekPopulation(sekpop);
-            System.Windows.Forms.Application.DoEvents();
+            Application.DoEvents();
         }
     }
 }

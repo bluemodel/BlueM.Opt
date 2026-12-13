@@ -25,10 +25,10 @@ Imports BlueM.Opt.Common
 Public Class OptResult
 
     'Allgemeine Einstellungen
-    Private Datensatz As String
+    Private ReadOnly Datensatz As String
 
     'Das Problem
-    Private mProblem As Problem
+    Private ReadOnly mProblem As Problem
 
     'Ergebnisdatenbank
     Public Ergebnisdb As Boolean = True              'Gibt an, ob die Ergebnisdatenbank geschrieben werden soll
@@ -313,7 +313,7 @@ Public Class OptResult
         Me.db_path = IO.Path.Combine(workdir, filename)
 
         'Pfad zur Vorlage
-        Dim db_source_path As String = IO.Path.Combine(System.Windows.Forms.Application.StartupPath(), "EVO.mdb")
+        Dim db_source_path As String = IO.Path.Combine(Application.StartupPath(), "EVO.mdb")
 
         'Datei kopieren
         My.Computer.FileSystem.CopyFile(db_source_path, Me.db_path, True)

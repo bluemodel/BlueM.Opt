@@ -20,6 +20,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+// disable warnings for missing XML comments
+#pragma warning disable CS1591
+
 namespace modelEAU.DDS
 {
     /// <summary>
@@ -74,7 +77,7 @@ namespace modelEAU.DDS
         private double[,] stests;
         private double Fbest;
         private int[] f_count;
-        internal System.Random ranval = new System.Random();
+        internal System.Random ranval = new();
         
 
         #endregion
@@ -190,7 +193,7 @@ namespace modelEAU.DDS
 
             //Check
             if (initials_in.GetUpperBound(0) != _num_dec - 1)
-            {CreateAndThrowException("Dimension of initials Array <> num_dec!");}
+            { CreateAndThrowException("Dimension of initials Array <> num_dec!");}
             initials = (double[])initials_in.Clone();
             ini_fevals_typ = 2;
             DDS_ini_fevals();
@@ -438,7 +441,7 @@ namespace modelEAU.DDS
         /// <summary>
         /// Error handling
         /// </summary>
-        private void CreateAndThrowException(string error)
+        private static void CreateAndThrowException(string error)
         {
             throw new Exception(error);
         }
@@ -446,3 +449,5 @@ namespace modelEAU.DDS
         #endregion
     }
 }
+
+#pragma warning restore CS1591

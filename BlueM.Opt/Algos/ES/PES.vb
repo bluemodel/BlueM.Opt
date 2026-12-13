@@ -143,16 +143,6 @@ Public Class PES
 
         'Überprüfung der Übergebenen Werte
         'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-        If Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Strategie) Then
-            Throw New Exception("Invalid setting for 'Strategy'!")
-        End If
-        If Not [Enum].IsDefined(GetType(EVO_STARTPARAMETERS), settings.PES.Startparameter) Then
-            Throw New Exception("Invalid setting for 'Start values'!")
-        End If
-        'Schrittweite
-        If Not [Enum].IsDefined(GetType(PES_MUTATIONSOP), settings.PES.Mutationsop) Then
-            Throw New Exception("Invalid setting for 'Mutation'!")
-        End If
         If settings.PES.SetMutation.DnStart < 0 Then
             Throw New Exception("The starting step size can not be less than 0!")
         End If
@@ -168,10 +158,6 @@ Public Class PES
         End If
         If settings.PES.N_Nachf < 1 Then
             Throw New Exception("The number of children can not be less than 1!")
-        End If
-        'Eltern
-        If Not [Enum].IsDefined(GetType(PES_REPRODOP), settings.PES.Reproduktionsop) Then
-            Throw New Exception("Invalid setting for the determination of parents!")
         End If
         If settings.PES.OptModus = EVO_MODE.Single_Objective And settings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
             Throw New Exception("The option 'Neighborhood' for the determination of parents can not be used for single objective problems!")
@@ -191,12 +177,6 @@ Public Class PES
         End If
         If settings.PES.Pop.N_Popul < settings.PES.Pop.N_PopEltern Then
             Throw New Exception("The number of population parents can not be larger than the number of populations!")
-        End If
-        If Not [Enum].IsDefined(GetType(EVO_POP_ELTERN), settings.PES.Pop.PopEltern) Then
-            Throw New Exception("Invalid setting for the determination of population parents!")
-        End If
-        If Not [Enum].IsDefined(GetType(EVO_STRATEGY), settings.PES.Pop.PopStrategie) Then
-            Throw New Exception("Invalid setting for 'Selection' at the population level!")
         End If
 
         'Übergabe der Optionen
@@ -928,7 +908,7 @@ Public Class PES
                         'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(varanz)
                         'Z = Math.Sqrt(-2 * Math.Log(1 - Rnd()) / Me.mProblem.NumParams) * Math.Sin(6.2832 * Rnd())
                         'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(var.anz), , Mittelwert 0
-                        Z = Me.NormalDistributationRND(1 / Math.Sqrt(Me.mProblem.NumOptParams), 0.0)
+                        Z = NormalDistributationRND(1 / Math.Sqrt(Me.mProblem.NumOptParams), 0.0)
 
                         'Mutation wird durchgeführt
                         '**************************
@@ -949,7 +929,7 @@ Public Class PES
                 If Not mSettings.PES.SetMutation.IsDnVektor Then
                     tau = mSettings.PES.SetMutation.DnC / Math.Sqrt(Me.mProblem.NumOptParams)
                     'Normalverteilte Zufallszahl (SD = 1, mean = 0)
-                    Z = Me.NormalDistributationRND(1.0, 0.0)
+                    Z = NormalDistributationRND(1.0, 0.0)
                     'Neue Schrittweite
                     DnTemp(0) = AktPara(0).Dn * Math.Exp(tau * Z)
                     'Mindestschrittweite muss eingehalten werden
@@ -958,7 +938,7 @@ Public Class PES
                 ElseIf mSettings.PES.SetMutation.IsDnVektor Then
                     'mit Vektor
                     taufix = mSettings.PES.SetMutation.DnC / Math.Sqrt(2 * Me.mProblem.NumOptParams)
-                    ZFix = Me.NormalDistributationRND(1.0, 0.0)
+                    ZFix = NormalDistributationRND(1.0, 0.0)
                 End If
 
                 'Über alle Parameter
@@ -981,7 +961,7 @@ Public Class PES
                         If mSettings.PES.SetMutation.IsDnVektor Then
                             tau = mSettings.PES.SetMutation.DnC / Math.Sqrt(2 * Math.Sqrt(Me.mProblem.NumOptParams))
                             'Normalverteilte Zufallszahl (SD = 1, mean = 0)
-                            Z = Me.NormalDistributationRND(1.0, 0.0)
+                            Z = NormalDistributationRND(1.0, 0.0)
                             'Neue Schrittweite
                             DnTemp(v) = AktPara(v).Dn * Math.Exp(taufix * ZFix + tau * Z)
                             'Mindestschrittweite muss eingehalten werden
@@ -993,7 +973,7 @@ Public Class PES
                         'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(varanz)
                         'Z = Math.Sqrt(-2 * Math.Log(1 - Rnd()) / Me.mProblem.NumParams) * Math.Sin(6.2832 * Rnd())
                         'Normalverteilte Zufallszahl mit Standardabweichung 1, Mittelwert 0
-                        Z = Me.NormalDistributationRND(1.0, 0.0)
+                        Z = NormalDistributationRND(1.0, 0.0)
 
                         'Mutation wird durchgeführt
                         '**************************
@@ -1016,7 +996,7 @@ Public Class PES
     ''' <summary>
     ''' normalverteilte Zufallszahl für Schwefelmutation
     ''' </summary>
-    Public Function NormalDistributationRND(ByVal sd As Double, ByVal mean As Double) As Double
+    Public Shared Function NormalDistributationRND(ByVal sd As Double, ByVal mean As Double) As Double
         Dim fac As Double
         Dim r As Double
         Dim V1 As Double
@@ -1349,7 +1329,7 @@ Public Class PES
             '3. Der Bestwertspeicher wird entsprechend der Fronten oder der sekundären Population gefüllt
             '4: Sekundäre Population wird bestimmt und gespeichert
             '--------------------------------
-            Dim Func1 As ES.Functions = New ES.Functions(Me.mProblem, Me.mSettings.PES.N_Nachf, Me.mSettings.PES.N_Eltern, Me.mSettings.PES.SekPop.Is_Begrenzung, Me.mSettings.PES.SekPop.N_MaxMembers, Me.mSettings.PES.SekPop.N_Interact, Me.mSettings.PES.SekPop.Is_Interact, PES_iAkt.iAktGen)
+            Dim Func1 As New ES.Functions(Me.mProblem, Me.mSettings.PES.N_Nachf, Me.mSettings.PES.N_Eltern, Me.mSettings.PES.SekPop.Is_Begrenzung, Me.mSettings.PES.SekPop.N_MaxMembers, Me.mSettings.PES.SekPop.N_Interact, Me.mSettings.PES.SekPop.Is_Interact, PES_iAkt.iAktGen)
             Call Func1.EsEltern_Pareto(NDSorting, SekundärQb, Best_Indi)
             'Bestimmen der Crowding Distance falls Diversity-Tournament
             '----------------------------------------------------------

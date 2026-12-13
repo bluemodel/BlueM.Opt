@@ -26,7 +26,7 @@ Public Module Log
     ''' <param name="msg"></param>
     Public Event LogMessageAdded(msg As String)
 
-    Private locker As New Object()
+    Private ReadOnly locker As New Object()
     Private _Log As String
     Private _File As String
 

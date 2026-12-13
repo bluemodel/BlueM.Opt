@@ -47,9 +47,9 @@ Public Class Individuum_PES
         Dim i As Integer
 
         'Parameterarray für PES aus Problem kopieren
-        ReDim Me.mOptParas(Individuum.mProblem.NumOptParams - 1)
-        For i = 0 To Individuum.mProblem.NumOptParams - 1
-            Me.mOptParas(i) = Individuum.mProblem.List_OptParameter(i).Clone()
+        ReDim Me.mOptParas(mProblem.NumOptParams - 1)
+        For i = 0 To mProblem.NumOptParams - 1
+            Me.mOptParas(i) = mProblem.List_OptParameter(i).Clone()
         Next
 
     End Sub

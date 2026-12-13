@@ -65,11 +65,9 @@ Public Class Constraints
 
         Dim j As Integer
         Dim title As String
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Line
         Dim achsen As Collection
         Dim xachse, yachse As BlueM.Opt.Diagramm.Diagramm.Achse
-
-        title = "Test problem"
 
         'Achsen
         '------
@@ -125,8 +123,6 @@ Public Class Constraints
         serie.Add(Array2X, Array2Y)
 
         'Grenze 3 berechnen und zeichnen
-        ReDim Array3X(61)
-        ReDim Array3Y(61)
         For j = 0 To 61
             Array3X(j) = 0.1 + (j + 2) * 0.009
             Array3Y(j) = (7 - 9 * Array3X(j)) / Array3X(j)
@@ -135,8 +131,6 @@ Public Class Constraints
         serie.Add(Array3X, Array3Y)
 
         'Grenze 4 berechnen und zeichnen
-        ReDim Array4X(61)
-        ReDim Array4Y(61)
         For j = 0 To 61
             Array4X(j) = 0.1 + (j + 2) * 0.009
             Array4Y(j) = 9 * Array4X(j) / Array4X(j)

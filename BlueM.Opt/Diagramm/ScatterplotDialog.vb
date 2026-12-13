@@ -20,9 +20,9 @@ Imports BlueM.Opt.Common
 
 Public Class ScatterplotDialog
 
-    Private mProblem As Problem
-    Private isInitializing As Boolean
-    Private RefResultExists As Boolean
+    Private ReadOnly mProblem As Problem
+    Private ReadOnly isInitializing As Boolean
+    Private ReadOnly RefResultExists As Boolean
 
     Public ReadOnly Property selectedSpace() As Constants.SPACE
         Get
@@ -36,7 +36,7 @@ Public Class ScatterplotDialog
 
     Public ReadOnly Property selectedIndices() As Integer()
         Get
-            Dim selection(-1) As Integer
+            Dim selection() As Integer = Array.Empty(Of Integer)()
             For Each indexChecked As Integer In Me.CheckedListBox_Auswahl.CheckedIndices
                 ReDim Preserve selection(selection.GetUpperBound(0) + 1)
                 selection(selection.GetUpperBound(0)) = indexChecked
@@ -155,7 +155,7 @@ Public Class ScatterplotDialog
         'Mindestens 2 Variablen müssen ausgewählt sein
         If Me.CheckedListBox_Auswahl.CheckedIndices.Count < 2 Then
             MsgBox("Bitte mindestens 2 Variablen auswählen!", MsgBoxStyle.Exclamation)
-            Me.DialogResult = System.Windows.Forms.DialogResult.None
+            Me.DialogResult = DialogResult.None
             Exit Sub
         End If
     End Sub

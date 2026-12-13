@@ -19,6 +19,7 @@ along with this program. If not, see <https://www.gnu.org/licenses/>.
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows.Forms;
 
 namespace modelEAU.DDS
 {
@@ -100,7 +101,7 @@ namespace modelEAU.DDS
             BlueM.Opt.Common.Individuum ind;
             modelEAU.DDS.DDS DDS;
             bool SIM_Eval_is_OK;
-            Steema.TeeChart.Styles.Series serie;
+            Steema.TeeChart.Styles.Points serie;
 
             //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
             //Initialize
@@ -171,7 +172,7 @@ namespace modelEAU.DDS
 
                     //TODO: Evaluierungsfehler verarbeiten
 
-                    System.Windows.Forms.Application.DoEvents();
+                    Application.DoEvents();
 
                     //Lösung im TeeChart einzeichnen
                     //------------------------------
@@ -186,7 +187,7 @@ namespace modelEAU.DDS
                     this.Testproblem1.PaintSolution(ind, 0, ref this.Hauptdiagramm1);
                 }
 
-                System.Windows.Forms.Application.DoEvents();
+                Application.DoEvents();
 
                 //Bestwertspeicher und Searchhistorie aktualisieren
                 //-------------------------------------------------
@@ -239,7 +240,7 @@ namespace modelEAU.DDS
 
                     //TODO: Evaluierungsfehler verarbeiten
 
-                    System.Windows.Forms.Application.DoEvents();
+                    Application.DoEvents();
 
                     //Lösung im TeeChart einzeichnen
                     //------------------------------
@@ -254,7 +255,7 @@ namespace modelEAU.DDS
                     this.Testproblem1.PaintSolution(ind, 0, ref this.Hauptdiagramm1);
                 }
 
-                System.Windows.Forms.Application.DoEvents();
+                Application.DoEvents();
 
                 DDS.update_Fbest(ind.PrimObjectives[0]);
 

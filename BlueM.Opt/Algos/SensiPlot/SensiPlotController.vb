@@ -89,8 +89,9 @@ Public Class SensiPlotController
             '3D-Punkte
             serie3D = Me.myHauptDiagramm.getSeries3DPoint("Sensiplot", "Orange")
             'Diagramm drehen (rechter Mausbutton)
-            Dim rotate1 As New Steema.TeeChart.Tools.Rotate
-            rotate1.Button = System.Windows.Forms.MouseButtons.Right
+            Dim rotate1 As New Steema.TeeChart.Tools.Rotate With {
+                .Button = System.Windows.Forms.MouseButtons.Right
+            }
             Me.myHauptDiagramm.Tools.Add(rotate1)
             'MarksTips
             Me.myHauptDiagramm.add_MarksTips(serie3D, Steema.TeeChart.Styles.MarksStyles.Label)
@@ -98,25 +99,26 @@ Public Class SensiPlotController
             If NumParams = 2 Then
                 'Add a 2D surface
                 'TODO: make irregular triangle TriSurface for LatinHypercube, but always requires at least 4 points
-                surface = New Steema.TeeChart.Styles.Surface(Me.myHauptDiagramm.Chart)
-                surface.IrregularGrid = True
-                surface.NumXValues = NumSteps
-                surface.NumZValues = NumSteps
-                surface.UseColorRange = False
-                surface.UsePalette = True
-                surface.PaletteStyle = Steema.TeeChart.Styles.PaletteStyles.Rainbow
+                surface = New Steema.TeeChart.Styles.Surface(Me.myHauptDiagramm.Chart) With {
+                    .IrregularGrid = True,
+                    .NumXValues = NumSteps,
+                    .NumZValues = NumSteps,
+                    .UseColorRange = False,
+                    .UsePalette = True,
+                    .PaletteStyle = Steema.TeeChart.Styles.PaletteStyles.Rainbow
+                }
                 surface.Brush.Solid = True
                 surface.Brush.Transparency = 70
                 surface.Pen.Visible = False
                 surface.Title = "SensiPlot"
-                surface.Cursor.CursorType = Steema.TeeChart.Drawing.CursorType.Hand
+                surface.Cursor = Steema.TeeChart.Drawing.Cursors.Hand
             End If
         End If
 
         'sample optparameters
         Dim parameterCombinations As New List(Of Double())
         Dim sampler As New ParameterSampler()
-        parameterCombinations = sampler.Sample(NumParams, NumSteps, Me.mySettings.SensiPlot.Selected_Mode)
+        parameterCombinations = ParameterSampler.Sample(NumParams, NumSteps, Me.mySettings.SensiPlot.Selected_Mode)
 
         'Progress initialisieren
         Call Me.myProgress.Initialize(0, 0, 0, parameterCombinations.Count)
@@ -235,7 +237,7 @@ Public Class SensiPlotController
 
             End If
 
-            System.Windows.Forms.Application.DoEvents()
+            Application.DoEvents()
 
         Next
 

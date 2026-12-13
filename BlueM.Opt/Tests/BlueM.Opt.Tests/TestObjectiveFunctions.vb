@@ -19,13 +19,17 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
 Imports BlueM.Opt.Common
 Imports BlueM.Wave
 
+'suppress warning CA1861: Avoid constant arrays as arguments
+#Disable Warning CA1861
+
 <TestClass>
 Public Class TestObjectiveFunctions
 
-    Private Function CreateTimeSeries(values As Double(), Optional title As String = "Test") As TimeSeries
-        Dim ts As New TimeSeries()
-        ts.Title = title
-        ts.Interpretation = TimeSeries.InterpretationEnum.BlockRight
+    Private Shared Function CreateTimeSeries(values As Double(), Optional title As String = "Test") As TimeSeries
+        Dim ts As New TimeSeries With {
+            .Title = title,
+            .Interpretation = TimeSeries.InterpretationEnum.BlockRight
+        }
         Dim startdate As New DateTime(2020, 1, 1)
         For i = 0 To values.Length - 1
             ts.AddNode(startdate.AddDays(i), values(i))
@@ -108,14 +112,17 @@ Public Class TestObjectiveFunctions
     <TestMethod>
     Public Sub CompareSeries_APFB_ReturnsAnnualPeakFlowBias()
         'create timeseries with two years of monthly data
-        Dim sim As New TimeSeries("sim")
-        sim.Interpretation = TimeSeries.InterpretationEnum.BlockRight
+        Dim sim As New TimeSeries("sim") With {
+            .Interpretation = TimeSeries.InterpretationEnum.BlockRight
+        }
         For i As Integer = 1 To 12
             sim.AddNode(New DateTime(2020, i, 1), i)
             sim.AddNode(New DateTime(2021, i, 1), i * 2)
         Next
-        Dim ref As New TimeSeries("ref")
-        ref.Interpretation = TimeSeries.InterpretationEnum.BlockRight
+
+        Dim ref As New TimeSeries("ref") With {
+            .Interpretation = TimeSeries.InterpretationEnum.BlockRight
+        }
         For i As Integer = 1 To 12
             ref.AddNode(New DateTime(2020, i, 1), i * 1.1)
             ref.AddNode(New DateTime(2021, i, 1), i * 0.9 * 2)
@@ -188,3 +195,5 @@ Public Class TestObjectiveFunctions
     End Sub
 
 End Class
+
+#Enable Warning CA1861

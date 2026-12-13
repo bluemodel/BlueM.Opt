@@ -24,7 +24,7 @@ Partial Public Class SolutionDialog
     Inherits System.Windows.Forms.Form
 
     'Das Problem
-    Private mProblem As Problem
+    Private ReadOnly mProblem As Problem
 
     'Properties
     '**********

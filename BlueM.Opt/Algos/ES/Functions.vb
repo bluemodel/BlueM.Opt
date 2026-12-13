@@ -22,15 +22,15 @@ Imports BlueM.Opt.Common
 ''' </summary>
 Public Class Functions
 
-    Dim mProblem As Problem
-    Dim NNachf As Integer
-    Dim NEltern As Integer
-    Dim isSekPopBegrenzung As Boolean
-    Dim NMaxMemberSekPop As Integer
-    Dim NInteract As Integer
-    Dim isInteract As Boolean
-    Dim iAktGen As Integer
-    Dim iAktPop As Integer
+    Private ReadOnly mProblem As Problem
+    Private ReadOnly NNachf As Integer
+    Private ReadOnly NEltern As Integer
+    Private ReadOnly isSekPopBegrenzung As Boolean
+    Private ReadOnly NMaxMemberSekPop As Integer
+    Private ReadOnly NInteract As Integer
+    Private ReadOnly isInteract As Boolean
+    Private ReadOnly iAktGen As Integer
+    Private ReadOnly iAktPop As Integer
 
     ''' <summary>
     ''' Die Statische Variablen werden im Konstruktor übergeben
@@ -256,7 +256,7 @@ Public Class Functions
     ''' <param name="inds">zu sortierendes Array von Individuen</param>
     ''' <returns>Anzahl dominanter Individuen (Front)</returns>
     ''' <remarks></remarks>
-    Private Function Pareto_Non_Dominated_Count_and_Sort(ByRef inds() As Individuum) As Integer
+    Private Shared Function Pareto_Non_Dominated_Count_and_Sort(ByRef inds() As Individuum) As Integer
 
         Dim NFrontMembers As Integer
 
@@ -268,7 +268,7 @@ Public Class Functions
         'Nicht-dominierte Individuen zählen
         NFrontMembers = 0
         For Each ind As Individuum In inds
-            If ind.Dominated = False
+            If ind.Dominated = False Then
                 NFrontMembers += 1
             Else
                 Exit For
@@ -310,7 +310,7 @@ Public Class Functions
     ''' <summary>
     ''' COUNT_FRONT_MEMBERS
     ''' </summary>
-    Private Function Pareto_Count_Front_Members(ByVal aktuell_Front As Integer, ByVal _Individ() As Individuum) As Integer
+    Private Shared Function Pareto_Count_Front_Members(ByVal aktuell_Front As Integer, ByVal _Individ() As Individuum) As Integer
 
         Dim i As Integer
         Pareto_Count_Front_Members = 0
@@ -333,8 +333,6 @@ Public Class Functions
         Dim k As Integer
         Dim swap As Individuum
         Dim fmin, fmax As Double
-
-        swap = _Individ(0).Create("swap", 0)
 
         For k = 0 To Me.mProblem.NumPrimObjective - 1
             For i = StartIndex To EndIndex
@@ -382,8 +380,6 @@ Public Class Functions
         Dim fmin, fmax As Double
         Dim StartIndex As Integer
         Dim EndIndex As Integer
-
-        swap = _Individ(0).Create("Swap", 0)
 
         StartIndex = 0
         EndIndex = _Individ.GetUpperBound(0)

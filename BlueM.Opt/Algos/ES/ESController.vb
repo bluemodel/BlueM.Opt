@@ -357,11 +357,11 @@ Public Class ESController
                     Me.myProgress.iNachf = 0
                     Me.myProgress.iGen = PES1.PES_iAkt.iAktGen + 1
 
-                    System.Windows.Forms.Application.DoEvents()
+                    Application.DoEvents()
 
                 Next 'Ende alle Generationen
                 'xxxxxxxxxxxxxxxxxxxxxxxxxxx
-                System.Windows.Forms.Application.DoEvents()
+                Application.DoEvents()
 
                 'POPULATIONS SELEKTIONSPROZESS  Schritt 1
                 '########################################
@@ -434,7 +434,7 @@ Public Class ESController
         'Verlauf aktualisieren (don't use iNachf as they are not always processed in order)
         Me.myProgress.NextNachf()
 
-        System.Windows.Forms.Application.DoEvents()
+        Application.DoEvents()
 
     End Sub
 
@@ -527,7 +527,7 @@ Public Class ESController
     ''' </summary>
     ''' <param name="durchlauf">Durchlaufnummer (für X-Achse)</param>
     ''' <param name="ind">Individuum, dessen Schrittweite(n) gezeichnet werden sollen</param>
-    Private Sub Zeichne_Dn(ByVal durchlauf As Integer, ByVal ind As Individuum)
+    Private Sub Zeichne_Dn(ByVal durchlauf As Integer, ByVal ind As Individuum_PES)
 
         Dim i As Integer
 

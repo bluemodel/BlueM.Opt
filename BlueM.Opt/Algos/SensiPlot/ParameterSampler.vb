@@ -29,7 +29,7 @@ Public Class ParameterSampler
     ''' <param name="NumSteps">number of steps</param>
     ''' <param name="method">sampling method</param>
     ''' <returns>list of parameter combinations</returns>
-    Public Function Sample(NumParams As Integer, NumSteps As Integer, method As Settings_Sensiplot.SensiType) As List(Of Double())
+    Public Shared Function Sample(NumParams As Integer, NumSteps As Integer, method As Settings_Sensiplot.SensiType) As List(Of Double())
 
         Dim random As New Random()
         Dim parameterCombinations As New List(Of Double())
@@ -90,8 +90,7 @@ Public Class ParameterSampler
 
                 'store parameter combinations
                 For i = 0 To NumSteps - 1
-                    Dim parameterCombination(NumParams - 1) As Double
-                    parameterCombination = lhsMatrix(i)
+                    Dim parameterCombination() As Double = lhsMatrix(i)
                     parameterCombinations.Add(parameterCombination)
                 Next
 

@@ -143,7 +143,7 @@ Public Class Hauptdiagramm
     Public Sub ZeichneIndividuum(ByVal ind As Individuum, ByVal runde As Integer, ByVal pop As Integer, ByVal gen As Integer, ByVal nachf As Integer,
                                ByVal Farbe As Color, Optional ByVal ColEach As Boolean = False)
 
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Points
 
         'Ungültige Individuen immer Grau anzeigen!
         If Not ind.Is_Feasible Then
@@ -198,7 +198,7 @@ Public Class Hauptdiagramm
     Public Sub ZeichneStartWert(ByVal ind As Individuum)
 
         Dim farbe As String
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Points
 
         'Ungültige Individuen immer Grau anzeigen!
         If Not ind.Is_Feasible Then
@@ -238,7 +238,7 @@ Public Class Hauptdiagramm
     Public Sub ZeichneSekPopulation(ByVal pop() As Individuum)
 
         Dim i As Integer
-        Dim serie, serie_inv As Steema.TeeChart.Styles.Series
+        Dim serie, serie_inv As Steema.TeeChart.Styles.Points
         Dim serie3D, serie3D_inv As Steema.TeeChart.Styles.Points3D
         Dim values(,) As Double
 
@@ -284,7 +284,7 @@ Public Class Hauptdiagramm
     ''' </summary>
     Public Sub LöscheLetzteGeneration(ByVal pop As Integer)
 
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Points
 
         If Me.mProblem.NumPrimObjective = 1 Then
             'SingleObjective
@@ -378,7 +378,7 @@ Public Class Hauptdiagramm
 
         If Not Me.is3D Then
             '2D diagram
-            Dim serie As Steema.TeeChart.Styles.Series
+            Dim serie As Steema.TeeChart.Styles.Points
             serie = Me.getSeriesPoint("Selected solutions", "Red", Steema.TeeChart.Styles.PointerStyles.Circle, 3)
             serie.Marks.Visible = True
             serie.Marks.Style = Steema.TeeChart.Styles.MarksStyles.Label
