@@ -20,6 +20,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
+// disable warnings for missing XML comments
+#pragma warning disable CS1591
+
 namespace modelEAU.DDS
 {
     /// <summary>
@@ -446,3 +449,5 @@ namespace modelEAU.DDS
         #endregion
     }
 }
+
+#pragma warning restore CS1591
