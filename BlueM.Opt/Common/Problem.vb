@@ -991,13 +991,9 @@ Public Class Problem
     ''' <remarks>Das Individuum erhält die ID 1</remarks>
     Public Function getIndividuumStart() As Individuum
 
-        Dim startind As Individuum
-
-        Dim i As Integer
-
-        startind = New Individuum_PES("start", 1)
+        Dim startind As New Individuum_PES("start", 1)
         'Startwerte der OptParameter setzen
-        For i = 0 To Me.NumOptParams - 1
+        For i As Integer = 0 To Me.NumOptParams - 1
             startind.OptParameter(i).RWert = Me.List_OptParameter(i).StartWert
         Next
 

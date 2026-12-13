@@ -527,7 +527,7 @@ Public Class ESController
     ''' </summary>
     ''' <param name="durchlauf">Durchlaufnummer (für X-Achse)</param>
     ''' <param name="ind">Individuum, dessen Schrittweite(n) gezeichnet werden sollen</param>
-    Private Sub Zeichne_Dn(ByVal durchlauf As Integer, ByVal ind As Individuum)
+    Private Sub Zeichne_Dn(ByVal durchlauf As Integer, ByVal ind As Individuum_PES)
 
         Dim i As Integer
 

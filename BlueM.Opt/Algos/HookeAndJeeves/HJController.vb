@@ -100,7 +100,7 @@ Public Class HJController
         Dim Tastschritte_gesamt As Long
         Dim Extrapolationsschritte As Long
         Dim Rueckschritte As Long
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Points
 
         Dim HookJeeves As New HookeAndJeeves(Me.myProblem.NumOptParams, Me.mySettings.HookeJeeves.DnStart, Me.mySettings.HookeJeeves.DnFinish)
 

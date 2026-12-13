@@ -71,7 +71,7 @@ Public Class Sinus
         Dim array_y() As Double
         Dim i As Integer
         Dim Unterteilung_X As Double
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Line
         Dim achsen As Collection
         Dim achse As BlueM.Opt.Diagramm.Diagramm.Achse
 

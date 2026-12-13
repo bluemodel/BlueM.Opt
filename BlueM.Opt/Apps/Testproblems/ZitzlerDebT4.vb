@@ -66,7 +66,7 @@ Public Class ZitzlerDebT4
 
         Dim i, j As Integer
         Dim title As String
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Line
         Dim achsen As Collection
         Dim xachse, yachse As BlueM.Opt.Diagramm.Diagramm.Achse
 

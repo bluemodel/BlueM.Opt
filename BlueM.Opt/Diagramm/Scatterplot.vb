@@ -145,7 +145,7 @@ Partial Public Class Scatterplot
         Dim min() As Double
         Dim max() As Double
         Dim ind As Individuum
-        Dim serie, serie_inv As Steema.TeeChart.Styles.Series
+        Dim serie, serie_inv As Steema.TeeChart.Styles.Points
         Dim shape1 As Steema.TeeChart.Styles.Shape
 
         'Min und Max für Achsen bestimmen
@@ -484,7 +484,7 @@ Partial Public Class Scatterplot
         Dim xAchse, yAchse As String
         Dim min() As Double
         Dim max() As Double
-        Dim serie, serie_inv As Steema.TeeChart.Styles.Series
+        Dim serie, serie_inv As Steema.TeeChart.Styles.Points
 
         'Min und Max für Achsen bestimmen
         '--------------------------------
@@ -798,7 +798,7 @@ Partial Public Class Scatterplot
     ''' <remarks>wird von Form1.selectSolution() aufgerufen</remarks>
     Public Sub showSelectedSolution(ByVal ind As Individuum)
 
-        Dim serie As Steema.TeeChart.Styles.Series
+        Dim serie As Steema.TeeChart.Styles.Points
         Dim i, j As Integer
 
         'Lösung in alle Diagramme eintragen

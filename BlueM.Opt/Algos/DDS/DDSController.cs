@@ -100,7 +100,7 @@ namespace modelEAU.DDS
             BlueM.Opt.Common.Individuum ind;
             modelEAU.DDS.DDS DDS;
             bool SIM_Eval_is_OK;
-            Steema.TeeChart.Styles.Series serie;
+            Steema.TeeChart.Styles.Points serie;
 
             //++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
             //Initialize
