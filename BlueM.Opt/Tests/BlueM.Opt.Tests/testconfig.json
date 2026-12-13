@@ -1,6 +1,6 @@
 {
   "platformOptions": {
-    "resultDirectory": "TestResults"
+    "resultDirectory": "BlueM.Opt\\Tests\\BlueM.Opt.Tests\\TestResults"
   },
   "commandLineOptions": {
     "report-trx": true,
