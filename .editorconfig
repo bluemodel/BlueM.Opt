@@ -7,3 +7,5 @@ trim_trailing_whitespace = true
 
 # IDE1006: Naming Styles
 dotnet_diagnostic.IDE1006.severity = none
+# IDE0002: Simplify member access
+dotnet_diagnostic.IDE0002.severity = none
