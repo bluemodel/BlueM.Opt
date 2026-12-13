@@ -49,7 +49,6 @@ Partial Public Class SolutionDialog
     Public Event SelectedSolutionsCleared()
     Public Event SelectedSolutionsIDRequested(id As Integer)
 
-
     ''' <summary>
     ''' Konstruktor
     ''' </summary>

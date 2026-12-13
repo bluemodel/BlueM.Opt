@@ -25,8 +25,6 @@ Imports BlueM.Opt.Common
 Public Class Talsim
     Inherits Sim
 
-#Region "Eigenschaften"
-
     Private ReadOnly exe_path As String
 
     ''' <summary>
@@ -37,10 +35,6 @@ Public Class Talsim
     '**** Multithreading ****
     Dim MyTalsimThreads() As TalsimThread
     Dim MyThreads() As Thread
-
-#End Region 'Eigenschaften
-
-#Region "Properties"
 
     ''' <summary>
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
@@ -71,10 +65,6 @@ Public Class Talsim
             Return True
         End Get
     End Property
-
-#End Region 'Properties
-
-#Region "Methoden"
 
     'Methoden
     '########
@@ -153,8 +143,6 @@ Public Class Talsim
 
     End Sub
 
-#Region "Eingabedateien lesen"
-
     'Simulationsparameter einlesen
     '*****************************
     Protected Overrides Sub Read_SimParameter()
@@ -223,10 +211,6 @@ Public Class Talsim
         Me.SimDT = New TimeSpan(0, settings("TIMESTEP_MIN"), 0)
 
     End Sub
-
-#End Region 'Eingabedateien lesen
-
-#Region "Evaluierung"
 
     ''' <summary>
     ''' Gibt zurück ob ein beliebiger Thread beendet ist und gibt die ID diesen freien Threads zurück
@@ -456,9 +440,5 @@ Public Class Talsim
         Next
 
     End Sub
-
-#End Region 'Evaluierung
-
-#End Region 'Methoden
 
 End Class

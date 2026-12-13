@@ -136,9 +136,6 @@ Public Class Hauptdiagramm
 
     End Sub
 
-
-#Region "Zeichenfunktionen"
-
     'Lösung zeichnen
     '***************
     Public Sub ZeichneIndividuum(ByVal ind As Individuum, ByVal runde As Integer, ByVal pop As Integer, ByVal gen As Integer, ByVal nachf As Integer,
@@ -366,10 +363,6 @@ Public Class Hauptdiagramm
 
     End Sub
 
-#End Region 'Zeichenfunktionen
-
-#Region "Lösungsauswahl"
-
     ''' <summary>
     ''' Draw a selected solution in the diagram
     ''' </summary>
@@ -448,8 +441,5 @@ Public Class Hauptdiagramm
         Call Me.Refresh()
 
     End Sub
-
-
-#End Region
 
 End Class

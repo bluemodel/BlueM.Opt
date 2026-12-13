@@ -233,8 +233,6 @@ Public Class Problem
         End Get
     End Property
 
-#Region "Methoden"
-
     ''' <summary>
     ''' Konstruktor
     ''' </summary>
@@ -279,7 +277,6 @@ Public Class Problem
         Call Me.Validate_OPT_fits_to_MOD()
         'Prüfen der Anfangswerte
         Call Me.Validate_Startvalues()
-
 
     End Sub
 
@@ -856,7 +853,6 @@ Public Class Problem
 
     End Sub
 
-
     ''' <summary>
     ''' Prüft ob Optparameter und Modellparameter zusammenpassen
     ''' </summary>
@@ -1008,7 +1004,5 @@ Public Class Problem
         Return startind
 
     End Function
-
-#End Region 'Methoden
 
 End Class

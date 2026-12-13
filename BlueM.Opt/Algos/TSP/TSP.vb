@@ -629,7 +629,6 @@ Public Class TSP
 
     End Sub
 
-
     '******************************************* Hilfsfunktionen *******************************************
 
     'Hilfsfunktion: Validierung der Paths

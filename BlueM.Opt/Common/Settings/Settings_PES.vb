@@ -19,8 +19,6 @@ Imports System.Xml.Serialization
 
 Public Class Settings_PES
 
-#Region "Eigenschaften"
-
     Private _OptModus As EVO_MODE
     Private _Strategie As EVO_STRATEGY
     Private _Startparameter As EVO_STARTPARAMETERS
@@ -31,10 +29,6 @@ Public Class Settings_PES
     Private _Mutationsoperator As PES_MUTATIONSOP
     Private _N_RekombXY As Integer
     Private _Is_DiversityTournament As Boolean
-
-#End Region 'Eigenschaften
-
-#Region "Properties"
 
     ''' <summary>
     ''' Single- oder Multi-Objective
@@ -169,8 +163,6 @@ Public Class Settings_PES
             _Is_DiversityTournament = value
         End Set
     End Property
-
-#End Region 'Properties
 
     'Unterklassen
     '************
@@ -390,9 +382,6 @@ Public Class Settings_PES
         End Property
     End Class
 
-
-#Region "Methoden"
-
     'Standardwerte setzen
     '********************
     Public Sub setStandard(ByVal modus As EVO_MODE)
@@ -430,7 +419,6 @@ Public Class Settings_PES
                 Me.Pop.PopStrategie = EVO_STRATEGY.Plus_Strategy
                 Me.Pop.PopPenalty = EVO_POP_PENALTY.Average
 
-
             Case EVO_MODE.Multi_Objective
 
                 Me.OptModus = EVO_MODE.Multi_Objective
@@ -467,10 +455,6 @@ Public Class Settings_PES
         Me.SekPop = New Settings_SekPop()
         Me.Pop = New Settings_Pop()
     End Sub
-
-#End Region
-
-#Region "FormBindingProperties"
 
     Public ReadOnly Property StrategieEnabled() As Boolean
         Get
@@ -525,7 +509,5 @@ Public Class Settings_PES
             End Select
         End Get
     End Property
-
-#End Region 'FormBindingProperties
 
 End Class

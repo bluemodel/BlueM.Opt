@@ -43,8 +43,6 @@ Public Class HJController
 
     Private stopped As Boolean
 
-#Region "Methoden"
-
     ''' <summary>
     ''' Initialisiert den HJ-Controller und übergibt alle erforderlichen Objekte
     ''' </summary>
@@ -330,7 +328,5 @@ Public Class HJController
     Public Sub Stoppen() Implements IController.Stoppen
         Me.stopped = True
     End Sub
-
-#End Region 'Methoden
 
 End Class

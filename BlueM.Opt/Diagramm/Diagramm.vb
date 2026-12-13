@@ -25,8 +25,6 @@ Imports BlueM.Opt.Common
 Public Class Diagramm
     Inherits Steema.TeeChart.TChart
 
-#Region "Eigenschaften"
-
     Public Structure Achse
         Public Title As String
         Public Automatic As Boolean
@@ -34,10 +32,6 @@ Public Class Diagramm
         Public Maximum As Double
         Public Increment As Double
     End Structure
-
-#End Region
-
-#Region "Diagrammfunktionen"
 
     ''' <summary>
     ''' Constructor overload which adds some default chart settings
@@ -67,10 +61,6 @@ Public Class Diagramm
             MsgBox("Fehler in TeeChart!" & Constants.eol & ex.Message, MsgBoxStyle.Critical)
         End Try
     End Sub
-
-#End Region 'Diagrammfunktionen
-
-#Region "Serienverwaltung"
 
     'Serien-Initialisierung (Punkt)
     'gibt die Serie zurück
@@ -222,10 +212,6 @@ Public Class Diagramm
 
     End Sub
 
-#End Region 'Serienverwaltung
-
-#Region "Misc"
-
     ''' <summary>
     ''' Erzeugt von einer übergebenen Farbe eine etwas dunklere Farbe
     ''' </summary>
@@ -241,7 +227,5 @@ Public Class Diagramm
         Return newColor
 
     End Function
-
-#End Region 'Misc
 
 End Class

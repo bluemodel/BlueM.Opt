@@ -87,8 +87,6 @@ Public Class OptResult
 
     End Sub
 
-#Region "Ergebnisspeicher"
-
     'Eine Lösung auswählen
     '*********************
     Public Function selectSolution(ByVal ID As Integer) As Boolean
@@ -284,10 +282,6 @@ Public Class OptResult
         Return bestInd
 
     End Function
-
-#End Region 'Ergebnisspeicher
-
-#Region "Ergebnisdatenbank"
 
     'Methoden für die Ergebnisdatenbank
     '##################################
@@ -706,7 +700,5 @@ Public Class OptResult
         Next
 
     End Sub
-
-#End Region 'Ergebnisdatenbank
 
 End Class

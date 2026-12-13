@@ -53,7 +53,6 @@ Public Class Schwefel24
             }
         Next
 
-
         Call MyBase.FillProblemDefinition()
 
     End Sub

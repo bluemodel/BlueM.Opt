@@ -26,8 +26,6 @@ Imports BlueM.DllAdapter
 Public Class BlueMSim
     Inherits Sim
 
-#Region "Eigenschaften"
-
     'Eigenschaften
     '#############
 
@@ -43,10 +41,6 @@ Public Class BlueMSim
     '**** Multithreading ****
     Dim MyBlueMThreads() As BlueMSimThread
     Dim MyThreads() As Thread
-
-#End Region 'Eigenschaften
-
-#Region "Properties"
 
     ''' <summary>
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
@@ -76,10 +70,6 @@ Public Class BlueMSim
             Return True
         End Get
     End Property
-
-#End Region 'Properties
-
-#Region "Methoden"
 
     'Methoden
     '########
@@ -155,8 +145,6 @@ Public Class BlueMSim
 
     End Sub
 
-#Region "Eingabedateien lesen"
-
     'Simulationsparameter einlesen
     '*****************************
     Protected Overrides Sub Read_SimParameter()
@@ -219,12 +207,7 @@ Public Class BlueMSim
             Throw New Exception("Das CSV Format für die .WEL Datei ist nicht eingeschaltet. Bitte in .ALL unter '... CSV-Format' einschalten.")
         End If
 
-
     End Sub
-
-#End Region 'Eingabedateien lesen
-
-#Region "Evaluierung"
 
     'Gibt zurück ob ein beliebiger Thread beendet ist und ibt die ID diesen freien Threads zurück
     '********************************************************************************************
@@ -392,10 +375,6 @@ Public Class BlueMSim
 
     End Sub
 
-#End Region 'Evaluierung
-
-#Region "Qualitätswertberechnung"
-
     'Qualitätswert aus PRB-Datei
     'TODO: PRB geht nicht (#153)
     '***********************
@@ -522,9 +501,5 @@ Public Class BlueMSim
         PRB = PRBtmp
 
     End Function
-
-#End Region 'Qualitätswertberechnung
-
-#End Region 'Methoden
 
 End Class

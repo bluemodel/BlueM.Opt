@@ -21,8 +21,6 @@
 ''' </summary>
 Public Class OptParameter
 
-#Region "Eigenschaften"
-
     'Metadaten
     Public Bezeichnung As String
     Public Einheit As String
@@ -50,10 +48,6 @@ Public Class OptParameter
 
     'Beziehung
     Public Beziehung As Constants.Relationship
-
-#End Region 'Eigenschaften
-
-#Region "Methoden"
 
     'Methoden
     '########
@@ -132,7 +126,5 @@ Public Class OptParameter
         Return Xn
 
     End Function
-
-#End Region 'Methoden
 
 End Class

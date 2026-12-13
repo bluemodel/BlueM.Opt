@@ -51,8 +51,6 @@ Public Class ESController
     Private Line_Dn() As Steema.TeeChart.Styles.Line
     Private Line_Hypervolume As Steema.TeeChart.Styles.Line
 
-#Region "Methoden"
-
     ''' <summary>
     ''' Initialisiert den ES-Controller und übergibt alle erforderlichen Objekte
     ''' </summary>
@@ -121,8 +119,6 @@ Public Class ESController
     Private Sub processIndividuum(ByRef ind As Individuum, ByVal iNachfahre As Integer) Handles Sim1.IndividuumEvaluated
         Call Me.processIndividuum_PES(ind, iNachfahre)
     End Sub
-
-#Region "PES"
 
     'Anwendung Evolutionsstrategie für Parameter Optimierung - hier Steuerung       
     '************************************************************************
@@ -441,10 +437,6 @@ Public Class ESController
 
     End Sub
 
-#End Region 'PES
-
-#Region "Ausgabe"
-
     ''' <summary>
     ''' Bereitet das Monitordiagramm vor
     ''' </summary>
@@ -573,9 +565,5 @@ Public Class ESController
         End If
 
     End Sub
-
-#End Region 'Ausgabe
-
-#End Region 'Methoden
 
 End Class

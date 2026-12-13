@@ -23,8 +23,6 @@ Imports BlueM.Opt.Common
 ''' </summary>
 Public MustInherit Class Sim
 
-#Region "Eigenschaften"
-
     'Eigenschaften
     '#############
 
@@ -88,10 +86,6 @@ Public MustInherit Class Sim
     Private _isPaused As Boolean
     Private _isStopped As Boolean
 
-#End Region 'Eigenschaften
-
-#Region "Events"
-
     ''' <summary>
     ''' Wird ausgelöst, wenn ein Individuum,
     ''' das in einem Array an die Evaluate() Methode übergeben wurde,
@@ -100,10 +94,6 @@ Public MustInherit Class Sim
     ''' <param name="ind">das evaluierte Individuum</param>
     ''' <param name="i_Nachf">0-basierte Nachfahren-Nummer</param>
     Public Event IndividuumEvaluated(ByRef ind As Individuum, ByVal i_Nachf As Integer)
-
-#End Region
-
-#Region "Properties"
 
     ''' <summary>
     ''' Gibt an, ob evaluierte Individuen abgespeichert werden sollen
@@ -141,13 +131,6 @@ Public MustInherit Class Sim
             Me._isStopped = value
         End Set
     End Property
-
-
-#End Region 'Properties
-
-#Region "Methoden"
-
-#Region "Initialisierung"
 
     ''' <summary>
     ''' Konstruktor
@@ -256,10 +239,6 @@ Public MustInherit Class Sim
             Me.OptResult = New BlueM.Opt.OptResult.OptResult(Me.Datensatz, Me.mProblem, True, starttime)
         End If
     End Sub
-
-#End Region 'Initialisierung
-
-#Region "Evaluierung"
 
     ''' <summary>
     ''' Evaluiert ein einzelnes Individuum. 
@@ -673,10 +652,6 @@ Public MustInherit Class Sim
     '----------------------------
     Protected MustOverride Sub SIM_Ergebnis_Lesen()
 
-#End Region 'Evaluierung
-
-#Region "Constraintberechnung"
-
     'Constraint berechnen (Constraint < 0 ist Grenzverletzung)
     '*********************************************************
     Private Function CalculateConstraint(ByVal constr As Constraintfunction) As Double
@@ -754,10 +729,6 @@ Public MustInherit Class Sim
         Return CalculateConstraint
 
     End Function
-
-#End Region 'Constraintberechnung
-
-#Region "Multithreading"
 
     ''' <summary>
     ''' Number of threads to use for simulation
@@ -910,9 +881,5 @@ Public MustInherit Class Sim
         Return dir
 
     End Function
-
-#End Region  'Multithreading
-
-#End Region 'Methoden
 
 End Class

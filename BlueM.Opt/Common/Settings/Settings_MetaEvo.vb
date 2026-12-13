@@ -46,8 +46,6 @@ Public Class Settings_MetaEvo
     <XmlIgnore()> _
     Public AlgoMode As String
 
-#Region "Properties"
-
     ''' <summary>
     ''' Was stellt dieser PC da: Single PC, Network Server, Network Client
     ''' </summary>
@@ -120,8 +118,6 @@ Public Class Settings_MetaEvo
         End Set
     End Property
 
-#Region "MySQL"
-
     Public Property MySQL_Host() As String
         Get
             Return _MySQL_Host
@@ -157,10 +153,6 @@ Public Class Settings_MetaEvo
             _MySQL_Password = value
         End Set
     End Property
-
-#End Region 'MySQL
-
-#Region "BindingProperties"
 
     Public ReadOnly Property OpModeEnabled As Boolean
         Get
@@ -198,10 +190,6 @@ Public Class Settings_MetaEvo
             Return True
         End Get
     End Property
-
-#End Region
-
-#End Region 'Properties
 
     'Standardwerte setzen
     '********************

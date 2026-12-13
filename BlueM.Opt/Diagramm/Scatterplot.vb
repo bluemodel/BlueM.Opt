@@ -93,7 +93,6 @@ Partial Public Class Scatterplot
                 End If
             End If
 
-
             Application.DoEvents()
 
             'Anzeigen
@@ -373,7 +372,6 @@ Partial Public Class Scatterplot
                         ind = Me.OptResult.getSolution(1)
                         serie.Add(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, ind.Objectives(Me.selectedIndices(j)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).Direction, ind.ID.ToString())
                     End If
-
 
                     'Vergleichsergebnis anzeigen
                     '===========================

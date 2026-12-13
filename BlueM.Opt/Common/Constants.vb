@@ -90,7 +90,6 @@ Public Module Constants
         Schwefel = 2
     End Enum
 
-
     'Option zur Erzeugung der Pop-Eltern
     Public Enum EVO_POP_ELTERN As Integer
         Recombination = 1                       'Rekombination aus den PopEltern

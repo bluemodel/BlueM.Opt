@@ -23,8 +23,6 @@ Imports BlueM.Opt.Common
 Partial Public Class Form1
     Inherits System.Windows.Forms.Form
 
-#Region "Eigenschaften"
-
     Private IsInitializing As Boolean  'Gibt an, ob das Formular bereits fertig geladen wurde(beim Laden werden sämtliche Events ausgelöst)
 
     'Anwendung
@@ -95,12 +93,6 @@ Partial Public Class Form1
     'Diagramme
     Private WithEvents Hauptdiagramm1 As BlueM.Opt.Diagramm.Hauptdiagramm
     Private WithEvents Monitor1 As BlueM.Opt.Diagramm.Monitor
-
-#End Region 'Eigenschaften
-
-#Region "Methoden"
-
-#Region "UI"
 
     'Form1 laden
     '***********
@@ -313,10 +305,6 @@ Partial Public Class Form1
 
     End Sub
 
-#End Region 'UI
-
-#Region "Settings-IO"
-
     'Laden der Settings aus einer XML-Datei
     '**************************************
     Public Sub loadSettings(ByVal filename As String)
@@ -338,10 +326,6 @@ Partial Public Class Form1
         End If
 
     End Sub
-
-#End Region 'Settings-IO
-
-#Region "Initialisierung der Anwendungen"
 
     'Die Anwendung wurde ausgewählt und wird jetzt initialisiert
     'XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
@@ -411,20 +395,17 @@ Partial Public Class Form1
                     'Objekt der Klasse BlueM initialisieren
                     Sim1 = New BlueM.Opt.Apps.BlueMSim()
 
-
                 Case ANW_TALSIM 'Anwendung TALSIM
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
                     'Objekt der Klasse Talsim initialisieren
                     Sim1 = New BlueM.Opt.Apps.Talsim()
 
-
                 Case ANW_TALSIM5 'Anwendung TALSIM5
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
                     'Objekt der Klasse Talsim5 initialisieren
                     Sim1 = New BlueM.Opt.Apps.Talsim5()
-
 
                 Case ANW_TESTPROBLEMS 'Anwendung Testprobleme
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -434,7 +415,6 @@ Partial Public Class Form1
                     Call Me.ComboBox_Methode.Items.Clear()
                     Call Me.ComboBox_Methode.Items.AddRange(New String() {"", METH_PES, METH_METAEVO, METH_HOOKEJEEVES, METH_DDS})
                     Me.IsInitializing = False
-
 
                 Case ANW_TSP 'Anwendung Traveling Salesman Problem (TSP)
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -530,7 +510,6 @@ Partial Public Class Form1
 
         End Select
 
-
     End Sub
 
     'Combo_Datensatz auffüllen
@@ -575,7 +554,6 @@ Partial Public Class Form1
                 Catch ex As Exception
                     'TODO: log My.Settings.MRUSimDatensaetze error
                 End Try
-
 
         End Select
 
@@ -762,7 +740,6 @@ Partial Public Class Form1
 
                     'TODO: Progress initialisieren
 
-
                 Case METH_PES
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -773,7 +750,6 @@ Partial Public Class Form1
                     Me.ToolStripMenuItem_ErgebnisDBLoad.Enabled = True
 
                     'TODO: Progress mit Standardwerten initialisieren
-
 
                 Case METH_HOOKEJEEVES
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -791,7 +767,6 @@ Partial Public Class Form1
 
                     'TODO: Progress mit Standardwerten initialisieren
 
-
                 Case METH_DDS
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -808,7 +783,6 @@ Partial Public Class Form1
 
                     'TODO: Progress mit Standardwerten initialisieren
 
-
                 Case METH_METAEVO
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
@@ -820,7 +794,6 @@ Partial Public Class Form1
 
                     'Progress mit Standardwerten initialisieren
                     Call Me.mProgress.Initialize(1, 1, mSettings.MetaEvo.NumberGenerations, mSettings.MetaEvo.PopulationSize)
-
 
                 Case METH_TSP
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -887,13 +860,11 @@ Partial Public Class Form1
                 'Problem an Sim-Objekt übergeben
                 Call Me.Sim1.setProblem(Me.mProblem)
 
-
             Case ANW_TESTPROBLEMS
 
                 'Bei Testproblemen definieren diese das Problem selbst
                 '-----------------------------------------------------
                 Call Testproblem1.DefineProblem(Me.mProblem)
-
 
             Case ANW_TSP
 
@@ -927,10 +898,6 @@ Partial Public Class Form1
         End If
 
     End Sub
-
-#End Region 'Initialisierung der Anwendungen
-
-#Region "Ablaufkontrolle"
 
     Private Sub Button_Start_Click(ByVal eventSender As System.Object, ByVal eventArgs As System.EventArgs) Handles Button_Start.Click
 
@@ -1158,10 +1125,6 @@ Partial Public Class Form1
 
     End Function
 
-#End Region 'Ablaufkontrolle
-
-#Region "Diagrammfunktionen"
-
     'Diagrammfunktionen
     '###################
 
@@ -1302,7 +1265,6 @@ Partial Public Class Form1
 
                         'Diagramm initialisieren
                         Call Me.Hauptdiagramm1.DiagInitialise(Anwendung, Achsen, Me.mProblem)
-
 
                     Case Else 'PES, HOOK & JEEVES, DDS
                         'XXXXXXXXXXXXXXXXXXXXX
@@ -1450,8 +1412,6 @@ Partial Public Class Form1
 
     End Sub
 
-#Region "Lösungsauswahl"
-
     ''' <summary>
     ''' Button to show selected Solutions clicked
     ''' </summary>
@@ -1468,7 +1428,6 @@ Partial Public Class Form1
         Call Me.solutionDialog.Show()
         Call Me.solutionDialog.BringToFront()
     End Sub
-
 
     'Klick auf Serie in Diagramm
     '***************************
@@ -1751,12 +1710,6 @@ Partial Public Class Form1
         Cursor = Cursors.Default
 
     End Sub
-
-#End Region 'Lösungsauswahl
-
-#End Region 'Diagrammfunktionen
-
-#Region "Ergebnisdatenbank"
 
     'Ergebnis-Button hat selbst keine funktionalität -> nur DropDown
     '***************************************************************
@@ -2123,8 +2076,6 @@ Partial Public Class Form1
         End Try
     End Sub
 
-#End Region 'Ergebnisdatenbank
-
     ''' <summary>
     ''' Die Startwerte der Optparameter evaluieren
     ''' </summary>
@@ -2164,7 +2115,5 @@ Partial Public Class Form1
     Protected Overrides Sub Finalize()
         MyBase.Finalize()
     End Sub
-
-#End Region 'Methoden
 
 End Class

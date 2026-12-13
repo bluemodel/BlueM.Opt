@@ -498,7 +498,6 @@ Public Class PES
                     AktPara(v).Xn = Xe(v, R, PES_iAkt.iAktPop)
                 Next v
 
-
             Case PES_REPRODOP.XY_Discrete 'Multi-Rekombination nach X/Y-Schema, diskrete Vertauschung
                 'Realisierungsspeicher und Elternspeicher initialisieren
                 'Anzahl der benötigten Eltern (Y)
@@ -560,7 +559,6 @@ Public Class PES
                     'Selektion des Elter
                     AktPara(v).Xn = Xe(v, Realisierungsspeicher(R), PES_iAkt.iAktPop)
                 Next v
-
 
             Case PES_REPRODOP.XY_Average 'Multi-Rekombination nach X/Y-Schema, Mittelung der Gene
 
@@ -694,7 +692,6 @@ Public Class PES
                     'Selektion des Elter
                     AktPara(v).Xn = Xe(v, Realisierungsspeicher(R), PES_iAkt.iAktPop)
                 Next v
-
 
             Case PES_REPRODOP.Neighborhood 'Neighbourhood Rekombination
 
@@ -996,7 +993,6 @@ Public Class PES
                 Next v
 
         End Select
-
 
         'Mutierte Werte übernehmen
         '-------------------------
@@ -1301,7 +1297,6 @@ Public Class PES
     Public Sub EsEltern()
         Dim i, v As Integer
 
-
         If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             'Standard ES nach Rechenberg
             'xxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -1370,7 +1365,6 @@ Public Class PES
                 Call Neighbourhood_AbstandsArray()
                 Call Neighbourhood_Crowding_Distance()
             End If
-
 
         End If
 

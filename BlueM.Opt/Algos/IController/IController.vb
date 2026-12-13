@@ -61,5 +61,4 @@ Public Interface IController
     ''' </summary>
     Sub Stoppen()
 
-
 End Interface

@@ -44,10 +44,6 @@ Partial Public Class Monitor
         End Get
     End Property
 
-#Region "Methoden"
-
-#Region "Public Methoden"
-
     ''' <summary>
     ''' Konstruktor
     ''' </summary>
@@ -104,10 +100,6 @@ Partial Public Class Monitor
     Public Sub SelectTabLog()
         Me.TabControl1.SelectedTab = Me.TabPage_Log
     End Sub
-
-#End Region 'Public Methoden
-
-#Region "Private Methoden"
 
     ''' <summary>
     ''' Setzt das Monitordiagramm zurück
@@ -195,9 +187,5 @@ Partial Public Class Monitor
         RaiseEvent MonitorOpened()
 
     End Sub
-
-#End Region 'Private Methoden
-
-#End Region 'Methoden
 
 End Class

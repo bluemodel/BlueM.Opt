@@ -20,8 +20,6 @@
 ''' </summary>
 Public MustInherit Class Individuum
 
-#Region "Eigenschaften"
-
     ''' <summary>
     ''' Individuumsklassen
     ''' </summary>
@@ -46,10 +44,6 @@ Public MustInherit Class Individuum
     Protected mDominated As Boolean         'Kennzeichnung ob Dominiert
     Protected mFront As Integer             'Nummer der Pareto Front
     Protected mDistance As Double           'Für crowding distance
-
-#End Region 'Eigenschaften
-
-#Region "Properties"
 
     ''' <summary>
     ''' Eindeutige Nummer des Individuums
@@ -238,10 +232,6 @@ Public MustInherit Class Individuum
         End Get
     End Property
 
-#End Region 'Properties
-
-#Region "Methoden"
-
     'Methoden
     '########
 
@@ -378,8 +368,6 @@ Public MustInherit Class Individuum
     ''' </summary>
     ''' <returns>Das neue Individuum</returns>
     Public MustOverride Function Create(Optional ByVal type As String = "tmp", Optional ByVal id As Integer = 0) As Individuum
-
-#End Region 'Methoden
 
 End Class
 
