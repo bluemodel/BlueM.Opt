@@ -631,7 +631,7 @@ Public Class Problem
 
         Catch ex As Exception
 
-            Throw ex
+            Throw
 
         Finally
 
