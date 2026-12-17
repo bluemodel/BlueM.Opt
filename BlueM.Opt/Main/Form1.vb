@@ -1882,7 +1882,7 @@ Partial Public Class Form1
                     '==================
                     If importDialog.ComboBox_SekPop.SelectedItem <> "none" Then
 
-                        For Each sekpopind As Individuum In Sim1.OptResult.getSekPop()
+                        For Each sekpopind As Individuum In Sim1.OptResult.getSecPop()
                             If Me.Hauptdiagramm1.ZielIndexZ = -1 Then
                                 '2D
                                 '--
@@ -1911,10 +1911,10 @@ Partial Public Class Form1
                         Dim nadir() As Double
 
                         'Alle Generationen durchlaufen
-                        For Each sekpop As BlueM.Opt.OptResult.OptResult.Struct_SekPop In Sim1.OptResult.SekPops
+                        For Each sekpop As BlueM.Opt.OptResult.OptResult.SecondaryPopulation In Sim1.OptResult.SecondaryPopulations
 
                             'Hypervolumen berechnen
-                            Call Hypervolume.update_dataset(Sim1.OptResult.getSekPopValues(sekpop.iGen))
+                            Call Hypervolume.update_dataset(Sim1.OptResult.getSecPopValues(sekpop.iGen))
                             indicator = Math.Abs(Hypervolume.calc_indicator())
                             nadir = Hypervolume.nadir
 
@@ -2018,7 +2018,7 @@ Partial Public Class Form1
                 Dim serie As Steema.TeeChart.Styles.Points
                 Dim serie3D As Steema.TeeChart.Styles.Points3D
 
-                For Each sekpopind As Individuum In Sim1.OptResultRef.getSekPop()
+                For Each sekpopind As Individuum In Sim1.OptResultRef.getSecPop()
                     If Me.Hauptdiagramm1.ZielIndexZ = -1 Then
                         '2D
                         '--
@@ -2048,8 +2048,8 @@ Partial Public Class Form1
                     nadir(i) = 0
                     minmax(i) = False
                 Next
-                sekpopvalues = Sim1.OptResult.getSekPopValues()
-                sekpopvaluesRef = Sim1.OptResultRef.getSekPopValues()
+                sekpopvalues = Sim1.OptResult.getSecPopValues()
+                sekpopvaluesRef = Sim1.OptResultRef.getSecPopValues()
 
                 'Hypervolumendifferenz
                 '---------------------

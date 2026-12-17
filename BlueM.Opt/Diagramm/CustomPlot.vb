@@ -183,7 +183,7 @@ Public Class CustomPlot
         If Me._problem.Method <> Constants.METH_SENSIPLOT Then
             'plot secondary population
             _series_SekPop.Clear()
-            For Each ind In Me._optresult.getSekPop
+            For Each ind In Me._optresult.getSecPop
                 _series_SekPop.Add(ind.OptParameter(iParameter).RWert, ind.Objectives(iObjective) * _problem.List_ObjectiveFunctions(iObjective).Direction, ind.ID.ToString)
             Next
         End If

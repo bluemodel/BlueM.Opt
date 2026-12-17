@@ -157,7 +157,7 @@ Partial Public Class Scatterplot
             max(i) = Double.MinValue
             If Me.ShowSekPopOnly Then
                 'Nur Sekundäre Population
-                For Each ind In Me.OptResult.getSekPop()
+                For Each ind In Me.OptResult.getSecPop()
                     min(i) = Math.Min(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, min(i))
                     max(i) = Math.Max(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, max(i))
                 Next
@@ -186,7 +186,7 @@ Partial Public Class Scatterplot
 
             'Vergleichsergebnis
             If Me.ShowRefResult Then
-                For Each ind In Me.OptResultRef.getSekPop()
+                For Each ind In Me.OptResultRef.getSecPop()
                     min(i) = Math.Min(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, min(i))
                     max(i) = Math.Max(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, max(i))
                 Next
@@ -359,7 +359,7 @@ Partial Public Class Scatterplot
                     'Sekundäre Population
                     '--------------------
                     serie = .getSeriesPoint($"{xAchse}, {yAchse} (sec pop)", "Green", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
-                    For Each ind In Me.OptResult.getSekPop()
+                    For Each ind In Me.OptResult.getSecPop()
                         serie.Add(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, ind.Objectives(Me.selectedIndices(j)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).Direction, ind.ID.ToString())
                     Next
                     If Me.ShowSekPopOnly Then
@@ -379,7 +379,7 @@ Partial Public Class Scatterplot
                     '===========================
                     If Me.ShowRefResult Then
                         serie = .getSeriesPoint($"{xAchse}, {yAchse} (comparison result)", "Blue", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
-                        For Each ind In Me.OptResultRef.getSekPop()
+                        For Each ind In Me.OptResultRef.getSecPop()
                             serie.Add(ind.Objectives(Me.selectedIndices(i)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(i)).Direction, ind.Objectives(Me.selectedIndices(j)) * Me.mProblem.List_ObjectiveFunctions(Me.selectedIndices(j)).Direction, ind.ID & " (comparison result)")
                         Next
                     End If
@@ -612,7 +612,7 @@ Partial Public Class Scatterplot
                     'Sekundäre Population
                     '--------------------
                     serie = .getSeriesPoint($"{xAchse}, {yAchse} (sec pop)", "Green", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
-                    For Each ind As Individuum In Me.OptResult.getSekPop()
+                    For Each ind As Individuum In Me.OptResult.getSecPop()
                         serie.Add(ind.OptParameter_RWerte(Me.selectedIndices(i)), ind.OptParameter_RWerte(Me.selectedIndices(j)), ind.ID.ToString())
                     Next
                     If Me.ShowSekPopOnly Then
@@ -624,7 +624,7 @@ Partial Public Class Scatterplot
                     '===========================
                     If Me.ShowRefResult Then
                         serie = .getSeriesPoint($"{xAchse}, {yAchse} (comparison result)", "Blue", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
-                        For Each ind As Individuum In Me.OptResultRef.getSekPop()
+                        For Each ind As Individuum In Me.OptResultRef.getSecPop()
                             serie.Add(ind.OptParameter_RWerte(Me.selectedIndices(i)), ind.OptParameter_RWerte(Me.selectedIndices(j)), ind.ID & " (comparison result)")
                         Next
                     End If

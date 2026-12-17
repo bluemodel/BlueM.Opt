@@ -327,7 +327,7 @@ Public Class ESController
                         'SekPop abspeichern
                         '------------------
                         If Not IsNothing(Sim1) Then
-                            Call Sim1.OptResult.setSekPop(PES1.SekundärQb, PES1.PES_iAkt.iAktGen)
+                            Call Sim1.OptResult.setSecPop(PES1.SekundärQb, PES1.PES_iAkt.iAktGen)
                         End If
 
                         'SekPop zeichnen

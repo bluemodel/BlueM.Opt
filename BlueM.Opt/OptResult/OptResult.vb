@@ -35,20 +35,20 @@ Public Class OptResult
     Private db_path As String                        'Pfad zur Ergebnisdatenbank
     Private db As OleDb.OleDbConnection
 
-    'Array von Lösungen
-    Public Solutions() As Individuum
+    'List of solutions
+    Public Solutions As List(Of Individuum)
 
     'Structure für Sekundäre Population
-    Public Structure Struct_SekPop
-        Public iGen As Integer                      'Generationsnummer
-        Public SolutionIDs() As Integer             'Array von Solution-IDs
+    Public Structure SecondaryPopulation
+        Public iGen As Integer                      'generation index
+        Public SolutionIDs As List(Of Integer)      'list of solution IDs
     End Structure
 
-    'Array von Sekundären Populationen
-    Public SekPops() As Struct_SekPop
+    'List of secondary populations
+    Public SecondaryPopulations As List(Of SecondaryPopulation)
 
-    'Array von ausgewählten Lösungen
-    Private selSolutionIDs() As Integer
+    'List of selected solutions
+    Private selectedSolutionIDs As List(Of Integer)
 
     ''' <summary>
     ''' Zeigt an, ob auch die Optparameter-Werte im OptResult enthalten sind
@@ -73,9 +73,9 @@ Public Class OptResult
         'Problem speichern
         Me.mProblem = prob
 
-        ReDim Me.Solutions(-1)
-        ReDim Me.selSolutionIDs(-1)
-        ReDim Me.SekPops(-1)
+        Me.Solutions = New List(Of Individuum)
+        Me.selectedSolutionIDs = New List(Of Integer)
+        Me.SecondaryPopulations = New List(Of SecondaryPopulation)
 
         If createNewMdb Then
             If IsNothing(starttime) Then
@@ -90,18 +90,17 @@ Public Class OptResult
     ''' <summary>
     ''' Eine Lösung auswählen
     ''' </summary>
-    Public Function selectSolution(ByVal ID As Integer) As Boolean
+    Public Function selectSolution(ByVal id As Integer) As Boolean
 
         'Überprüfen, ob Lösung bereits ausgewählt ist      
-        For Each _id As Integer In Me.selSolutionIDs
-            If _id = ID Then
+        For Each _id As Integer In Me.selectedSolutionIDs
+            If _id = id Then
                 Return False
             End If
         Next
 
         'Lösung zu Auswahl hinzufügen
-        ReDim Preserve Me.selSolutionIDs(Me.selSolutionIDs.GetUpperBound(0) + 1)
-        Me.selSolutionIDs(Me.selSolutionIDs.GetUpperBound(0)) = ID
+        Me.selectedSolutionIDs.Add(id)
 
         Return True
 
@@ -110,11 +109,11 @@ Public Class OptResult
     ''' <summary>
     ''' Ausgewählte Lösungen holen
     ''' </summary>
-    Public ReadOnly Property getSelectedSolutions() As Individuum()
+    Public ReadOnly Property getSelectedSolutions() As List(Of Individuum)
         Get
-            Dim solutions() As Individuum
+            Dim solutions As List(Of Individuum)
 
-            solutions = getSolutions(Me.selSolutionIDs)
+            solutions = getSolutions(Me.selectedSolutionIDs)
 
             Return solutions
         End Get
@@ -125,113 +124,105 @@ Public Class OptResult
     ''' </summary>
     Public Sub clearSelectedSolutions()
 
-        ReDim Me.selSolutionIDs(-1)
+        Me.selectedSolutionIDs.Clear()
 
     End Sub
 
     ''' <summary>
     ''' Eine Lösung zum Optimierungsergebnis hinzufügen
     ''' </summary>
-    Public Sub addSolution(ByVal Ind As Individuum)
+    Public Sub addSolution(ByVal ind As Individuum)
 
         'Lösung zu OptResult hinzufügen
-        ReDim Preserve Me.Solutions(Me.Solutions.GetUpperBound(0) + 1)
-        Me.Solutions(Me.Solutions.GetUpperBound(0)) = Ind.Clone()
+        Me.Solutions.Add(ind.Clone())
 
         'In DB speichern:
-        Call Me.db_insert(Ind)
+        Call Me.db_insert(ind)
 
     End Sub
 
     ''' <summary>
     ''' Eine Lösung identifizieren
     ''' </summary>
-    Public Function getSolution(ByVal ID As Integer) As Individuum
+    Public Function getSolution(ByVal id As Integer) As Individuum
 
-        Dim i As Integer
-
-        For i = 0 To Me.Solutions.GetUpperBound(0)
-            If Me.Solutions(i).ID = ID Then
-                Return Me.Solutions(i)
+        For Each ind As Individuum In Me.Solutions
+            If ind.ID = id Then
+                Return ind
             End If
         Next
 
-        Throw New Exception($"Unable to identify the solution with the ID {ID}!")
+        Throw New Exception($"Unable to identify the solution with the id {id}!")
 
     End Function
 
     ''' <summary>
     ''' Sekundäre Population hinzufügen
     ''' </summary>
-    Public Sub setSekPop(ByVal pop() As Individuum, ByVal _igen As Integer)
+    Public Sub setSecPop(ByVal pop() As Individuum, ByVal _igen As Integer)
 
-        Dim SekPop As Struct_SekPop
-        Dim sekpopvalues(,) As Double
+        'transform to SecondaryPopulation structure
+        Dim secPop As New SecondaryPopulation With {
+            .iGen = _igen,
+            .SolutionIDs = New List(Of Integer)
+        }
+        For Each ind As Individuum In pop
+            secPop.SolutionIDs.Add(ind.ID)
+        Next
 
-        'Population in Array von Penalty-Werten transformieren
-        sekpopvalues = Individuum.Get_All_Penalty_of_Array(pop)
+        'store in DB
+        Call Me.db_setSecPop(secPop.SolutionIDs, _igen)
 
-        'SekPop in DB speichern
-        Call Me.db_setSekPop(sekpopvalues, _igen)
-
-        'SekPop aus DB lesen
-        SekPop = Me.db_getSekPop(_igen)
-
-        'SekPop zu OptResult hinzufügen
-        Call Me.addSekPop(SekPop)
+        'add to OptResult
+        Call Me.addSecPop(secPop)
 
     End Sub
 
     ''' <summary>
     ''' Sekundäre Population zu OptResult hinzufügen
     ''' </summary>
-    Private Sub addSekPop(ByVal _sekpop As Struct_SekPop)
+    Private Sub addSecPop(ByVal secpop As SecondaryPopulation)
 
-        'Array von Sekundären Populationen um eins erweitern
-        ReDim Preserve Me.SekPops(Me.SekPops.GetUpperBound(0) + 1)
-        'SekPop hinzufügen
-        Me.SekPops(Me.SekPops.GetUpperBound(0)) = _sekpop
+        Me.SecondaryPopulations.Add(secpop)
 
     End Sub
 
     ''' <summary>
     ''' Sekundäre Population holen
     ''' </summary>
-    Public Function getSekPop(Optional ByVal _igen As Integer = -1) As Individuum()
+    Public Function getSecPop(Optional ByVal _igen As Integer = -1) As List(Of Individuum)
 
-        Dim sekpopsolutions() As Individuum
+        Dim secpopsolutions As New List(Of Individuum)
 
-        'Wenn keine Generation angegeben, dann letzte SekPop ausgeben
+        'Wenn keine Generation angegeben, dann letzte secPop ausgeben
         If _igen = -1 Then
-            For Each sekpop As Struct_SekPop In Me.SekPops
-                If sekpop.iGen > _igen Then _igen = sekpop.iGen
+            For Each secpop As SecondaryPopulation In Me.SecondaryPopulations
+                If secpop.iGen > _igen Then _igen = secpop.iGen
             Next
         End If
 
-        ReDim sekpopsolutions(-1)
-
         'Alle Sekundären Populationen durchlaufen
-        For Each sekpop As Struct_SekPop In Me.SekPops
-            If sekpop.iGen = _igen Then
-                'SekPop gefunden, Lösungen holen
-                sekpopsolutions = getSolutions(sekpop.SolutionIDs)
+        For Each secpop As SecondaryPopulation In Me.SecondaryPopulations
+            If secpop.iGen = _igen Then
+                'secPop gefunden, Lösungen holen
+                secpopsolutions = getSolutions(secpop.SolutionIDs)
             End If
         Next
 
-        Return sekpopsolutions
+        Return secpopsolutions
 
     End Function
 
     ''' <summary>
     ''' Gibt die Penalty-Werte einer Sekundären Population zurück
     ''' </summary>
-    Public Function getSekPopValues(Optional ByVal igen As Integer = -1) As Double(,)
+    Public Function getSecPopValues(Optional ByVal igen As Integer = -1) As Double(,)
 
-        Dim inds() As Individuum
+        Dim inds As List(Of Individuum)
         Dim values(,) As Double
         Dim i, j As Integer
 
-        'Wenn keine Generation angegeben, dann letzte SekPop ausgeben
+        'Wenn keine Generation angegeben, dann letzte secPop ausgeben
         If igen = -1 Then
             igen = Me.db_getLastGenNo()
         End If
@@ -242,11 +233,11 @@ Public Class OptResult
             Return values
         End If
 
-        inds = Me.getSekPop(igen)
+        inds = Me.getSecPop(igen)
 
-        ReDim values(inds.GetUpperBound(0), Me.mProblem.NumPrimObjective - 1)
+        ReDim values(inds.Count - 1, Me.mProblem.NumPrimObjective - 1)
 
-        For i = 0 To inds.GetUpperBound(0)
+        For i = 0 To inds.Count - 1
             For j = 0 To Me.mProblem.NumPrimObjective - 1
                 values(i, j) = inds(i).PrimObjectives(j)
             Next
@@ -259,38 +250,15 @@ Public Class OptResult
     ''' <summary>
     ''' Lösungen anhand von IDs holen
     ''' </summary>
-    Private Function getSolutions(ByVal IDs() As Integer) As Individuum()
+    Private Function getSolutions(IDs As List(Of Integer)) As List(Of Individuum)
 
-        Dim i As Integer
-        Dim solutions() As Individuum
+        Dim solutions As New List(Of Individuum)
 
-        ReDim solutions(IDs.GetUpperBound(0))
-
-        For i = 0 To solutions.GetUpperBound(0)
-            solutions(i) = getSolution(IDs(i))
+        For Each id As Integer In IDs
+            solutions.Add(getSolution(id))
         Next
 
         Return solutions
-
-    End Function
-
-    ''' <summary>
-    ''' Beste Lösung zurückgeben
-    ''' </summary>
-    Public Function getBestSolution() As Individuum
-
-        Dim i As Integer
-        Dim bestInd As Individuum
-
-        bestInd = Solutions(0)
-
-        For i = 1 To Solutions.Length - 1
-            If Math.Abs(Solutions(i).PrimObjectives(0)) < Math.Abs(bestInd.PrimObjectives(0)) Then
-                bestInd = Solutions(i)
-            End If
-        Next
-
-        Return bestInd
 
     End Function
 
@@ -490,35 +458,15 @@ Public Class OptResult
     ''' <summary>
     ''' Sekundäre Population in DB speichern
     ''' </summary>
-    Private Sub db_setSekPop(ByVal SekPop(,) As Double, ByVal igen As Integer)
+    Private Sub db_setSecPop(ids As List(Of Integer), igen As Integer)
 
         Call db_connect()
 
         Dim command As New OleDbCommand("", db)
 
-        ''Alte SekPop löschen
-        'command.CommandText = "DELETE FROM SekPop"
-        'command.ExecuteNonQuery()
-
-        'Neue SekPop speichern
-        Dim i, j As Integer
-        Dim bedingung As String
-        Dim Sim_ID As Integer
-        For i = 0 To SekPop.GetUpperBound(0)
-
-            'zugehörige Sim_ID bestimmen
-            bedingung = ""
-            For j = 0 To Me.mProblem.NumPrimObjective - 1
-                bedingung &= $" AND QWerte.[{Me.mProblem.List_PrimObjectiveFunctions(j).Description}] = " & SekPop(i, j).ToString(Provider.FortranProvider)
-            Next
-            command.CommandText = $"SELECT Sim.ID FROM Sim INNER JOIN QWerte ON Sim.ID = QWerte.Sim_ID WHERE (1=1{bedingung});"
-            Sim_ID = command.ExecuteScalar()
-
-            If Sim_ID > 0 Then
-                'SekPop Member speichern
-                command.CommandText = $"INSERT INTO SekPop (Generation, Sim_ID) VALUES ({igen}, {Sim_ID});"
-                command.ExecuteNonQuery()
-            End If
+        For Each id As Integer In ids
+            command.CommandText = $"INSERT INTO SekPop (Generation, Sim_ID) VALUES ({igen}, {id});"
+            command.ExecuteNonQuery()
         Next
 
         Call db_disconnect()
@@ -526,16 +474,16 @@ Public Class OptResult
     End Sub
 
     ''' <summary>
-    ''' SekPop aus DB lesen
+    ''' Read secondary population from DB
     ''' </summary>
-    Private Function db_getSekPop(ByVal iGen As Integer) As Struct_SekPop
+    Private Function db_getSecPop(ByVal iGen As Integer) As SecondaryPopulation
 
         Dim i As Integer
         Dim q As String
         Dim adapter As OleDbDataAdapter
         Dim ds As DataSet
         Dim numrows As Integer
-        Dim SekPop As Struct_SekPop
+        Dim secpop As SecondaryPopulation
 
         Call db_connect()
 
@@ -550,18 +498,17 @@ Public Class OptResult
 
         If numrows > 0 Then
 
-            SekPop.iGen = iGen
-            ReDim SekPop.SolutionIDs(numrows - 1)
-
+            secpop.iGen = iGen
+            secpop.SolutionIDs = New List(Of Integer)
             For i = 0 To numrows - 1
-                SekPop.SolutionIDs(i) = ds.Tables("SekPop").Rows(i).Item("Sim_ID")
+                secpop.SolutionIDs.Add(ds.Tables("SekPop").Rows(i).Item("Sim_ID"))
             Next
 
         Else
             Throw New Exception($"Secondary population of generation {iGen} not found in database!")
         End If
 
-        Return SekPop
+        Return secpop
 
     End Function
 
@@ -617,7 +564,7 @@ Public Class OptResult
                     'Individuen laden
                     Call Me.db_getIndividuen_PES()
                     'Sekundärpopulationen laden
-                    Call Me.db_loadSekPops()
+                    Call Me.db_loadSecPops()
                 Case Constants.METH_SENSIPLOT
                     'Nur Individuen laden
                     Call Me.db_getIndividuen_PES()
@@ -665,38 +612,36 @@ Public Class OptResult
 
         'Alle Lösungen als Individuen übernehmen
         '---------------------------------------
-        ReDim Me.Solutions(numSolutions - 1)
+        Me.Solutions.Clear()
 
         For i = 0 To numSolutions - 1
 
-            Me.Solutions(i) = New Individuum_PES("Solution", i)
+            Dim ind As New Individuum_PES("Solution", i) With {
+                .ID = ds.Tables(0).Rows(i).Item("Sim.id")
+            }
 
-            With CType(Me.Solutions(i), Individuum_PES)
-                'ID
-                '--
-                .ID = ds.Tables(0).Rows(i).Item("Sim.ID")
-
-                If Me.holdsOptparameters Then
-                    'OptParameter
-                    '------------
-                    For j = 0 To Me.mProblem.NumOptParams - 1
-                        .OptParameter(j).RWert = ds.Tables(0).Rows(i).Item(Me.mProblem.List_OptParameter(j).Bezeichnung)
-                    Next
-                End If
-
-                'Constraints
-                '-----------
-                For j = 0 To Me.mProblem.NumConstraints - 1
-                    .Constraints(j) = ds.Tables(0).Rows(i).Item(Me.mProblem.List_Constraintfunctions(j).Bezeichnung)
+            If Me.holdsOptparameters Then
+                'OptParameter
+                '------------
+                For j = 0 To Me.mProblem.NumOptParams - 1
+                    ind.OptParameter(j).RWert = ds.Tables(0).Rows(i).Item(Me.mProblem.List_OptParameter(j).Bezeichnung)
                 Next
+            End If
 
-                'Features
-                '--------
-                For j = 0 To Me.mProblem.NumObjectives - 1
-                    .Objectives(j) = ds.Tables(0).Rows(i).Item(Me.mProblem.List_ObjectiveFunctions(j).Description)
-                Next
+            'Constraints
+            '-----------
+            For j = 0 To Me.mProblem.NumConstraints - 1
+                ind.Constraints(j) = ds.Tables(0).Rows(i).Item(Me.mProblem.List_Constraintfunctions(j).Bezeichnung)
+            Next
 
-            End With
+            'Features
+            '--------
+            For j = 0 To Me.mProblem.NumObjectives - 1
+                ind.Objectives(j) = ds.Tables(0).Rows(i).Item(Me.mProblem.List_ObjectiveFunctions(j).Description)
+            Next
+
+            'store solution
+            Me.Solutions.Add(ind)
 
         Next
 
@@ -705,20 +650,20 @@ Public Class OptResult
     ''' <summary>
     ''' Sekundärpopulationen aus DB laden
     ''' </summary>
-    Private Sub db_loadSekPops()
+    Private Sub db_loadSecPops()
 
         Dim i, igen As Integer
-        Dim SekPop As Struct_SekPop
+        Dim secPop As SecondaryPopulation
 
-        ReDim Me.SekPops(-1)
+        Me.SecondaryPopulations.Clear()
 
-        'Letzte SekPop-Generation bestimmen
+        'Letzte secPop-Generation bestimmen
         igen = db_getLastGenNo()
 
         'Alle SekPops durchlaufen und einlesen
         For i = 0 To igen
-            SekPop = db_getSekPop(i)
-            Call Me.addSekPop(SekPop)
+            secPop = db_getSecPop(i)
+            Call Me.addSecPop(secPop)
         Next
 
     End Sub
