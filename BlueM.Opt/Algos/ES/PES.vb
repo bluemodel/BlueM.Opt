@@ -73,6 +73,7 @@ Public Class PES
         Dim Rb(,,) As Double                'Restriktionen für eine Generation
         Dim Div(,) As Double                'Diversität der Individuen für eine Generation
         Dim Front(,) As Double              'Front der Individuen
+        Dim ID(,) As Integer                'ID der Individuen für eine Generation
     End Structure
 
     Public Best As Bestwerte
@@ -224,6 +225,7 @@ Public Class PES
         ReDim Best.Rb(mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1, Me.mProblem.NumConstraints - 1)
         ReDim Best.Div(mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1)
         ReDim Best.Front(mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1)
+        ReDim Best.ID(mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1)
 
         'NDSorting wird nur benötigt, falls eine Paretofront approximiert wird
         If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
@@ -236,6 +238,7 @@ Public Class PES
 
         For n = 0 To mSettings.PES.N_Eltern - 1
             For m = 0 To mSettings.PES.Pop.N_Popul - 1
+                Best.ID(n, m) = -1
                 For l = 0 To Me.mProblem.NumPrimObjective - 1
                     'Qualität der Eltern (Anzahl = parents) wird auf sehr großen Wert gesetzt
                     Best.Qb(n, m, l) = 1.0E+300
@@ -1147,6 +1150,7 @@ Public Class PES
             'als die schlechteste im Bestwertspeicher, wird dieser ersetzt
             If Ind.PrimObjectives(0) < Best.Qb(j, PES_iAkt.iAktPop, 0) Then
                 Best.Qb(j, PES_iAkt.iAktPop, 0) = Ind.PrimObjectives(0)
+                Best.ID(j, PES_iAkt.iAktPop) = Ind.ID
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     'Die Schrittweite wird ebenfalls übernommen
                     Best.Db(v, j, PES_iAkt.iAktPop) = Ind.OptParameter(v).Dn
@@ -1377,6 +1381,8 @@ Public Class PES
             Best.Qb(i, PES_iAkt.iAktPop, j) = Individ(i).PrimObjectives(j)
         Next j
 
+        Best.ID(i, PES_iAkt.iAktPop) = Individ(i).ID
+
         If Me.mProblem.NumConstraints > 0 Then
             For j = 0 To Me.mProblem.NumConstraints - 1
                 Best.Rb(i, PES_iAkt.iAktPop, j) = Individ(i).Constraints(j)
@@ -1424,6 +1430,7 @@ Public Class PES
             End With
         Next v
 
+        Individ(i_indi).ID = Best.ID(i_best, PES_iAkt.iAktPop)
         Individ(i_indi).Dominated = False
         Individ(i_indi).Front = 0
         Individ(i_indi).Distance = 0
