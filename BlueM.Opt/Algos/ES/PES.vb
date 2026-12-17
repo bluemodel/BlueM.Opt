@@ -1129,27 +1129,68 @@ Public Class PES
     ''' </summary>
     Public Sub EsBest(ByVal Ind As Individuum)
 
-        Dim m, j, v As Integer
-        Dim h As Double
+        Dim m, j, v, k As Integer
+        Dim isCandidateFeasible, isWorstFeasible, isCurrentFeasible As Boolean
+        Dim candidateViolation, worstViolation, currentViolation As Double
+        Dim currentIsWorse, replaceWorst As Boolean
 
         If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             'SO - Standard ES nach Rechenberg
             '--------------------------------
-            'Der schlechteste der besten Qualitätswerte wird bestimmt ; Position -> j
-            '(höchster Wert der Penaltyfunktion)
+            'Den schlechtesten Elternteil nach Zulässigkeit, Constraint-Verletzung und Zielwert bestimmen
             j = 0
-            h = Best.Qb(0, PES_iAkt.iAktPop, 0)
-
             For m = 1 To mSettings.PES.N_Eltern - 1
-                If Best.Qb(m, PES_iAkt.iAktPop, 0) > h Then
-                    h = Best.Qb(m, PES_iAkt.iAktPop, 0)
+                If Best.ID(j, PES_iAkt.iAktPop) < 0 Then Continue For
+                If Best.ID(m, PES_iAkt.iAktPop) < 0 Then
                     j = m
+                    Continue For
                 End If
+
+                isCurrentFeasible = IsBestFeasible(m)
+                isWorstFeasible = IsBestFeasible(j)
+                currentIsWorse = False
+
+                If isCurrentFeasible <> isWorstFeasible Then
+                    currentIsWorse = Not isCurrentFeasible
+                ElseIf Not isCurrentFeasible Then
+                    currentViolation = GetBestConstraintViolation(m)
+                    worstViolation = GetBestConstraintViolation(j)
+                    If currentViolation <> worstViolation Then
+                        currentIsWorse = currentViolation < worstViolation
+                    Else
+                        currentIsWorse = Best.Qb(m, PES_iAkt.iAktPop, 0) > Best.Qb(j, PES_iAkt.iAktPop, 0)
+                    End If
+                Else
+                    currentIsWorse = Best.Qb(m, PES_iAkt.iAktPop, 0) > Best.Qb(j, PES_iAkt.iAktPop, 0)
+                End If
+
+                If currentIsWorse Then j = m
             Next m
 
-            'Falls die Qualität des aktuellen Nachkommen besser ist (Penaltyfunktion geringer)
-            'als die schlechteste im Bestwertspeicher, wird dieser ersetzt
-            If Ind.PrimObjectives(0) < Best.Qb(j, PES_iAkt.iAktPop, 0) Then
+            replaceWorst = Best.ID(j, PES_iAkt.iAktPop) < 0
+            If Not replaceWorst Then
+                isCandidateFeasible = Ind.Is_Feasible
+                isWorstFeasible = IsBestFeasible(j)
+
+                If isCandidateFeasible <> isWorstFeasible Then
+                    replaceWorst = isCandidateFeasible
+                ElseIf Not isCandidateFeasible Then
+                    candidateViolation = 0
+                    For k = 0 To Me.mProblem.NumConstraints - 1
+                        If Ind.Constraints(k) < 0 Then candidateViolation += Ind.Constraints(k)
+                    Next k
+                    worstViolation = GetBestConstraintViolation(j)
+                    If candidateViolation <> worstViolation Then
+                        replaceWorst = candidateViolation > worstViolation
+                    Else
+                        replaceWorst = Ind.PrimObjectives(0) < Best.Qb(j, PES_iAkt.iAktPop, 0)
+                    End If
+                Else
+                    replaceWorst = Ind.PrimObjectives(0) < Best.Qb(j, PES_iAkt.iAktPop, 0)
+                End If
+            End If
+
+            If replaceWorst Then
                 Best.Qb(j, PES_iAkt.iAktPop, 0) = Ind.PrimObjectives(0)
                 Best.ID(j, PES_iAkt.iAktPop) = Ind.ID
                 For v = 0 To Me.mProblem.NumOptParams - 1
@@ -1158,6 +1199,9 @@ Public Class PES
                     'Die eigentlichen Parameterwerte werden übernommen
                     Best.Xb(v, j, PES_iAkt.iAktPop) = Ind.OptParameter(v).Xn
                 Next v
+                For k = 0 To Me.mProblem.NumConstraints - 1
+                    Best.Rb(j, PES_iAkt.iAktPop, k) = Ind.Constraints(k)
+                Next k
             End If
 
         Else
@@ -1171,6 +1215,30 @@ Public Class PES
 
     End Sub
 
+    Private Function IsBestFeasible(ByVal i_best As Integer) As Boolean
+
+        For i_constraint As Integer = 0 To Me.mProblem.NumConstraints - 1
+            If Best.Rb(i_best, PES_iAkt.iAktPop, i_constraint) < 0 Then Return False
+        Next
+
+        Return True
+
+    End Function
+
+    Private Function GetBestConstraintViolation(ByVal i_best As Integer) As Double
+
+        Dim violation As Double = 0
+
+        For i_constraint As Integer = 0 To Me.mProblem.NumConstraints - 1
+            If Best.Rb(i_best, PES_iAkt.iAktPop, i_constraint) < 0 Then
+                violation += Best.Rb(i_best, PES_iAkt.iAktPop, i_constraint)
+            End If
+        Next
+
+        Return violation
+
+    End Function
+
     ''' <summary>
     ''' ES_BESTWERTSPEICHER
     ''' Führt einen Reset des Bestwertspeicher durch, falls eine Komma-Strategie gewählt ist
@@ -1183,6 +1251,7 @@ Public Class PES
                 For i = 0 To Me.mProblem.NumPrimObjective - 1
                     Best.Qb(n, PES_iAkt.iAktPop, i) = 1.0E+300
                 Next i
+                Best.ID(n, PES_iAkt.iAktPop) = -1
             Next n
         End If
 
