@@ -23,6 +23,38 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
 Public Class TestPES
 
     <TestMethod>
+    Public Sub EsMutation_FallsBackToOriginalVectorWhenNoValidMutationCanBeGenerated()
+        For Each mutationOperator In {PES_MUTATIONSOP.Rechenberg, PES_MUTATIONSOP.Schwefel}
+            Dim pes = CreatePES(parameterCount:=2,
+                                impossibleRelationship:=True,
+                                mutationOperator:=mutationOperator)
+            Dim parameters = pes.EsGetParameter()
+            parameters(0).Xn = 0.25
+            parameters(1).Xn = 0.75
+
+            pes.EsMutation()
+
+            Assert.AreEqual(0.25, pes.EsGetParameter()(0).Xn, 0.000001)
+            Assert.AreEqual(0.75, pes.EsGetParameter()(1).Xn, 0.000001)
+        Next
+    End Sub
+
+    <TestMethod>
+    Public Sub EsPopMutation_FallsBackToOriginalVectorWhenNoValidMutationCanBeGenerated()
+        Dim pes = CreatePES(parentCount:=1, parameterCount:=2, impossibleRelationship:=True)
+        Dim parameterField = GetType(PES).GetField("Xe", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(parameterField)
+        Dim parameters = DirectCast(parameterField.GetValue(pes), Double(,,))
+        parameters(0, 0, 0) = 0.25
+        parameters(1, 0, 0) = 0.75
+
+        pes.EsPopMutation()
+
+        Assert.AreEqual(0.25, parameters(0, 0, 0), 0.000001)
+        Assert.AreEqual(0.75, parameters(1, 0, 0), 0.000001)
+    End Sub
+
+    <TestMethod>
     Public Sub EsBest_PrefersFeasibleCandidateOverInfeasibleParent()
         Dim pes = CreatePES()
         pes.EsBest(CreateIndividual(1, New List(Of Double) From {-100}, New List(Of Double) From {-1}))
@@ -121,22 +153,35 @@ Public Class TestPES
     End Sub
 
     <TestMethod>
-    Public Sub EsReproduktion_XYAverageDiversityTournamentHandlesOnlyOneParentLeft()
-        Dim pes = CreatePES(parentCount:=3,
-                            mode:=EVO_MODE.Multi_Objective,
-                            objectiveCount:=2,
-                            reproductionOperator:=PES_REPRODOP.XY_Average,
-                            recombinationCount:=3)
+    Public Sub EsReproduktion_XYVariantsHandleOnlyOneParentLeft()
+        Dim operators = {
+            PES_REPRODOP.XY_Discrete,
+            PES_REPRODOP.XY_Average,
+            PES_REPRODOP.XY_Average_Discrete
+        }
         Dim parameterField = GetType(PES).GetField("Xe", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
         Assert.IsNotNull(parameterField)
-        Dim parameters = DirectCast(parameterField.GetValue(pes), Double(,,))
-        parameters(0, 0, 0) = 1
-        parameters(0, 1, 0) = 10
-        parameters(0, 2, 0) = 100
 
-        pes.EsReproduktion()
+        For Each reproductionOperator In operators
+            Dim pes = CreatePES(parentCount:=3,
+                                mode:=EVO_MODE.Multi_Objective,
+                                objectiveCount:=2,
+                                reproductionOperator:=reproductionOperator,
+                                recombinationCount:=3)
+            Dim parameters = DirectCast(parameterField.GetValue(pes), Double(,,))
+            parameters(0, 0, 0) = 1
+            parameters(0, 1, 0) = 10
+            parameters(0, 2, 0) = 100
 
-        Assert.AreEqual(37.0, pes.EsGetParameter()(0).Xn, 0.000001)
+            pes.EsReproduktion()
+
+            Dim value = pes.EsGetParameter()(0).Xn
+            If reproductionOperator = PES_REPRODOP.XY_Average Then
+                Assert.AreEqual(37.0, value, 0.000001)
+            Else
+                CollectionAssert.Contains({1.0, 10.0, 100.0}, value)
+            End If
+        Next
     End Sub
 
     <TestMethod>
@@ -229,7 +274,10 @@ Public Class TestPES
                                       Optional mode As EVO_MODE = EVO_MODE.Single_Objective,
                                       Optional objectiveCount As Integer = 1,
                                       Optional reproductionOperator As PES_REPRODOP = PES_REPRODOP.Selection,
-                                      Optional recombinationCount As Integer = 1) As PES
+                                      Optional recombinationCount As Integer = 1,
+                                      Optional parameterCount As Integer = 1,
+                                      Optional impossibleRelationship As Boolean = False,
+                                      Optional mutationOperator As PES_MUTATIONSOP = PES_MUTATIONSOP.Rechenberg) As PES
         Dim problem As New Problem("Test")
         ReDim problem.List_ObjectiveFunctions(objectiveCount - 1)
         For i As Integer = 0 To objectiveCount - 1
@@ -242,7 +290,18 @@ Public Class TestPES
         For i As Integer = 0 To constraintCount - 1
             problem.List_Constraintfunctions(i) = New Constraintfunction()
         Next
-        problem.List_OptParameter = {New OptParameter With {.Min = 0, .Max = 1}}
+        Dim optParameters(parameterCount - 1) As OptParameter
+        For i As Integer = 0 To parameterCount - 1
+            optParameters(i) = New OptParameter With {.Min = 0, .Max = 1}
+        Next
+        If impossibleRelationship Then
+            optParameters(0).Min = 0
+            optParameters(0).Max = 0
+            optParameters(1).Min = 1
+            optParameters(1).Max = 1
+            optParameters(1).Beziehung = Constants.Relationship.smaller_than
+        End If
+        problem.List_OptParameter = optParameters
 
         Individuum.Initialise(problem)
 
@@ -254,6 +313,7 @@ Public Class TestPES
         settings.PES.N_Nachf = Math.Max(2, parentCount + 1)
         settings.PES.Reproduktionsop = reproductionOperator
         settings.PES.N_RekombXY = recombinationCount
+        settings.PES.Mutationsop = mutationOperator
 
         Dim pes As New PES()
         pes.PesInitialise(settings, problem)

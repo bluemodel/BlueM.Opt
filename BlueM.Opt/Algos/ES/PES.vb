@@ -86,6 +86,7 @@ Public Class PES
 
     Const galpha As Double = 1.3            'Faktor alpha = 1.3 auf Generationsebene nach Rechenberg
     Const palpha As Double = 1.1            'Faktor alpha = 1.1 auf Populationsebene nach Rechenberg
+    Private Const MaxMutationAttempts As Integer = 1000
 
     Dim NDSorting() As Individuum_PES
     Private Property INDSorting() As Individuum()
@@ -793,6 +794,7 @@ Public Class PES
     Public Sub EsPopMutation()
 
         Dim i, v, n As Integer
+        Dim mutationIsValid As Boolean
         Dim DeTemp(,,) As Double      'Temporäre Schrittweiten für Eltern
         Dim XeTemp(,,) As Double      'Temporäre Parameterwerte für Eltern
         Dim expo As Integer           'Exponent für Schrittweite (+/-1)
@@ -820,18 +822,9 @@ Public Class PES
         For n = 0 To mSettings.PES.N_Eltern - 1
             For v = 0 To Me.mProblem.NumOptParams - 1
                 i = 0
-                Do
+                mutationIsValid = False
+                Do While Not mutationIsValid AndAlso i < MaxMutationAttempts
                     i += 1
-                    'Abbruchkriterium für abhängige Parameter
-                    '----------------------------------------
-                    If i >= 1000 Then
-                        'Es konnte kein gültiger Parametersatz generiert werden!
-                        'Vermutlich ist die aktuelle Schrittweite nicht groß genug.
-                        'Elterwert des aktuellen Parameters auf aktuellen Wert 
-                        'des Parameters setzen, von dem der aktuelle Parameter abhängig ist
-                        Xe(v, n, PES_iAkt.iAktPop) = XeTemp(v - 1, n, PES_iAkt.iAktPop)
-                        i = 0
-                    End If
 
                     'Schrittweitenvektor
                     '-------------------
@@ -848,9 +841,18 @@ Public Class PES
                     'Mutation wird durchgeführt
                     XeTemp(v, n, PES_iAkt.iAktPop) = Xe(v, n, PES_iAkt.iAktPop) + DeTemp(v, n, PES_iAkt.iAktPop) * Z
 
-                    ' Restriktion für die mutierten Werte
-                Loop While XeTemp(v, n, PES_iAkt.iAktPop) < 0 Or XeTemp(v, n, PES_iAkt.iAktPop) > 1 Or Not checkBeziehungPop(v, n, XeTemp)
+                    'Restriktion für die mutierten Werte
+                    mutationIsValid = XeTemp(v, n, PES_iAkt.iAktPop) >= 0 AndAlso
+                                      XeTemp(v, n, PES_iAkt.iAktPop) <= 1 AndAlso
+                                      checkBeziehungPop(v, n, XeTemp)
+                Loop
 
+                If Not mutationIsValid Then
+                    For rollbackIndex As Integer = 0 To Me.mProblem.NumOptParams - 1
+                        XeTemp(rollbackIndex, n, PES_iAkt.iAktPop) = Xe(rollbackIndex, n, PES_iAkt.iAktPop)
+                    Next
+                    Exit For
+                End If
             Next v
 
             'Mutierte Werte übernehmen
@@ -872,6 +874,7 @@ Public Class PES
     Public Sub EsMutation()
 
         Dim v, i As Integer
+        Dim mutationIsValid As Boolean
 
         'Allgemeine Variablen
         Dim XnTemp() As Double             'Temporäre Parameterwerte für Nachkomme
@@ -902,16 +905,9 @@ Public Class PES
                 'Über alle Parameter
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     i = 0
-                    Do
+                    mutationIsValid = False
+                    Do While Not mutationIsValid AndAlso i < MaxMutationAttempts
                         i += 1
-                        'Abbruchkriterium für abhängige Parameter
-                        '----------------------------------------
-                        If i >= 1000 Then
-                            'Es konnte kein gültiger Parametersatz generiert werden! Vermutlich ist die aktuelle Schrittweite nicht groß genug.
-                            'Elterwert des aktuellen Parameters auf aktuellen Wert des Parameters setzen, von dem der aktuelle Parameter abhängig ist
-                            i = 0
-                            AktPara(v).Xn = XnTemp(v - 1)
-                        End If
 
                         'Schrittweitenvektor oder nicht
                         '------------------------------
@@ -933,7 +929,17 @@ Public Class PES
                         '**************************
                         XnTemp(v) = AktPara(v).Xn + DnTemp(v) * Z
                         'Restriktion für die mutierten Werte
-                    Loop While XnTemp(v) < 0 Or XnTemp(v) > 1 Or Not checkBeziehung(v, XnTemp)
+                        mutationIsValid = XnTemp(v) >= 0 AndAlso
+                                          XnTemp(v) <= 1 AndAlso
+                                          checkBeziehung(v, XnTemp)
+                    Loop
+
+                    If Not mutationIsValid Then
+                        For rollbackIndex As Integer = 0 To Me.mProblem.NumOptParams - 1
+                            XnTemp(rollbackIndex) = AktPara(rollbackIndex).Xn
+                        Next
+                        Exit For
+                    End If
                 Next v
 
             Case PES_MUTATIONSOP.Schwefel
@@ -964,16 +970,9 @@ Public Class PES
                 '*******************
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     i = 0
-                    Do
+                    mutationIsValid = False
+                    Do While Not mutationIsValid AndAlso i < MaxMutationAttempts
                         i += 1
-                        'Abbruchkriterium für abhängige Parameter
-                        '----------------------------------------
-                        If i >= 1000 Then
-                            'Es konnte kein gültiger Parametersatz generiert werden! Vermutlich ist die aktuelle Schrittweite nicht groß genug.
-                            'Elterwert des aktuellen Parameters auf aktuellen Wert des Parameters setzen, von dem der aktuelle Parameter abhängig ist
-                            i = 0
-                            AktPara(v).Xn = XnTemp(v - 1)
-                        End If
 
                         'Schrittweitenvektor oder nicht
                         '------------------------------
@@ -998,7 +997,17 @@ Public Class PES
                         '**************************
                         XnTemp(v) = AktPara(v).Xn + DnTemp(v) * Z
                         'Restriktion für die mutierten Werte
-                    Loop While XnTemp(v) < 0 Or XnTemp(v) > 1 Or Not checkBeziehung(v, XnTemp)
+                        mutationIsValid = XnTemp(v) >= 0 AndAlso
+                                          XnTemp(v) <= 1 AndAlso
+                                          checkBeziehung(v, XnTemp)
+                    Loop
+
+                    If Not mutationIsValid Then
+                        For rollbackIndex As Integer = 0 To Me.mProblem.NumOptParams - 1
+                            XnTemp(rollbackIndex) = AktPara(rollbackIndex).Xn
+                        Next
+                        Exit For
+                    End If
                 Next v
 
         End Select
