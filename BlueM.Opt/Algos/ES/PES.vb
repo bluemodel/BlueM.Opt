@@ -166,6 +166,16 @@ Public Class PES
         If settings.PES.N_RekombXY < 1 Then
             Throw New Exception("The value for the X/Y recombination can not be less than 1!")
         End If
+        Select Case settings.PES.Reproduktionsop
+            Case PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.XY_Average_Discrete
+                If settings.PES.N_RekombXY > settings.PES.N_Eltern Then
+                    Throw New Exception("The number of parents selected for X/Y recombination can not exceed the number of parents!")
+                End If
+            Case PES_REPRODOP.Neighborhood
+                If settings.PES.N_RekombXY >= settings.PES.N_Eltern Then
+                    Throw New Exception("The number of neighbors selected for Neighborhood recombination must be less than the number of parents!")
+                End If
+        End Select
         'Populationen
         If settings.PES.Pop.N_Runden < 1 Then
             Throw New Exception("The number of rounds can not be less than 1!")
@@ -508,7 +518,9 @@ Public Class PES
                     '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
                     'usw.
                     'Kein Elter darf doppelt gezogen werden
-                    If mSettings.PES.Is_DiversityTournament Then
+                    If mSettings.PES.N_Eltern - i = 1 Then
+                        selectedPosition = 0
+                    ElseIf mSettings.PES.Is_DiversityTournament Then
 
                         TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                         TournamentElter1 = Elternspeicher(TournamentPosition1)
@@ -570,7 +582,9 @@ Public Class PES
                     '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
                     'usw.
                     'Kein Elter darf doppelt gezogen werden
-                    If mSettings.PES.Is_DiversityTournament Then
+                    If mSettings.PES.N_Eltern - i = 1 Then
+                        selectedPosition = 0
+                    ElseIf mSettings.PES.Is_DiversityTournament Then
 
                         TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                         TournamentElter1 = Elternspeicher(TournamentPosition1)
@@ -635,7 +649,9 @@ Public Class PES
                     '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
                     'usw.
                     'Kein Elter darf doppelt gezogen werden
-                    If mSettings.PES.Is_DiversityTournament Then
+                    If mSettings.PES.N_Eltern - i = 1 Then
+                        selectedPosition = 0
+                    ElseIf mSettings.PES.Is_DiversityTournament Then
 
                         TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                         TournamentElter1 = Elternspeicher(TournamentPosition1)

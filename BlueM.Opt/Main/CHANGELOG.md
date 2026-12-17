@@ -11,6 +11,7 @@ FIXED:
 * Fixed XY tournament selection in all three variants (XY_Discrete, XY_Average, and XY_Average_Discrete) of the PES algorithm
 
 CHANGED:
+* PES algorithm now validates the number of parents used for X/Y and neighbourhood recombination against the number of parents #41
 * Upgraded from .NET Framework 4.8 to .NET 10
 * Updated BlueM.Wave to v3.1.1
  
