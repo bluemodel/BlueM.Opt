@@ -1162,7 +1162,7 @@ Public Class PES
         Else
             'Multi-Objective Pareto
             '----------------------
-            NDSorting(PES_iAkt.iAktNachf) = Ind             'Quasi ByReferenz!?
+            NDSorting(PES_iAkt.iAktNachf) = Ind.Clone()
             NDSorting(PES_iAkt.iAktNachf).Distance = 0
             NDSorting(PES_iAkt.iAktNachf).Dominated = False
             NDSorting(PES_iAkt.iAktNachf).Front = 0

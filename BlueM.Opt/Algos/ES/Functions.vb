@@ -338,9 +338,9 @@ Public Class Functions
             For i = StartIndex To EndIndex
                 For j = StartIndex To EndIndex
                     If _Individ(i).PrimObjectives(k) < _Individ(j).PrimObjectives(k) Then
-                        swap = _Individ(i).Clone()
-                        _Individ(i) = _Individ(j).Clone()
-                        _Individ(j) = swap.Clone()
+                        swap = _Individ(i)
+                        _Individ(i) = _Individ(j)
+                        _Individ(j) = swap
                     End If
                 Next j
             Next i
@@ -359,9 +359,9 @@ Public Class Functions
         For i = StartIndex To EndIndex
             For j = StartIndex To EndIndex
                 If _Individ(i).Distance > _Individ(j).Distance Then
-                    swap = _Individ(i).Clone()
-                    _Individ(i) = _Individ(j).Clone()
-                    _Individ(j) = swap.Clone()
+                    swap = _Individ(i)
+                    _Individ(i) = _Individ(j)
+                    _Individ(j) = swap
                 End If
             Next j
         Next i
@@ -391,9 +391,9 @@ Public Class Functions
             For i = StartIndex To EndIndex
                 For j = StartIndex To EndIndex
                     If _Individ(i).PrimObjectives(k) < _Individ(j).PrimObjectives(k) Then
-                        swap = _Individ(i).Clone()
-                        _Individ(i) = _Individ(j).Clone()
-                        _Individ(j) = swap.Clone()
+                        swap = _Individ(i)
+                        _Individ(i) = _Individ(j)
+                        _Individ(j) = swap
                     End If
                 Next j
             Next i
@@ -428,7 +428,7 @@ Public Class Functions
         'SekPop um die aktuelle Front erweitern
         ReDim Preserve SekundärQb(NMember_SekPop + NFrontMember_aktuell - 1)
         For i = NMember_SekPop To NMember_SekPop + NFrontMember_aktuell - 1
-            SekundärQb(i) = NDSResult(i - NMember_SekPop)
+            SekundärQb(i) = NDSResult(i - NMember_SekPop).Clone()
         Next i
 
         'SekPop neu sortieren und hinteren Ränge entfernen
