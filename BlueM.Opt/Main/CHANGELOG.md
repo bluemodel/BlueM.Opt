@@ -9,7 +9,8 @@ NEW:
 
 FIXED:
 * Fixed PES algorithm XY tournament selection in all three variants (XY_Discrete, XY_Average, and XY_Average_Discrete)
-* Fixed PES algorithm potential endless loop during mutation of parameters with relationships
+* Fixed PES algorithm endless loop in tournament selection when using too few parents #41
+* Fixed PES algorithm potential endless loop during mutation of parameters with relationships #170
 * Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space
 
 CHANGED:
