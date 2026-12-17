@@ -332,12 +332,7 @@ Public Class ESController
 
                         'SekPop zeichnen
                         '---------------
-                        If Not IsNothing(Sim1) Then
-                            'Umweg über Sim1.OptResult gehen, weil es im PES keine Individuum-IDs gibt (#177)
-                            Call Me.myHauptDiagramm.ZeichneSekPopulation(Sim1.OptResult.getSekPop())
-                        Else
-                            Call Me.myHauptDiagramm.ZeichneSekPopulation(PES1.SekundärQb)
-                        End If
+                        Call Me.myHauptDiagramm.ZeichneSekPopulation(PES1.SekundärQb)
 
                         'Hypervolumen berechnen und Zeichnen
                         '-----------------------------------
