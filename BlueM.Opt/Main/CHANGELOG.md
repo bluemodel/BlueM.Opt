@@ -4,6 +4,7 @@
 Version 3.0.0
 -------------
 NEW:
+* The PES algorithm now also considers constraints in single-objective optimization problems
 * Added new test problems G01 and SingleObjectiveConstraint for testing single objective optimization with constraints
 
 CHANGED:
