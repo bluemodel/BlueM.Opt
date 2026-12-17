@@ -1647,7 +1647,7 @@ Public Class PES
                 PenaltyDistance(i, j) = 0
                 For k = 0 To Me.mProblem.NumPrimObjective - 1
                     TempDistance(k) = Best.Qb(i, PES_iAkt.iAktPop, k) - Best.Qb(j, PES_iAkt.iAktPop, k)
-                    TempDistance(k) = TempDistance(k) '/ MinMax(k)
+                    TempDistance(k) = TempDistance(k) / MinMax(k)
                     TempDistance(k) = TempDistance(k) * TempDistance(k)
                     PenaltyDistance(i, j) = PenaltyDistance(i, j) + TempDistance(k)
                 Next k
