@@ -120,6 +120,105 @@ Public Class TestPES
         CollectionAssert.AreEquivalent({30, 31}, {pes.Best.ID(0, 0), pes.Best.ID(1, 0)})
     End Sub
 
+    <TestMethod>
+    Public Sub EsReproduktion_XYAverageDiversityTournamentHandlesOnlyOneParentLeft()
+        Dim pes = CreatePES(parentCount:=3,
+                            mode:=EVO_MODE.Multi_Objective,
+                            objectiveCount:=2,
+                            reproductionOperator:=PES_REPRODOP.XY_Average,
+                            recombinationCount:=3)
+        Dim parameterField = GetType(PES).GetField("Xe", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(parameterField)
+        Dim parameters = DirectCast(parameterField.GetValue(pes), Double(,,))
+        parameters(0, 0, 0) = 1
+        parameters(0, 1, 0) = 10
+        parameters(0, 2, 0) = 100
+
+        pes.EsReproduktion()
+
+        Assert.AreEqual(37.0, pes.EsGetParameter()(0).Xn, 0.000001)
+    End Sub
+
+    <TestMethod>
+    Public Sub EsReproduktion_XYAverageDiversityTournamentUsesListPositionsForRemoval()
+        Const seed As Integer = 1
+        Dim pes = CreatePES(parentCount:=5,
+                            mode:=EVO_MODE.Multi_Objective,
+                            objectiveCount:=2,
+                            reproductionOperator:=PES_REPRODOP.XY_Average,
+                            recombinationCount:=3)
+        Dim parameterValues = {1.0, 10.0, 100.0, 1000.0, 10000.0}
+        Dim frontField = GetType(PES).GetField("Front", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Dim diversityField = GetType(PES).GetField("Div", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Dim parameterField = GetType(PES).GetField("Xe", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(frontField)
+        Assert.IsNotNull(diversityField)
+        Assert.IsNotNull(parameterField)
+        Dim fronts = DirectCast(frontField.GetValue(pes), Integer(,))
+        Dim diversity = DirectCast(diversityField.GetValue(pes), Double(,))
+        Dim parameters = DirectCast(parameterField.GetValue(pes), Double(,,))
+        Dim controlledFronts = {0, 2, 3, 1, 4}
+
+        Dim parentValues As New List(Of Double)
+        Dim parentFronts As New List(Of Double)
+        Dim parentDiversity As New List(Of Double)
+        For i As Integer = 0 To parameterValues.Length - 1
+            parentValues.Add(parameterValues(i))
+            parameters(0, i, 0) = parameterValues(i)
+            fronts(i, 0) = controlledFronts(i)
+            diversity(i, 0) = 0
+            parentFronts.Add(controlledFronts(i))
+            parentDiversity.Add(0)
+        Next
+
+        Dim expectedValue = GetExpectedXYAverage(parentValues, parentFronts, parentDiversity, seed)
+        Microsoft.VisualBasic.VBMath.Rnd(-seed)
+        pes.EsReproduktion()
+
+        Dim recombinedValue = pes.EsGetParameter()(0).Xn
+        Assert.AreEqual(expectedValue, recombinedValue, 0.000001,
+                        $"XY recombination selected unexpected parents for random seed {seed}.")
+    End Sub
+
+    Private Shared Function GetExpectedXYAverage(parentValues As List(Of Double),
+                                                  parentFronts As List(Of Double),
+                                                  parentDiversity As List(Of Double),
+                                                  seed As Integer) As Double
+        Microsoft.VisualBasic.VBMath.Rnd(-seed)
+
+        Dim remainingParents As New List(Of Integer)(Enumerable.Range(0, parentValues.Count))
+        Dim selectedValue As Double = 0
+        For i As Integer = 0 To 2
+            Dim firstPosition = CInt(Int(remainingParents.Count * Microsoft.VisualBasic.VBMath.Rnd()))
+            Dim secondPosition As Integer
+            Do
+                secondPosition = CInt(Int(remainingParents.Count * Microsoft.VisualBasic.VBMath.Rnd()))
+            Loop While secondPosition = firstPosition
+
+            Dim firstParent = remainingParents(firstPosition)
+            Dim secondParent = remainingParents(secondPosition)
+            Dim selectedPosition As Integer
+            If parentFronts(firstParent) < parentFronts(secondParent) Then
+                selectedPosition = firstPosition
+            ElseIf parentFronts(firstParent) > parentFronts(secondParent) Then
+                selectedPosition = secondPosition
+            ElseIf parentDiversity(firstParent) > parentDiversity(secondParent) Then
+                selectedPosition = firstPosition
+            ElseIf parentDiversity(firstParent) < parentDiversity(secondParent) Then
+                selectedPosition = secondPosition
+            ElseIf CInt(Int(2 * Microsoft.VisualBasic.VBMath.Rnd())) = 0 Then
+                selectedPosition = firstPosition
+            Else
+                selectedPosition = secondPosition
+            End If
+
+            selectedValue += parentValues(remainingParents(selectedPosition)) / 3
+            remainingParents.RemoveAt(selectedPosition)
+        Next
+
+        Return selectedValue
+    End Function
+
     Private Shared Sub AddMultiObjectiveChild(pes As PES, childIndex As Integer, individual As Individuum_PES)
         pes.PES_iAkt.iAktNachf = childIndex
         pes.EsBest(individual)
@@ -128,7 +227,9 @@ Public Class TestPES
     Private Shared Function CreatePES(Optional parentCount As Integer = 1,
                                       Optional constraintCount As Integer = 1,
                                       Optional mode As EVO_MODE = EVO_MODE.Single_Objective,
-                                      Optional objectiveCount As Integer = 1) As PES
+                                      Optional objectiveCount As Integer = 1,
+                                      Optional reproductionOperator As PES_REPRODOP = PES_REPRODOP.Selection,
+                                      Optional recombinationCount As Integer = 1) As PES
         Dim problem As New Problem("Test")
         ReDim problem.List_ObjectiveFunctions(objectiveCount - 1)
         For i As Integer = 0 To objectiveCount - 1
@@ -151,6 +252,8 @@ Public Class TestPES
         settings.PES.setStandard(mode)
         settings.PES.N_Eltern = parentCount
         settings.PES.N_Nachf = Math.Max(2, parentCount + 1)
+        settings.PES.Reproduktionsop = reproductionOperator
+        settings.PES.N_RekombXY = recombinationCount
 
         Dim pes As New PES()
         pes.PesInitialise(settings, problem)
