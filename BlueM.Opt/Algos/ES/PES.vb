@@ -1582,7 +1582,7 @@ Public Class PES
 
         d_mean = 0
 
-        For i = 0 To mSettings.PES.N_Eltern - 2
+        For i = 0 To mSettings.PES.N_Eltern - 1
             d(i) = 1.0E+300
             For j = 0 To i - 1
                 If PenaltyDistance(i, j) < d(i) Then d(i) = PenaltyDistance(i, j)
@@ -1596,7 +1596,7 @@ Public Class PES
         d_mean = d_mean / mSettings.PES.N_Eltern
         NDS_Crowding_Distance_Count = 0
 
-        For i = 0 To mSettings.PES.N_Eltern - 2
+        For i = 0 To mSettings.PES.N_Eltern - 1
             NDS_Crowding_Distance_Count += (d_mean - d(i)) * (d_mean - d(i))
         Next i
 

@@ -91,6 +91,25 @@ Public Class TestPES
     End Sub
 
     <TestMethod>
+    Public Sub NDSCrowdingDistanceCount_IncludesLastParentInMeanAndSpread()
+        Dim pes = CreatePES(parentCount:=3,
+                            mode:=EVO_MODE.Multi_Objective,
+                            objectiveCount:=1)
+        Dim objectiveValues = {0.0, 1.0, 3.0}
+        For i As Integer = 0 To objectiveValues.Length - 1
+            pes.Best.Qb(i, 0, 0) = objectiveValues(i)
+        Next
+
+        Dim countMethod = GetType(PES).GetMethod("NDS_Crowding_Distance_Count", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(countMethod)
+        Dim arguments As Object() = {0.0}
+        Dim distanceSpread = CDbl(countMethod.Invoke(pes, arguments))
+
+        Assert.AreEqual(Math.Sqrt(2.0 / 9.0), distanceSpread, 0.000001)
+        Assert.AreEqual(3.0, CDbl(arguments(0)), 0.000001)
+    End Sub
+
+    <TestMethod>
     Public Sub ParetoCrowdingDistance_SkipsConstantObjectiveDimensions()
         Dim functions = CreateCrowdingDistanceFunctions()
         Dim individuals = CreateCrowdingDistanceIndividuals({0.0, 5.0, 10.0})
