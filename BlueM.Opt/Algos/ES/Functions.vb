@@ -347,6 +347,7 @@ Public Class Functions
 
             fmin = _Individ(StartIndex).PrimObjectives(k)
             fmax = _Individ(EndIndex).PrimObjectives(k)
+            If fmax = fmin Then Continue For
 
             _Individ(StartIndex).Distance = 1.0E+300
             _Individ(EndIndex).Distance = 1.0E+300
@@ -400,6 +401,7 @@ Public Class Functions
 
             fmin = _Individ(StartIndex).PrimObjectives(k)
             fmax = _Individ(EndIndex).PrimObjectives(k)
+            If fmax = fmin Then Continue For
 
             _Individ(StartIndex).Distance = 1.0E+300
             _Individ(EndIndex).Distance = 1.0E+300

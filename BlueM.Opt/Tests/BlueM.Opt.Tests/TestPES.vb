@@ -91,6 +91,37 @@ Public Class TestPES
     End Sub
 
     <TestMethod>
+    Public Sub ParetoCrowdingDistance_SkipsConstantObjectiveDimensions()
+        Dim functions = CreateCrowdingDistanceFunctions()
+        Dim individuals = CreateCrowdingDistanceIndividuals({0.0, 5.0, 10.0})
+
+        functions.Pareto_Crowding_Distance(individuals)
+
+        Assert.AreEqual(1.0, individuals.Single(Function(individual) individual.ID = 2).Distance, 0.000001)
+        Assert.AreEqual(2, individuals.Count(Function(individual) individual.Distance = 1.0E+300))
+        Assert.IsFalse(individuals.Any(Function(individual) Double.IsNaN(individual.Distance)))
+
+        Dim constantIndividuals = CreateCrowdingDistanceIndividuals({5.0, 5.0, 5.0})
+        functions.Pareto_Crowding_Distance(constantIndividuals)
+
+        Assert.IsTrue(constantIndividuals.All(Function(individual) individual.Distance = 0.0))
+    End Sub
+
+    <TestMethod>
+    Public Sub ParetoCrowdingDistanceSort_SkipsConstantObjectiveDimensions()
+        Dim functions = CreateCrowdingDistanceFunctions()
+        Dim individuals = CreateCrowdingDistanceIndividuals({0.0, 5.0, 10.0})
+        Dim sortMethod = GetType(Functions).GetMethod("Pareto_Crowding_Distance_Sort", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(sortMethod)
+
+        sortMethod.Invoke(functions, {individuals, 0, individuals.GetUpperBound(0)})
+
+        Assert.AreEqual(1.0, individuals.Single(Function(individual) individual.ID = 2).Distance, 0.000001)
+        Assert.AreEqual(2, individuals.Count(Function(individual) individual.Distance = 1.0E+300))
+        Assert.IsFalse(individuals.Any(Function(individual) Double.IsNaN(individual.Distance)))
+    End Sub
+
+    <TestMethod>
     Public Sub EsBest_PrefersFeasibleCandidateOverInfeasibleParent()
         Dim pes = CreatePES()
         pes.EsBest(CreateIndividual(1, New List(Of Double) From {-100}, New List(Of Double) From {-1}))
@@ -298,6 +329,32 @@ Public Class TestPES
         Next
 
         Return selectedValue
+    End Function
+
+    Private Shared Function CreateCrowdingDistanceFunctions() As Functions
+        Dim problem As New Problem("Test")
+        ReDim problem.List_ObjectiveFunctions(1)
+        For i As Integer = 0 To problem.List_ObjectiveFunctions.GetUpperBound(0)
+            problem.List_ObjectiveFunctions(i) = New ObjectiveFunction_Series With {
+                .isPrimObjective = True,
+                .Direction = EVO_DIRECTION.Minimization
+            }
+        Next
+        problem.List_Constraintfunctions = {New Constraintfunction()}
+        problem.List_OptParameter = {New OptParameter With {.Min = 0, .Max = 1}}
+
+        Individuum.Initialise(problem)
+        Return New Functions(problem, 0, 3, False, 0, 0, False, 0)
+    End Function
+
+    Private Shared Function CreateCrowdingDistanceIndividuals(objectiveValues As Double()) As Individuum()
+        Dim individuals(objectiveValues.Length - 1) As Individuum
+        For i As Integer = 0 To objectiveValues.Length - 1
+            individuals(i) = New Individuum_PES("test", i + 1) With {
+                .Objectives = {5.0, objectiveValues(i)}
+            }
+        Next
+        Return individuals
     End Function
 
     Private Shared Sub AddMultiObjectiveChild(pes As PES, childIndex As Integer, individual As Individuum_PES)

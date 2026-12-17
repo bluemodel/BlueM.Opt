@@ -1731,6 +1731,7 @@ Public Class PES
 
             fmin = QbTemp(0, PES_iAkt.iAktPop, k)
             fmax = QbTemp(mSettings.PES.N_Eltern - 1, PES_iAkt.iAktPop, k)
+            If fmax = fmin Then Continue For
 
             Distanceb(0) = 1.0E+300
             Distanceb(mSettings.PES.N_Eltern - 1) = 1.0E+300
