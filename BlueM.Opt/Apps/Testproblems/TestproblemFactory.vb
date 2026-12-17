@@ -31,8 +31,10 @@ Public Module TestproblemFactory
         Deb1
         DependentParameters
         FloodMitigation
+        G01
         NDND
         Schwefel24
+        SingleObjectiveConstraint
         SinusFunktion
         ZitzlerDebT1
         ZitzlerDebT2
@@ -63,8 +65,12 @@ Public Module TestproblemFactory
                 testproblem = New DependentParameters()
             Case Testproblems.FloodMitigation
                 testproblem = New FloodMitigation()
+            Case Testproblems.G01
+                testproblem = New G01()
             Case Testproblems.Schwefel24
                 testproblem = New Schwefel24()
+            Case Testproblems.SingleObjectiveConstraint
+                testproblem = New SingleObjectiveConstraint()
             Case Testproblems.SinusFunktion
                 testproblem = New Sinus()
             Case Testproblems.ZitzlerDebT1

@@ -3,6 +3,9 @@
 
 Version 3.0.0
 -------------
+NEW:
+* Added new test problems G01 and SingleObjectiveConstraint for testing single objective optimization with constraints
+
 CHANGED:
 * Upgraded from .NET Framework 4.8 to .NET 10
 * Updated BlueM.Wave to v3.1.1
