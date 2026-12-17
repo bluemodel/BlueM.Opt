@@ -7,6 +7,9 @@ NEW:
 * The PES algorithm now also considers constraints in single-objective optimization problems
 * Added new test problems G01 and SingleObjectiveConstraint for testing single objective optimization with constraints
 
+FIXED:
+* Fixed XY tournament selection in all three variants (XY_Discrete, XY_Average, and XY_Average_Discrete) of the PES algorithm
+
 CHANGED:
 * Upgraded from .NET Framework 4.8 to .NET 10
 * Updated BlueM.Wave to v3.1.1

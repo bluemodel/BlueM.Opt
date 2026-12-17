@@ -439,6 +439,9 @@ Public Class PES
         Dim Elter As Integer
         Dim TournamentElter1 As Integer
         Dim TournamentElter2 As Integer
+        Dim TournamentPosition1 As Integer
+        Dim TournamentPosition2 As Integer
+        Dim selectedPosition As Integer
 
         Select Case mSettings.PES.Reproduktionsop
 
@@ -507,39 +510,38 @@ Public Class PES
                     'Kein Elter darf doppelt gezogen werden
                     If mSettings.PES.Is_DiversityTournament Then
 
-                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        TournamentElter1 = Elternspeicher(R)
+                        TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        TournamentElter1 = Elternspeicher(TournamentPosition1)
 
                         Do
-                            R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While R = TournamentElter1
-                        TournamentElter2 = Elternspeicher(R)
+                            TournamentPosition2 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        Loop While TournamentPosition2 = TournamentPosition1
+                        TournamentElter2 = Elternspeicher(TournamentPosition2)
 
                         If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = TournamentElter1
+                            selectedPosition = TournamentPosition1
                         ElseIf Front(TournamentElter1, PES_iAkt.iAktPop) > Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = TournamentElter2
+                            selectedPosition = TournamentPosition2
                         Else
                             If Div(TournamentElter1, PES_iAkt.iAktPop) > Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                R = TournamentElter1
+                                selectedPosition = TournamentPosition1
                             ElseIf Div(TournamentElter1, PES_iAkt.iAktPop) = Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                R = CInt(Int(2 * Rnd())) 'Zufallsszahl zwischen 0 und 1 
-                                If R = 0 Then
-                                    R = TournamentElter1
+                                If CInt(Int(2 * Rnd())) = 0 Then
+                                    selectedPosition = TournamentPosition1
                                 Else
-                                    R = TournamentElter2
+                                    selectedPosition = TournamentPosition2
                                 End If
                             Else
-                                R = TournamentElter2
+                                selectedPosition = TournamentPosition2
                             End If
                         End If
 
                     Else
-                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        selectedPosition = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                     End If
                     'Kein Elter darf doppelt gezogen werden
-                    Realisierungsspeicher(i) = Elternspeicher(R)
-                    For j = R To mSettings.PES.N_Eltern - 2
+                    Realisierungsspeicher(i) = Elternspeicher(selectedPosition)
+                    For j = selectedPosition To mSettings.PES.N_Eltern - 2
                         Elternspeicher(j) = Elternspeicher(j + 1)
                     Next j
                 Next i
@@ -570,39 +572,38 @@ Public Class PES
                     'Kein Elter darf doppelt gezogen werden
                     If mSettings.PES.Is_DiversityTournament Then
 
-                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        TournamentElter1 = Elternspeicher(R)
+                        TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        TournamentElter1 = Elternspeicher(TournamentPosition1)
 
                         Do
-                            R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While R = TournamentElter1
-                        TournamentElter2 = Elternspeicher(R)
+                            TournamentPosition2 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        Loop While TournamentPosition2 = TournamentPosition1
+                        TournamentElter2 = Elternspeicher(TournamentPosition2)
 
                         If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = TournamentElter1
+                            selectedPosition = TournamentPosition1
                         ElseIf Front(TournamentElter1, PES_iAkt.iAktPop) > Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = TournamentElter2
+                            selectedPosition = TournamentPosition2
                         Else
                             If Div(TournamentElter1, PES_iAkt.iAktPop) > Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                R = TournamentElter1
+                                selectedPosition = TournamentPosition1
                             ElseIf Div(TournamentElter1, PES_iAkt.iAktPop) = Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                R = CInt(Int(2 * Rnd())) 'Zufallsszahl zwischen 0 und 1 
-                                If R = 0 Then
-                                    R = TournamentElter1
+                                If CInt(Int(2 * Rnd())) = 0 Then
+                                    selectedPosition = TournamentPosition1
                                 Else
-                                    R = TournamentElter2
+                                    selectedPosition = TournamentPosition2
                                 End If
                             Else
-                                R = TournamentElter2
+                                selectedPosition = TournamentPosition2
                             End If
                         End If
 
                     Else
-                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        selectedPosition = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                     End If
                     'Kein Elter darf doppelt gezogen werden
-                    Realisierungsspeicher(i) = Elternspeicher(R)
-                    For j = R To mSettings.PES.N_Eltern - 2
+                    Realisierungsspeicher(i) = Elternspeicher(selectedPosition)
+                    For j = selectedPosition To mSettings.PES.N_Eltern - 2
                         Elternspeicher(j) = Elternspeicher(j + 1)
                     Next j
                 Next i
@@ -636,39 +637,38 @@ Public Class PES
                     'Kein Elter darf doppelt gezogen werden
                     If mSettings.PES.Is_DiversityTournament Then
 
-                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        TournamentElter1 = Elternspeicher(R)
+                        TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        TournamentElter1 = Elternspeicher(TournamentPosition1)
 
                         Do
-                            R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While R = TournamentElter1
-                        TournamentElter2 = Elternspeicher(R)
+                            TournamentPosition2 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        Loop While TournamentPosition2 = TournamentPosition1
+                        TournamentElter2 = Elternspeicher(TournamentPosition2)
 
                         If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = TournamentElter1
+                            selectedPosition = TournamentPosition1
                         ElseIf Front(TournamentElter1, PES_iAkt.iAktPop) > Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = TournamentElter2
+                            selectedPosition = TournamentPosition2
                         Else
                             If Div(TournamentElter1, PES_iAkt.iAktPop) > Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                R = TournamentElter1
+                                selectedPosition = TournamentPosition1
                             ElseIf Div(TournamentElter1, PES_iAkt.iAktPop) = Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                R = CInt(Int(2 * Rnd())) 'Zufallsszahl zwischen 0 und 1 
-                                If R = 0 Then
-                                    R = TournamentElter1
+                                If CInt(Int(2 * Rnd())) = 0 Then
+                                    selectedPosition = TournamentPosition1
                                 Else
-                                    R = TournamentElter2
+                                    selectedPosition = TournamentPosition2
                                 End If
                             Else
-                                R = TournamentElter2
+                                selectedPosition = TournamentPosition2
                             End If
                         End If
 
                     Else
-                        R = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
+                        selectedPosition = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
                     End If
                     'Kein Elter darf doppelt gezogen werden
-                    Realisierungsspeicher(i) = Elternspeicher(R)
-                    For j = R To mSettings.PES.N_Eltern - 2
+                    Realisierungsspeicher(i) = Elternspeicher(selectedPosition)
+                    For j = selectedPosition To mSettings.PES.N_Eltern - 2
                         Elternspeicher(j) = Elternspeicher(j + 1)
                     Next j
 
