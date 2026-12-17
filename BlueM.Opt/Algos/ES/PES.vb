@@ -1052,12 +1052,13 @@ Public Class PES
             End If
         Next m
 
-        'Der schlechtetste der besten Qualitätswerte wird bestimmt ; Position -> i
+        'Der schlechteste der besten Qualitätswerte wird bestimmt ; Position -> j
         '(höchster Wert der Kostenfunktion, niedrigster Wert der Spannweite)
         If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
+            '#139: no populations in multi-objective mode allowed
             j = 0
             h2 = Qbpop(0, 1)
-            For m = 2 To mSettings.PES.Pop.N_Popul
+            For m = 1 To mSettings.PES.Pop.N_Popul - 1
                 If Qbpop(m, 1) < h2 Then
                     h2 = Qbpop(m, 1)
                     j = m
