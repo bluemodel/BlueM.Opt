@@ -370,13 +370,20 @@ Public Class Settings_PES
         End Property
 
         ''' <summary>
-        ''' Art der Beurteilung der Populationsgüte (Multiobjective)
+        ''' Art der Beurteilung der Populationsgüte
+        ''' (Single-Objective: Average, Multi-Objective: Crowding oder Span)
         ''' </summary>
         Public Property PopPenalty() As EVO_POP_PENALTY
             Get
                 Return _PopPenalty
             End Get
             Set(ByVal value As EVO_POP_PENALTY)
+                If value = EVO_POP_PENALTY.Worst Then
+                    'The option "Worst" was never implemented (it behaved like "Average") and is no longer supported.
+                    'It can still occur in old settings files and is replaced by "Average"
+                    Log.AddMessage(Log.levels.warning, "The option 'Worst' for the determination of the population quality is no longer supported and has been replaced by 'Average'!")
+                    value = EVO_POP_PENALTY.Average
+                End If
                 _PopPenalty = value
             End Set
         End Property
@@ -484,7 +491,7 @@ Public Class Settings_PES
             Dim Items() As EVO_POP_PENALTY = Array.Empty(Of EVO_POP_PENALTY)()
             Select Case Me._OptModus
                 Case EVO_MODE.Single_Objective
-                    Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average, EVO_POP_PENALTY.Worst}
+                    Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average}
                 Case EVO_MODE.Multi_Objective
                     'TODO: Popgüte bei MultiObjective überflüssig? (#183)
                     Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Crowding, EVO_POP_PENALTY.Span}

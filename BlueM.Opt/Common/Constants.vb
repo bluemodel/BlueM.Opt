@@ -118,7 +118,7 @@ Public Module Constants
     ''' </summary>
     Public Enum EVO_POP_PENALTY As Integer
         Average = 1                             'SingleObjective
-        Worst = 2                               'SingleObjective
+        Worst = 2                               'SingleObjective - not supported: was never implemented, is replaced by Average (only kept for loading old settings files)
         Crowding = 3                            'MultiObjective
         Span = 4                                'MultiObjective
     End Enum

@@ -23,6 +23,9 @@ CHANGED:
 * PES algorithm now validates the number of parents used for X/Y and neighbourhood recombination against the number of parents #41
 * Upgraded from .NET Framework 4.8 to .NET 10
 * Updated BlueM.Wave to v3.1.1
+
+REMOVED:
+* Removed the PES option "Worst" for the determination of the population quality in single-objective mode, which had never been implemented and behaved like "Average". Settings files using this option are loaded with "Average" and a warning
  
 Version 2.7.0
 -------------
