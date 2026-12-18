@@ -25,15 +25,15 @@ Imports BlueM.Opt.Common
 Public Class OptResult
 
     'Allgemeine Einstellungen
-    Private ReadOnly Datensatz As String
+    Private ReadOnly datasetName As String
 
     'Das Problem
     Private ReadOnly mProblem As Problem
 
     'Ergebnisdatenbank
-    Public Ergebnisdb As Boolean = True              'Gibt an, ob die Ergebnisdatenbank geschrieben werden soll
-    Private db_path As String                        'Pfad zur Ergebnisdatenbank
-    Private db As OleDb.OleDbConnection
+    Public storeInDB As Boolean = True              'Gibt an, ob die Ergebnisdatenbank geschrieben werden soll
+    Private dbPath As String                        'Pfad zur Ergebnisdatenbank
+    Private dbConn As OleDb.OleDbConnection
 
     'List of solutions
     Public Solutions As List(Of Individuum)
@@ -58,17 +58,17 @@ Public Class OptResult
     ''' <summary>
     ''' Constructor
     ''' </summary>
-    ''' <param name="Datensatzname"></param>
+    ''' <param name="dataset"></param>
     ''' <param name="prob"></param>
     ''' <param name="createNewMdb"></param>
     ''' <param name="starttime">optional start time to use for the database filename</param>
-    Public Sub New(ByVal Datensatzname As String, ByRef prob As Problem, Optional ByVal createNewMdb As Boolean = True, Optional starttime As DateTime = Nothing)
+    Public Sub New(ByVal dataset As String, ByRef prob As Problem, Optional ByVal createNewMdb As Boolean = True, Optional starttime As DateTime = Nothing)
 
         'Standardmäßig mit Optparametern
         Me.holdsOptparameters = True
 
-        'Datensatzname speichern
-        Me.Datensatz = Datensatzname
+        'Datensatz speichern
+        Me.datasetName = dataset
 
         'Problem speichern
         Me.mProblem = prob
@@ -250,11 +250,11 @@ Public Class OptResult
     ''' <summary>
     ''' Lösungen anhand von IDs holen
     ''' </summary>
-    Private Function getSolutions(IDs As List(Of Integer)) As List(Of Individuum)
+    Private Function getSolutions(ids As List(Of Integer)) As List(Of Individuum)
 
         Dim solutions As New List(Of Individuum)
 
-        For Each id As Integer In IDs
+        For Each id As Integer In ids
             solutions.Add(getSolution(id))
         Next
 
@@ -278,13 +278,13 @@ Public Class OptResult
 
         'Datenbankpfad
         Dim filename As String = $"{datasetname}.BlueM.Opt.{starttime:yyyyMMddHHmm}.mdb"
-        Me.db_path = IO.Path.Combine(workdir, filename)
+        Me.dbPath = IO.Path.Combine(workdir, filename)
 
         'Pfad zur Vorlage
         Dim db_source_path As String = IO.Path.Combine(Application.StartupPath(), "EVO.mdb")
 
         'Datei kopieren
-        My.Computer.FileSystem.CopyFile(db_source_path, Me.db_path, True)
+        My.Computer.FileSystem.CopyFile(db_source_path, Me.dbPath, True)
 
         'Tabellen anpassen
         '-----------------
@@ -314,7 +314,7 @@ Public Class OptResult
         Dim fieldnames As List(Of String)
 
         Call db_connect()
-        Dim command As New OleDbCommand("", db)
+        Dim command As New OleDbCommand("", dbConn)
 
         'Tabelle 'QWerte'
         '----------------
@@ -350,7 +350,7 @@ Public Class OptResult
     Private Sub db_prepare_PES()
 
         Call db_connect()
-        Dim command As New OleDbCommand("", db)
+        Dim command As New OleDbCommand("", dbConn)
 
         'Tabelle 'OptParameter'
         '----------------------
@@ -371,7 +371,7 @@ Public Class OptResult
     ''' Mit Ergebnisdatenbank verbinden
     ''' </summary>
     Private Sub db_connect()
-        Call db_connect(Me.db_path)
+        Call db_connect(Me.dbPath)
     End Sub
 
     ''' <summary>
@@ -381,13 +381,13 @@ Public Class OptResult
         Try
             'Try using Microsoft.Jet.OLEDB.4.0
             Dim ConnectionString As String = "Provider=Microsoft.Jet.OLEDB.4.0;Data Source=" & file
-            db = New OleDb.OleDbConnection(ConnectionString)
-            db.Open()
+            dbConn = New OleDb.OleDbConnection(ConnectionString)
+            dbConn.Open()
         Catch ex As Exception
             'fallback to Microsoft.ACE.OLEDB.12.0
             Dim ConnectionString As String = "Provider=Microsoft.ACE.OLEDB.12.0;Data Source=" & file
-            db = New OleDb.OleDbConnection(ConnectionString)
-            db.Open()
+            dbConn = New OleDb.OleDbConnection(ConnectionString)
+            dbConn.Open()
         End Try
     End Sub
 
@@ -395,7 +395,7 @@ Public Class OptResult
     ''' Verbindung zu Ergebnisdatenbank schließen
     ''' </summary>
     Private Sub db_disconnect()
-        db.Close()
+        dbConn.Close()
     End Sub
 
     ''' <summary>
@@ -409,11 +409,11 @@ Public Class OptResult
         Dim fieldnames As List(Of String)
         Dim fieldvalues As List(Of String)
 
-        Dim command As New OleDbCommand("", db)
+        Dim command As New OleDbCommand("", dbConn)
 
         'Sim schreiben
         '-------------
-        command.CommandText = $"INSERT INTO Sim (ID, Name) VALUES ({ind.ID}, '{Me.Datensatz}');"
+        command.CommandText = $"INSERT INTO Sim (ID, Name) VALUES ({ind.ID}, '{Me.datasetName}');"
         command.ExecuteNonQuery()
 
         'QWerte schreiben 
@@ -462,7 +462,7 @@ Public Class OptResult
 
         Call db_connect()
 
-        Dim command As New OleDbCommand("", db)
+        Dim command As New OleDbCommand("", dbConn)
 
         For Each id As Integer In ids
             command.CommandText = $"INSERT INTO SekPop (Generation, Sim_ID) VALUES ({igen}, {id});"
@@ -489,7 +489,7 @@ Public Class OptResult
 
         q = "SELECT Sim_ID FROM SekPop WHERE Generation = " & iGen
 
-        adapter = New OleDbDataAdapter(q, db)
+        adapter = New OleDbDataAdapter(q, dbConn)
 
         ds = New DataSet("EVO")
         numrows = adapter.Fill(ds, "SekPop")
@@ -524,7 +524,7 @@ Public Class OptResult
         Call db_connect()
 
         Try
-            command = New OleDbCommand("", db) With {
+            command = New OleDbCommand("", dbConn) With {
                 .CommandText = "SELECT MAX(Generation) FROM SekPop"
             }
             igen = command.ExecuteScalar()
@@ -557,7 +557,7 @@ Public Class OptResult
         Try
 
             'Neuen Dateipfad speichern
-            Me.db_path = sourceFile
+            Me.dbPath = sourceFile
 
             Select Case Me.mProblem.Method
                 Case Constants.METH_PES, Constants.METH_HOOKEJEEVES, Constants.METH_METAEVO
@@ -602,7 +602,7 @@ Public Class OptResult
             q = "SELECT Sim.ID, QWerte.*, Constraints.* FROM (Sim LEFT JOIN [Constraints] ON Sim.ID=Constraints.Sim_ID) INNER JOIN QWerte ON Sim.ID=QWerte.Sim_ID ORDER BY Sim.ID"
         End If
 
-        adapter = New OleDbDataAdapter(q, db)
+        adapter = New OleDbDataAdapter(q, dbConn)
 
         ds = New DataSet("EVO")
         numSolutions = adapter.Fill(ds, "Result")
