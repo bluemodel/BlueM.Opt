@@ -330,6 +330,30 @@ Public Class TestPES
         Assert.IsFalse(individuals.Any(Function(individual) Double.IsNaN(individual.Distance)))
     End Sub
 
+    ''' <summary>
+    ''' Distances from earlier calculations (e.g. of secondary population members from previous generations)
+    ''' must not be included in the crowding distance
+    ''' </summary>
+    <TestMethod>
+    Public Sub ParetoCrowdingDistanceSort_IgnoresDistancesFromEarlierCalculations()
+        Dim functions = CreateCrowdingDistanceFunctions()
+        Dim individuals = CreateCrowdingDistanceIndividuals({0.0, 5.0, 10.0})
+        'stale distances, e.g. the middle individual was a boundary solution in an earlier generation
+        individuals(0).Distance = 3.0
+        individuals(1).Distance = 1.0E+300
+        individuals(2).Distance = 7.0
+        Dim sortMethod = GetType(Functions).GetMethod("Pareto_Crowding_Distance_Sort", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(sortMethod)
+
+        sortMethod.Invoke(functions, {individuals, 0, individuals.GetUpperBound(0)})
+
+        Assert.AreEqual(1.0, individuals.Single(Function(individual) individual.ID = 2).Distance, 0.000001)
+        Assert.AreEqual(1.0E+300, individuals.Single(Function(individual) individual.ID = 1).Distance)
+        Assert.AreEqual(1.0E+300, individuals.Single(Function(individual) individual.ID = 3).Distance)
+        'sorted by descending distance: the middle individual comes last
+        Assert.AreEqual(2, individuals(2).ID)
+    End Sub
+
     <TestMethod>
     Public Sub EsBest_PrefersFeasibleCandidateOverInfeasibleParent()
         Dim pes = CreatePES()

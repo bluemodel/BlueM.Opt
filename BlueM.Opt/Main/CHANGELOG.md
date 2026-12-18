@@ -15,6 +15,7 @@ FIXED:
 * Fixed PES algorithm random start values violating parameter relationships #170
 * Fixed test problem DependentParameters having start values that violate its parameter relationship #170
 * Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space
+* Fixed PES algorithm crowding distances of the secondary population accumulating over generations, which caused old and former boundary solutions to be preferred when limiting the size of the secondary population
 * Fixed PES algorithm neighbourhood recombination not using normalized objective differences when calculating distances
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 

@@ -334,6 +334,12 @@ Public Class Functions
         Dim swap As Individuum
         Dim fmin, fmax As Double
 
+        'Reset the distances, the individuals may still have distances from earlier calculations
+        '(e.g. members of the secondary population from previous generations)
+        For i = StartIndex To EndIndex
+            _Individ(i).Distance = 0.0
+        Next i
+
         For k = 0 To Me.mProblem.NumPrimObjective - 1
             For i = StartIndex To EndIndex
                 For j = StartIndex To EndIndex
