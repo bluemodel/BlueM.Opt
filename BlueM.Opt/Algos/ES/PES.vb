@@ -636,7 +636,7 @@ Public Class PES
                 Dim candidates = Enumerable.Range(0, mSettings.PES.N_Eltern).ToArray()
                 Elter = candidates(SelectParentPosition(candidates))
 
-                If Elter = 0 Or Elter = mSettings.PES.N_Eltern - 1 Then
+                If IsNeighbourhoodEdgeParent(Elter) Then
                     For v = 0 To Me.mProblem.NumOptParams - 1
                         'Selektion der Schrittweite
                         AktPara(v).Dn = De(v, Elter, PES_iAkt.iAktPop)
@@ -1531,6 +1531,29 @@ Public Class PES
         Next i
 
     End Sub
+
+    ''' <summary>
+    ''' Determines whether a parent is an edge parent of the front for neighbourhood recombination
+    ''' (edge parents only have neighbours on one side and are therefore not recombined, but only mutated).
+    ''' A parent is an edge parent if it has the smallest or largest value of all parents in at least one objective.
+    ''' Objectives in which all parents have the same value do not define edges.
+    ''' </summary>
+    ''' <param name="parent">index of the parent</param>
+    Private Function IsNeighbourhoodEdgeParent(ByVal parent As Integer) As Boolean
+
+        For k As Integer = 0 To Me.mProblem.NumPrimObjective - 1
+            Dim value As Double = Best.Qb(parent, PES_iAkt.iAktPop, k)
+            Dim minValue As Double = value
+            Dim maxValue As Double = value
+            For j As Integer = 0 To mSettings.PES.N_Eltern - 1
+                minValue = Math.Min(minValue, Best.Qb(j, PES_iAkt.iAktPop, k))
+                maxValue = Math.Max(maxValue, Best.Qb(j, PES_iAkt.iAktPop, k))
+            Next
+            If maxValue > minValue AndAlso (value = minValue OrElse value = maxValue) Then Return True
+        Next
+        Return False
+
+    End Function
 
     ''' <summary>
     ''' Neighbourhood_Eltern

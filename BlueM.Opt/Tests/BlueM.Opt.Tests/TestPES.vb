@@ -198,6 +198,34 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' Edge parents of the front for neighbourhood recombination are determined by their objective values
+    ''' (smallest or largest value in at least one objective), not by their position in the parent array.
+    ''' Objectives in which all parents have the same value do not define edges.
+    ''' </summary>
+    <TestMethod>
+    Public Sub IsNeighbourhoodEdgeParent_UsesObjectiveValues()
+        Dim pes = CreatePES(parentCount:=5,
+                            mode:=EVO_MODE.Multi_Objective,
+                            objectiveCount:=2,
+                            reproductionOperator:=PES_REPRODOP.Neighbourhood,
+                            recombinationCount:=2)
+        'the edges of the front (objective 1 = 0 and 4) are not at index 0 and 4
+        Dim objective1 = {2.0, 0.0, 3.0, 4.0, 1.0}
+        For i As Integer = 0 To 4
+            pes.Best.Qb(i, 0, 0) = objective1(i)
+            pes.Best.Qb(i, 0, 1) = 5.0 'constant objective
+        Next
+
+        Dim method = GetType(PES).GetMethod("IsNeighbourhoodEdgeParent", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(method)
+
+        Dim expected = {False, True, False, True, False}
+        For parent As Integer = 0 To 4
+            Assert.AreEqual(expected(parent), CBool(method.Invoke(pes, New Object() {parent})), $"Parent {parent}")
+        Next
+    End Sub
+
+    ''' <summary>
     ''' Normally distributed random numbers must be finite and have the requested mean and standard deviation
     ''' </summary>
     <TestMethod>

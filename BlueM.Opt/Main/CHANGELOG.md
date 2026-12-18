@@ -21,6 +21,7 @@ FIXED:
 * Fixed PES algorithm normally distributed random numbers used for mutation potentially being NaN
 * Fixed PES algorithm neighbourhood recombination not using normalized objective differences when calculating distances
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
+* Fixed PES algorithm neighbourhood recombination determining the edge solutions of the front (which are only mutated, not recombined) by their position in the parent array instead of by their objective values
 
 CHANGED:
 * PES algorithm diversity tournament selection is now only available for multi-objective problems; in single-objective mode it had no effect, since fronts and diversity values only exist in multi-objective mode
