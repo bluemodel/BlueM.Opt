@@ -11,6 +11,7 @@ FIXED:
 * Fixed PES algorithm XY tournament selection in all three variants (XY_Discrete, XY_Average, and XY_Average_Discrete)
 * Fixed PES algorithm endless loop in tournament selection when using too few parents #41
 * Fixed PES algorithm potential endless loop during mutation of parameters with relationships (a warning is now logged when no valid parameter set can be generated) #170
+* Fixed PES algorithm discrete recombination producing parameter sets that violate parameter relationships (parameters with a relationship are now inherited from the same parent as their reference parameter) #170
 * Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space
 * Fixed PES algorithm neighbourhood recombination not using normalized objective differences when calculating distances
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent

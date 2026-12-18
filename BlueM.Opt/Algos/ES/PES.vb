@@ -466,7 +466,11 @@ Public Class PES
             Case PES_REPRODOP.XX_Discrete 'Multi-Rekombination, diskret
 
                 For v = 0 To Me.mProblem.NumOptParams - 1
-                    R = Int(mSettings.PES.N_Eltern * Rnd())
+                    'Parameters with a relationship are inherited from the same parent as their reference parameter,
+                    'so that recombination can not violate the relationship
+                    If v = 0 OrElse AktPara(v).Beziehung = Relationship.none Then
+                        R = Int(mSettings.PES.N_Eltern * Rnd())
+                    End If
                     'Selektion der Schrittweite
                     AktPara(v).Dn = De(v, R, PES_iAkt.iAktPop)
                     'Selektion des Elter
@@ -490,7 +494,11 @@ Public Class PES
             Case PES_REPRODOP.XX_Average_Discrete
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     AktPara(v).Dn = 0
-                    R = Int(mSettings.PES.N_Eltern * Rnd())
+                    'Parameters with a relationship are inherited from the same parent as their reference parameter,
+                    'so that recombination can not violate the relationship
+                    If v = 0 OrElse AktPara(v).Beziehung = Relationship.none Then
+                        R = Int(mSettings.PES.N_Eltern * Rnd())
+                    End If
                     'Mittelung der Schrittweite
                     For n = 0 To mSettings.PES.N_Eltern - 1
                         AktPara(v).Dn = AktPara(v).Dn + (De(v, n, PES_iAkt.iAktPop) / mSettings.PES.N_Eltern)
@@ -503,7 +511,11 @@ Public Class PES
                 'Auswahl der Y-Eltern (kein Elter darf doppelt gezogen werden)
                 Realisierungsspeicher = SelectXYParents()
                 For v = 0 To Me.mProblem.NumOptParams - 1
-                    R = CInt(Int(mSettings.PES.N_RekombXY * Rnd()))
+                    'Parameters with a relationship are inherited from the same parent as their reference parameter,
+                    'so that recombination can not violate the relationship
+                    If v = 0 OrElse AktPara(v).Beziehung = Relationship.none Then
+                        R = CInt(Int(mSettings.PES.N_RekombXY * Rnd()))
+                    End If
                     'Selektion der Schrittweite
                     AktPara(v).Dn = De(v, Realisierungsspeicher(R), PES_iAkt.iAktPop)
                     'Selektion des Elter
@@ -531,7 +543,11 @@ Public Class PES
                 Realisierungsspeicher = SelectXYParents()
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     AktPara(v).Dn = 0
-                    R = CInt(Int(mSettings.PES.N_RekombXY * Rnd()))
+                    'Parameters with a relationship are inherited from the same parent as their reference parameter,
+                    'so that recombination can not violate the relationship
+                    If v = 0 OrElse AktPara(v).Beziehung = Relationship.none Then
+                        R = CInt(Int(mSettings.PES.N_RekombXY * Rnd()))
+                    End If
                     'Mittelung der Schrittweite
                     For n = 0 To mSettings.PES.N_RekombXY - 1
                         AktPara(v).Dn = AktPara(v).Dn + (De(v, Realisierungsspeicher(n), PES_iAkt.iAktPop) / mSettings.PES.N_RekombXY)
@@ -568,7 +584,11 @@ Public Class PES
                         '                     Xe(v, IndexEltern(2), Eigenschaft.iaktuellePopulation) * (1 - Faktor)
                         'Loop While (Eigenschaft.Xn(v) <= Eigenschaft.Xmin(v) Or Eigenschaft.Xn(v) > Eigenschaft.Xmax(v))
 
-                        R = Int(mSettings.PES.N_RekombXY * Rnd())
+                        'Parameters with a relationship are inherited from the same parent as their reference parameter,
+                        'so that recombination can not violate the relationship
+                        If v = 0 OrElse AktPara(v).Beziehung = Relationship.none Then
+                            R = Int(mSettings.PES.N_RekombXY * Rnd())
+                        End If
                         'Selektion der Schrittweite
                         AktPara(v).Dn = De(v, IndexEltern(R), PES_iAkt.iAktPop)
                         'Selektion des Elter

@@ -494,6 +494,48 @@ Public Class TestPES
         Next
     End Sub
 
+    ''' <summary>
+    ''' Discrete recombination must inherit a parameter with a relationship from the same parent
+    ''' as its reference parameter, so that the recombined parameter set does not violate the relationship
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsReproduktion_DiscreteRecombinationInheritsRelatedParametersFromSameParent()
+        Dim operators = {
+            PES_REPRODOP.XX_Discrete,
+            PES_REPRODOP.XX_Average_Discrete,
+            PES_REPRODOP.XY_Discrete,
+            PES_REPRODOP.XY_Average_Discrete,
+            PES_REPRODOP.Neighbourhood
+        }
+        For Each reproductionOperator In operators
+            Dim isNeighbourhood = (reproductionOperator = PES_REPRODOP.Neighbourhood)
+            Dim pes = CreatePES(parentCount:=4,
+                                mode:=If(isNeighbourhood, EVO_MODE.Multi_Objective, EVO_MODE.Single_Objective),
+                                objectiveCount:=If(isNeighbourhood, 2, 1),
+                                reproductionOperator:=reproductionOperator,
+                                recombinationCount:=If(isNeighbourhood, 2, 3),
+                                parameterCount:=2,
+                                relationship:=Constants.Relationship.smaller_than)
+            'every parent satisfies p1 < p0, but p1 of a parent is larger than p0 of the other parents
+            Dim values = GetPrivateField(Of Double(,,))(pes, "Xe")
+            Dim stepSizes = GetPrivateField(Of Double(,,))(pes, "De")
+            For parent As Integer = 0 To 3
+                values(0, parent, 0) = 0.2 * (parent + 1)
+                values(1, parent, 0) = 0.2 * (parent + 1) - 0.1
+                stepSizes(0, parent, 0) = 0.1
+                stepSizes(1, parent, 0) = 0.1
+            Next
+
+            For seed As Integer = 1 To 20
+                Microsoft.VisualBasic.VBMath.Rnd(-seed)
+                pes.EsReproduktion()
+                Dim parameters = pes.EsGetParameter()
+                Assert.AreEqual(parameters(0).Xn - 0.1, parameters(1).Xn, 0.000001,
+                                $"{reproductionOperator}, seed {seed}: p0 = {parameters(0).Xn}, p1 = {parameters(1).Xn}")
+            Next
+        Next
+    End Sub
+
     <TestMethod>
     Public Sub EsReproduktion_XYVariantsHandleOnlyOneParentLeft()
         Dim operators = {
@@ -648,7 +690,8 @@ Public Class TestPES
                                       Optional mutationOperator As PES_MUTATIONSOP = PES_MUTATIONSOP.Rechenberg,
                                       Optional useStepSizeVector As Boolean = False,
                                       Optional populationCount As Integer = 1,
-                                      Optional populationParentCount As Integer = 1) As PES
+                                      Optional populationParentCount As Integer = 1,
+                                      Optional relationship As Constants.Relationship = Constants.Relationship.none) As PES
         Dim problem As New Problem("Test")
         ReDim problem.List_ObjectiveFunctions(objectiveCount - 1)
         For i As Integer = 0 To objectiveCount - 1
@@ -671,6 +714,10 @@ Public Class TestPES
             optParameters(1).Min = 1
             optParameters(1).Max = 1
             optParameters(1).Beziehung = Constants.Relationship.smaller_than
+        End If
+        If relationship <> Constants.Relationship.none Then
+            'parameter 1 has a relationship to parameter 0
+            optParameters(1).Beziehung = relationship
         End If
         problem.List_OptParameter = optParameters
 
