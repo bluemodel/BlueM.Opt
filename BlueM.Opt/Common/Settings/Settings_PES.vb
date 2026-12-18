@@ -120,7 +120,7 @@ Public Class Settings_PES
             _Reproduktionsoperator = value
             'Diversity Tournament aktualisieren
             Select Case Me.Reproduktionsop
-                Case PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.Neighborhood, PES_REPRODOP.XY_Average_Discrete
+                Case PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.Neighbourhood, PES_REPRODOP.XY_Average_Discrete
                     Me.Is_DiversityTournament = True
                 Case Else
                     Me.Is_DiversityTournament = False
@@ -502,7 +502,7 @@ Public Class Settings_PES
     Public ReadOnly Property RecombXYEnabled() As Boolean
         Get
             Select Case Me.Reproduktionsop
-                Case PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.Neighborhood, PES_REPRODOP.XY_Average_Discrete
+                Case PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.Neighbourhood, PES_REPRODOP.XY_Average_Discrete
                     Return True
                 Case Else
                     Return False

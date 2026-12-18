@@ -89,7 +89,7 @@ Public Module Constants
         XX_Average = 3                          'Rekombination nach x/x-Schema, mittelwertbildung der Gene über y-Eltern
         XY_Discrete = 4                         'Rekombination nach x/y-Schema, diskretes vertauschen der Gene
         XY_Average = 5                          'Rekombination nach x/y-Schema, mittelwertbildung der Gene über y-Eltern
-        Neighborhood = 6                        'Neighborhood-Rekombination
+        Neighbourhood = 6                       'Neighbourhood-Rekombination
         XX_Average_Discrete = 7                 'Rekombination nach x/x-Schema, diskretes vertauschen der Gene, miteln der Strategieparameter 
         XY_Average_Discrete = 8                 'Rekombination nach x/y-Schema, diskretes vertauschen der Gene, miteln der Strategieparameter
     End Enum

@@ -160,8 +160,8 @@ Public Class PES
         If settings.PES.N_Nachf < 1 Then
             Throw New Exception("The number of children can not be less than 1!")
         End If
-        If settings.PES.OptModus = EVO_MODE.Single_Objective And settings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
-            Throw New Exception("The option 'Neighborhood' for the determination of parents can not be used for single objective problems!")
+        If settings.PES.OptModus = EVO_MODE.Single_Objective And settings.PES.Reproduktionsop = PES_REPRODOP.Neighbourhood Then
+            Throw New Exception("The option 'Neighbourhood' for the determination of parents can not be used for single objective problems!")
         End If
         If settings.PES.N_RekombXY < 1 Then
             Throw New Exception("The value for the X/Y recombination can not be less than 1!")
@@ -230,7 +230,7 @@ Public Class PES
         'NDSorting wird nur benötigt, falls eine Paretofront approximiert wird
         If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
             NDSorting = Individuum.New_Indi_Array(Individuum.Individuumsklassen.Individuum_PES, mSettings.PES.N_Eltern + mSettings.PES.N_Nachf, "NDSorting")
-            If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
+            If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighbourhood Then
                 ReDim PenaltyDistance(mSettings.PES.N_Eltern - 1, mSettings.PES.N_Eltern - 1)
                 ReDim Distanceb(mSettings.PES.N_Eltern - 1)
             End If
@@ -684,7 +684,7 @@ Public Class PES
                     AktPara(v).Xn = Xe(v, Realisierungsspeicher(R), PES_iAkt.iAktPop)
                 Next v
 
-            Case PES_REPRODOP.Neighborhood 'Neighbourhood Rekombination
+            Case PES_REPRODOP.Neighbourhood 'Neighbourhood Rekombination
 
                 'Z1 = Int(Settings.PES.n_Eltern * Rnd())
                 'Do
@@ -1362,7 +1362,7 @@ Public Class PES
 
             '6: Sortierung der Lösungen ist nur für Neighbourhood-Rekombination notwendig
             '----------------------------------------------------------------------------
-            If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighborhood Then
+            If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighbourhood Then
                 Call Neighbourhood_AbstandsArray()
                 Call Neighbourhood_Crowding_Distance()
             End If
