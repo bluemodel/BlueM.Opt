@@ -17,6 +17,7 @@ FIXED:
 * Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space
 * Fixed PES algorithm crowding distances of the secondary population accumulating over generations, which caused old and former boundary solutions to be preferred when limiting the size of the secondary population
 * Fixed PES algorithm comma strategy in multi-objective mode: parents of the previous generation that were feasible could dominate infeasible children and end up in the secondary population with invalid objective values
+* Fixed PES algorithm normally distributed random numbers used for mutation potentially being NaN
 * Fixed PES algorithm neighbourhood recombination not using normalized objective differences when calculating distances
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 

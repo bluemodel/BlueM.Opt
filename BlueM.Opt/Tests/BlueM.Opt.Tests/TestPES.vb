@@ -198,6 +198,26 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' Normally distributed random numbers must be finite and have the requested mean and standard deviation
+    ''' </summary>
+    <TestMethod>
+    Public Sub NormalDistributationRND_ReturnsFiniteNormallyDistributedValues()
+        Const n As Integer = 100000
+        Const sd As Double = 2.0
+        Const mean As Double = 3.0
+        Microsoft.VisualBasic.VBMath.Rnd(-1)
+        Dim values(n - 1) As Double
+        For i As Integer = 0 To n - 1
+            values(i) = PES.NormalDistributationRND(sd, mean)
+            Assert.IsFalse(Double.IsNaN(values(i)) OrElse Double.IsInfinity(values(i)), $"Value {i} is not finite")
+        Next
+        Dim actualMean = values.Average()
+        Dim actualSd = Math.Sqrt(values.Select(Function(x) (x - actualMean) ^ 2).Sum() / (n - 1))
+        Assert.AreEqual(mean, actualMean, 0.05)
+        Assert.AreEqual(sd, actualSd, 0.05)
+    End Sub
+
+    ''' <summary>
     ''' A starting step size of 0 (or less) must be rejected, because no mutation would take place
     ''' </summary>
     <TestMethod>
