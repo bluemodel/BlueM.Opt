@@ -445,16 +445,10 @@ Public Class PES
     ''' </summary>
     Public Sub EsReproduktion()
 
-        Dim i, v, n, j As Integer
+        Dim v, n As Integer
         Dim R As Integer                                   'Zufälliger Integer Wert
         Dim Realisierungsspeicher() As Integer
-        Dim Elternspeicher() As Integer
         Dim Elter As Integer
-        Dim TournamentElter1 As Integer
-        Dim TournamentElter2 As Integer
-        Dim TournamentPosition1 As Integer
-        Dim TournamentPosition2 As Integer
-        Dim selectedPosition As Integer
 
         Select Case mSettings.PES.Reproduktionsop
 
@@ -506,60 +500,8 @@ Public Class PES
                 Next v
 
             Case PES_REPRODOP.XY_Discrete 'Multi-Rekombination nach X/Y-Schema, diskrete Vertauschung
-                'Realisierungsspeicher und Elternspeicher initialisieren
-                'Anzahl der benötigten Eltern (Y)
-                ReDim Realisierungsspeicher(mSettings.PES.N_RekombXY - 1)
-                'Anzahl der Verfügbaren Eltern (n_Eltern)
-                ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
-                'Setzen der Eltern Indizes
-                For i = 0 To mSettings.PES.N_Eltern - 1
-                    Elternspeicher(i) = i
-                Next
-                'Auswahl der Y-Eltern
-                For i = 0 To mSettings.PES.N_RekombXY - 1
-                    '1. Runde erlaubt Auswahl aus allen Eltern
-                    '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
-                    'usw.
-                    'Kein Elter darf doppelt gezogen werden
-                    If mSettings.PES.N_Eltern - i = 1 Then
-                        selectedPosition = 0
-                    ElseIf mSettings.PES.Is_DiversityTournament Then
-
-                        TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        TournamentElter1 = Elternspeicher(TournamentPosition1)
-
-                        Do
-                            TournamentPosition2 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While TournamentPosition2 = TournamentPosition1
-                        TournamentElter2 = Elternspeicher(TournamentPosition2)
-
-                        If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            selectedPosition = TournamentPosition1
-                        ElseIf Front(TournamentElter1, PES_iAkt.iAktPop) > Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            selectedPosition = TournamentPosition2
-                        Else
-                            If Div(TournamentElter1, PES_iAkt.iAktPop) > Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                selectedPosition = TournamentPosition1
-                            ElseIf Div(TournamentElter1, PES_iAkt.iAktPop) = Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                If CInt(Int(2 * Rnd())) = 0 Then
-                                    selectedPosition = TournamentPosition1
-                                Else
-                                    selectedPosition = TournamentPosition2
-                                End If
-                            Else
-                                selectedPosition = TournamentPosition2
-                            End If
-                        End If
-
-                    Else
-                        selectedPosition = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                    End If
-                    'Kein Elter darf doppelt gezogen werden
-                    Realisierungsspeicher(i) = Elternspeicher(selectedPosition)
-                    For j = selectedPosition To mSettings.PES.N_Eltern - 2
-                        Elternspeicher(j) = Elternspeicher(j + 1)
-                    Next j
-                Next i
+                'Auswahl der Y-Eltern (kein Elter darf doppelt gezogen werden)
+                Realisierungsspeicher = SelectXYParents()
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     R = CInt(Int(mSettings.PES.N_RekombXY * Rnd()))
                     'Selektion der Schrittweite
@@ -570,60 +512,8 @@ Public Class PES
 
             Case PES_REPRODOP.XY_Average 'Multi-Rekombination nach X/Y-Schema, Mittelung der Gene
 
-                'Realisierungsspeicher und Elternspeicher initialisieren
-                'Anzahl der benötigten Eltern (Y)
-                ReDim Realisierungsspeicher(mSettings.PES.N_RekombXY - 1)
-                'Anzahl der Verfügbaren Eltern (n_Eltern)
-                ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
-                'Setzen der Eltern Indizes
-                For i = 0 To mSettings.PES.N_Eltern - 1
-                    Elternspeicher(i) = i
-                Next
-                'Auswahl der Y-Eltern
-                For i = 0 To mSettings.PES.N_RekombXY - 1
-                    '1. Runde erlaubt Auswahl aus allen Eltern
-                    '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
-                    'usw.
-                    'Kein Elter darf doppelt gezogen werden
-                    If mSettings.PES.N_Eltern - i = 1 Then
-                        selectedPosition = 0
-                    ElseIf mSettings.PES.Is_DiversityTournament Then
-
-                        TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        TournamentElter1 = Elternspeicher(TournamentPosition1)
-
-                        Do
-                            TournamentPosition2 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While TournamentPosition2 = TournamentPosition1
-                        TournamentElter2 = Elternspeicher(TournamentPosition2)
-
-                        If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            selectedPosition = TournamentPosition1
-                        ElseIf Front(TournamentElter1, PES_iAkt.iAktPop) > Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            selectedPosition = TournamentPosition2
-                        Else
-                            If Div(TournamentElter1, PES_iAkt.iAktPop) > Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                selectedPosition = TournamentPosition1
-                            ElseIf Div(TournamentElter1, PES_iAkt.iAktPop) = Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                If CInt(Int(2 * Rnd())) = 0 Then
-                                    selectedPosition = TournamentPosition1
-                                Else
-                                    selectedPosition = TournamentPosition2
-                                End If
-                            Else
-                                selectedPosition = TournamentPosition2
-                            End If
-                        End If
-
-                    Else
-                        selectedPosition = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                    End If
-                    'Kein Elter darf doppelt gezogen werden
-                    Realisierungsspeicher(i) = Elternspeicher(selectedPosition)
-                    For j = selectedPosition To mSettings.PES.N_Eltern - 2
-                        Elternspeicher(j) = Elternspeicher(j + 1)
-                    Next j
-                Next i
+                'Auswahl der Y-Eltern (kein Elter darf doppelt gezogen werden)
+                Realisierungsspeicher = SelectXYParents()
 
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     AktPara(v).Dn = 0
@@ -637,61 +527,8 @@ Public Class PES
                 Next v
 
             Case PES_REPRODOP.XY_Average_Discrete
-                'Realisierungsspeicher und Elternspeicher initialisieren
-                'Anzahl der benötigten Eltern (Y)
-                ReDim Realisierungsspeicher(mSettings.PES.N_RekombXY - 1)
-                'Anzahl der Verfügbaren Eltern (n_Eltern)
-                ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
-                'Setzen der Eltern Indizes
-                For i = 0 To mSettings.PES.N_Eltern - 1
-                    Elternspeicher(i) = i
-                Next
-                'Auswahl der Y-Eltern
-                For i = 0 To mSettings.PES.N_RekombXY - 1
-                    '1. Runde erlaubt Auswahl aus allen Eltern
-                    '2. Runde hat nur noch n_Eltern - 1 zur Verfügung
-                    'usw.
-                    'Kein Elter darf doppelt gezogen werden
-                    If mSettings.PES.N_Eltern - i = 1 Then
-                        selectedPosition = 0
-                    ElseIf mSettings.PES.Is_DiversityTournament Then
-
-                        TournamentPosition1 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        TournamentElter1 = Elternspeicher(TournamentPosition1)
-
-                        Do
-                            TournamentPosition2 = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                        Loop While TournamentPosition2 = TournamentPosition1
-                        TournamentElter2 = Elternspeicher(TournamentPosition2)
-
-                        If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            selectedPosition = TournamentPosition1
-                        ElseIf Front(TournamentElter1, PES_iAkt.iAktPop) > Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                            selectedPosition = TournamentPosition2
-                        Else
-                            If Div(TournamentElter1, PES_iAkt.iAktPop) > Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                selectedPosition = TournamentPosition1
-                            ElseIf Div(TournamentElter1, PES_iAkt.iAktPop) = Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                                If CInt(Int(2 * Rnd())) = 0 Then
-                                    selectedPosition = TournamentPosition1
-                                Else
-                                    selectedPosition = TournamentPosition2
-                                End If
-                            Else
-                                selectedPosition = TournamentPosition2
-                            End If
-                        End If
-
-                    Else
-                        selectedPosition = CInt(Int((mSettings.PES.N_Eltern - i) * Rnd()))
-                    End If
-                    'Kein Elter darf doppelt gezogen werden
-                    Realisierungsspeicher(i) = Elternspeicher(selectedPosition)
-                    For j = selectedPosition To mSettings.PES.N_Eltern - 2
-                        Elternspeicher(j) = Elternspeicher(j + 1)
-                    Next j
-
-                Next i
+                'Auswahl der Y-Eltern (kein Elter darf doppelt gezogen werden)
+                Realisierungsspeicher = SelectXYParents()
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     AktPara(v).Dn = 0
                     R = CInt(Int(mSettings.PES.N_RekombXY * Rnd()))
@@ -705,45 +542,9 @@ Public Class PES
 
             Case PES_REPRODOP.Neighbourhood 'Neighbourhood Rekombination
 
-                'Anzahl der Verfügbaren Eltern (n_Eltern)
-                ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
-                'Setzen der Eltern Indizes
-                For i = 0 To mSettings.PES.N_Eltern - 1
-                    Elternspeicher(i) = i
-                Next
-                If mSettings.PES.Is_DiversityTournament Then
-
-                    R = CInt(Int(mSettings.PES.N_Eltern * Rnd()))
-                    TournamentElter1 = Elternspeicher(R)
-
-                    Do
-                        R = CInt(Int(mSettings.PES.N_Eltern * Rnd()))
-                    Loop While R = TournamentElter1
-                    TournamentElter2 = Elternspeicher(R)
-
-                    If Front(TournamentElter1, PES_iAkt.iAktPop) < Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                        R = TournamentElter1
-                    ElseIf Front(TournamentElter1, PES_iAkt.iAktPop) > Front(TournamentElter2, PES_iAkt.iAktPop) Then
-                        R = TournamentElter2
-                    Else
-                        If Div(TournamentElter1, PES_iAkt.iAktPop) > Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = TournamentElter1
-                        ElseIf Div(TournamentElter1, PES_iAkt.iAktPop) = Div(TournamentElter2, PES_iAkt.iAktPop) Then
-                            R = CInt(Int(2 * Rnd())) 'Zufallsszahl zwischen 0 und 1 
-                            If R = 0 Then
-                                R = TournamentElter1
-                            Else
-                                R = TournamentElter2
-                            End If
-                        Else
-                            R = TournamentElter2
-                        End If
-                    End If
-                Else
-                    R = CInt(Int(mSettings.PES.N_Eltern * Rnd()))
-                End If
-
-                Elter = R
+                'Auswahl des Elter (Diversity-Tournament oder zufällig)
+                Dim candidates = Enumerable.Range(0, mSettings.PES.N_Eltern).ToArray()
+                Elter = candidates(SelectParentPosition(candidates))
 
                 If Elter = 0 Or Elter = mSettings.PES.N_Eltern - 1 Then
                     For v = 0 To Me.mProblem.NumOptParams - 1
@@ -777,6 +578,71 @@ Public Class PES
         End Select
 
     End Sub
+
+    ''' <summary>
+    ''' Selects N_RekombXY different parents for X/Y recombination (without replacement)
+    ''' </summary>
+    ''' <returns>the indices of the selected parents</returns>
+    Private Function SelectXYParents() As Integer()
+
+        Dim candidates As New List(Of Integer)(Enumerable.Range(0, mSettings.PES.N_Eltern))
+        Dim selectedParents(mSettings.PES.N_RekombXY - 1) As Integer
+        Dim position As Integer
+
+        For i As Integer = 0 To mSettings.PES.N_RekombXY - 1
+            '1. Runde erlaubt Auswahl aus allen Eltern, 2. Runde hat nur noch n_Eltern - 1 zur Verfügung, usw.
+            position = SelectParentPosition(candidates)
+            selectedParents(i) = candidates(position)
+            'Kein Elter darf doppelt gezogen werden
+            candidates.RemoveAt(position)
+        Next
+
+        Return selectedParents
+
+    End Function
+
+    ''' <summary>
+    ''' Selects a parent from a list of candidates.
+    ''' If the diversity tournament is activated, two different candidates are drawn at random:
+    ''' the one on the better (lower) front wins; if both are on the same front, the one with
+    ''' the larger diversity (crowding distance) wins; remaining ties are decided at random.
+    ''' Otherwise, a candidate is drawn at random.
+    ''' </summary>
+    ''' <param name="candidates">the indices of the candidate parents</param>
+    ''' <returns>the position of the selected parent in the list of candidates</returns>
+    Private Function SelectParentPosition(ByVal candidates As IList(Of Integer)) As Integer
+
+        Dim count As Integer = candidates.Count
+        Dim position1, position2 As Integer
+        Dim parent1, parent2 As Integer
+
+        'Only one candidate left: neither a tournament nor a random selection is possible #41
+        If count = 1 Then Return 0
+
+        If Not mSettings.PES.Is_DiversityTournament Then
+            Return CInt(Int(count * Rnd()))
+        End If
+
+        position1 = CInt(Int(count * Rnd()))
+        Do
+            position2 = CInt(Int(count * Rnd()))
+        Loop While position2 = position1
+        parent1 = candidates(position1)
+        parent2 = candidates(position2)
+
+        If Front(parent1, PES_iAkt.iAktPop) < Front(parent2, PES_iAkt.iAktPop) Then
+            Return position1
+        ElseIf Front(parent1, PES_iAkt.iAktPop) > Front(parent2, PES_iAkt.iAktPop) Then
+            Return position2
+        ElseIf Div(parent1, PES_iAkt.iAktPop) > Div(parent2, PES_iAkt.iAktPop) Then
+            Return position1
+        ElseIf Div(parent1, PES_iAkt.iAktPop) = Div(parent2, PES_iAkt.iAktPop) Then
+            Return If(CInt(Int(2 * Rnd())) = 0, position1, position2)
+        Else
+            Return position2
+        End If
+
+    End Function
 
     ''' <summary>
     ''' ES_POP_MUTATION - ToDo: Beschreibung fehlt

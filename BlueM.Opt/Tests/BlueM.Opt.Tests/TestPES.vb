@@ -400,6 +400,66 @@ Public Class TestPES
         CollectionAssert.AreEquivalent({30, 31}, {pes.Best.ID(0, 0), pes.Best.ID(1, 0)})
     End Sub
 
+    ''' <summary>
+    ''' Diversity tournament: the candidate on the better (lower) front wins,
+    ''' on the same front the candidate with the larger diversity wins
+    ''' </summary>
+    <TestMethod>
+    Public Sub SelectParentPosition_DiversityTournamentPrefersBetterFrontThenLargerDiversity()
+        Dim pes = CreatePES(parentCount:=3,
+                            mode:=EVO_MODE.Multi_Objective,
+                            objectiveCount:=2)
+        GetPrivateField(Of Settings)(pes, "mSettings").PES.Is_DiversityTournament = True
+        Dim fronts = GetPrivateField(Of Integer(,))(pes, "Front")
+        Dim diversity = GetPrivateField(Of Double(,))(pes, "Div")
+        Dim method = GetType(PES).GetMethod("SelectParentPosition", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(method)
+
+        'parent 2 is on a better front than parent 0, despite a smaller diversity
+        fronts(0, 0) = 2 : diversity(0, 0) = 5.0
+        fronts(1, 0) = 1 : diversity(1, 0) = 0.5
+        fronts(2, 0) = 1 : diversity(2, 0) = 2.0
+        Dim candidates As IList(Of Integer) = New List(Of Integer) From {0, 2}
+        For seed As Integer = 1 To 10
+            Microsoft.VisualBasic.VBMath.Rnd(-seed)
+            Assert.AreEqual(1, CInt(method.Invoke(pes, New Object() {candidates})), $"Front decides (seed {seed})")
+        Next
+
+        'parents 1 and 2 are on the same front, parent 2 has the larger diversity
+        candidates = New List(Of Integer) From {2, 1}
+        For seed As Integer = 1 To 10
+            Microsoft.VisualBasic.VBMath.Rnd(-seed)
+            Assert.AreEqual(0, CInt(method.Invoke(pes, New Object() {candidates})), $"Diversity decides (seed {seed})")
+        Next
+
+        'only one candidate left
+        candidates = New List(Of Integer) From {1}
+        Assert.AreEqual(0, CInt(method.Invoke(pes, New Object() {candidates})))
+    End Sub
+
+    ''' <summary>
+    ''' X/Y parent selection must select N_RekombXY different parents
+    ''' </summary>
+    <TestMethod>
+    Public Sub SelectXYParents_SelectsDifferentParents()
+        For Each useTournament In {False, True}
+            Dim pes = CreatePES(parentCount:=5,
+                                mode:=EVO_MODE.Multi_Objective,
+                                objectiveCount:=2,
+                                reproductionOperator:=PES_REPRODOP.XY_Discrete,
+                                recombinationCount:=5)
+            GetPrivateField(Of Settings)(pes, "mSettings").PES.Is_DiversityTournament = useTournament
+            Dim method = GetType(PES).GetMethod("SelectXYParents", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+            Assert.IsNotNull(method)
+
+            For seed As Integer = 1 To 10
+                Microsoft.VisualBasic.VBMath.Rnd(-seed)
+                Dim parents = DirectCast(method.Invoke(pes, Nothing), Integer())
+                CollectionAssert.AreEquivalent({0, 1, 2, 3, 4}, parents, $"Tournament: {useTournament}, seed {seed}")
+            Next
+        Next
+    End Sub
+
     <TestMethod>
     Public Sub EsReproduktion_XYVariantsHandleOnlyOneParentLeft()
         Dim operators = {
