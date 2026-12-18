@@ -39,13 +39,8 @@ Public Class Settings_PES
         End Get
         Set(ByVal value As EVO_MODE)
             _OptModus = value
-            'Neuen Standardwert für PopPenalty setzen
-            Select Case _OptModus
-                Case EVO_MODE.Single_Objective
-                    Me.Pop.PopPenalty = EVO_POP_PENALTY.Average
-                Case EVO_MODE.Multi_Objective
-                    Me.Pop.PopPenalty = EVO_POP_PENALTY.Crowding
-            End Select
+            'Standardwert für PopPenalty setzen
+            Me.Pop.PopPenalty = EVO_POP_PENALTY.Average
         End Set
     End Property
 
@@ -118,13 +113,8 @@ Public Class Settings_PES
         End Get
         Set(ByVal value As PES_REPRODOP)
             _Reproduktionsoperator = value
-            'Diversity Tournament aktualisieren
-            Select Case Me.Reproduktionsop
-                Case PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.Neighbourhood, PES_REPRODOP.XY_Average_Discrete
-                    Me.Is_DiversityTournament = True
-                Case Else
-                    Me.Is_DiversityTournament = False
-            End Select
+            'Diversity Tournament aktualisieren (nur bei Multi-Objective sinnvoll, siehe DiversityTournamentEnabled)
+            Me.Is_DiversityTournament = Me.DiversityTournamentEnabled
         End Set
     End Property
 
@@ -154,6 +144,7 @@ Public Class Settings_PES
 
     ''' <summary>
     ''' Vor der eigentlichen Auswahl eines Elter wird zunächst nach der besseren Diversität geschaut
+    ''' (nur bei Multi-Objective, bei Single-Objective gibt es keine Fronten und Diversitätswerte und die Option wird ignoriert)
     ''' </summary>
     Public Property Is_DiversityTournament() As Boolean
         Get
@@ -162,6 +153,17 @@ Public Class Settings_PES
         Set(ByVal value As Boolean)
             _Is_DiversityTournament = value
         End Set
+    End Property
+
+    ''' <summary>
+    ''' The diversity tournament compares the front and the diversity (crowding distance) of the parents,
+    ''' which only exist in multi-objective mode. It is therefore only available for multi-objective
+    ''' problems and for the recombination operators that select parents (X/Y and neighbourhood).
+    ''' </summary>
+    Public ReadOnly Property DiversityTournamentEnabled() As Boolean
+        Get
+            Return Me.RecombXYEnabled AndAlso Me.OptModus = EVO_MODE.Multi_Objective
+        End Get
     End Property
 
     'Unterklassen
@@ -289,7 +291,7 @@ Public Class Settings_PES
         ''' <summary>
         ''' Mit Populationen?
         ''' </summary>
-        <XmlAttribute()> _
+        <XmlAttribute()>
         Public Property Is_POPUL() As Boolean
             Get
                 Return _Is_POPUL
@@ -370,13 +372,25 @@ Public Class Settings_PES
         End Property
 
         ''' <summary>
-        ''' Art der Beurteilung der Populationsgüte (Multiobjective)
+        ''' Art der Beurteilung der Populationsgüte (nur Average, Populationen sind nur bei Single-Objective möglich)
         ''' </summary>
         Public Property PopPenalty() As EVO_POP_PENALTY
             Get
                 Return _PopPenalty
             End Get
             Set(ByVal value As EVO_POP_PENALTY)
+                Select Case value
+                    Case EVO_POP_PENALTY.Worst
+                        'The option "Worst" was never implemented (it behaved like "Average") and is no longer supported.
+                        'It can still occur in old settings files and is replaced by "Average"
+                        Log.AddMessage(Log.levels.warning, "The option 'Worst' for the determination of the population quality is no longer supported and has been replaced by 'Average'!")
+                        value = EVO_POP_PENALTY.Average
+                    Case EVO_POP_PENALTY.Crowding, EVO_POP_PENALTY.Span
+                        'The multi-objective options were never used, because populations are not possible
+                        'for multi-objective problems (#139, #183). They were the default in multi-objective mode
+                        'and therefore occur in old settings files, they are silently replaced by "Average"
+                        value = EVO_POP_PENALTY.Average
+                End Select
                 _PopPenalty = value
             End Set
         End Property
@@ -428,6 +442,7 @@ Public Class Settings_PES
 
                 Me.Mutationsop = PES_MUTATIONSOP.Rechenberg
                 Me.SetMutation.DnStart = 0.1
+                Me.SetMutation.DnEpsilon = 0.001
                 Me.SetMutation.IsDnVektor = False
                 Me.SetMutation.DnC = 1.0
 
@@ -481,15 +496,8 @@ Public Class Settings_PES
 
     Public ReadOnly Property PopPenaltyOptions() As EVO_POP_PENALTY()
         Get
-            Dim Items() As EVO_POP_PENALTY = Array.Empty(Of EVO_POP_PENALTY)()
-            Select Case Me._OptModus
-                Case EVO_MODE.Single_Objective
-                    Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average, EVO_POP_PENALTY.Worst}
-                Case EVO_MODE.Multi_Objective
-                    'TODO: Popgüte bei MultiObjective überflüssig? (#183)
-                    Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Crowding, EVO_POP_PENALTY.Span}
-            End Select
-            Return Items
+            'Populations are only possible for single-objective problems (#139), the only option is "Average"
+            Return New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average}
         End Get
     End Property
 

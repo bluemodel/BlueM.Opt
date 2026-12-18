@@ -333,7 +333,7 @@ Public Class Problem
             'liegt eine Beziehung vor?
             If i > 0 And array.GetUpperBound(0) > 6 Then
                 If Not array(6).Trim() = "" Then
-                    Me.List_OptParameter(i).Beziehung = Constants.getRelationship(array(6).Trim())
+                    Me.List_OptParameter(i).Beziehung = Constants.RelationshipFromSymbol(array(6).Trim())
                 End If
             End If
 
@@ -892,6 +892,7 @@ Public Class Problem
 
     ''' <summary>
     ''' Prüft ob die Startwerte der OptParameter innerhalb der Min und Max Grenzen liegen
+    ''' und etwaige Beziehungen einhalten
     ''' </summary>
     Private Sub Validate_Startvalues()
         Dim i As Integer
@@ -900,8 +901,38 @@ Public Class Problem
             If Not List_OptParameter(i).RWert <= List_OptParameter(i).Max Or Not List_OptParameter(i).RWert >= List_OptParameter(i).Min Then
                 Throw New Exception($"The start value of the optimization parameter {List_OptParameter(i).Bezeichnung} is not within the defined value range!")
             End If
+            'the start value must satisfy the relationship to the preceding parameter
+            If i > 0 AndAlso List_OptParameter(i).Beziehung <> Constants.Relationship.none Then
+                If Not isRelationshipSatisfied(List_OptParameter(i).RWert, List_OptParameter(i).Beziehung, List_OptParameter(i - 1).RWert) Then
+                    Throw New Exception($"The start value of the optimization parameter {List_OptParameter(i).Bezeichnung} ({List_OptParameter(i).RWert}) " &
+                                        $"does not satisfy its relationship '{List_OptParameter(i).Beziehung.ToSymbol()}' " &
+                                        $"to the start value of the preceding optimization parameter {List_OptParameter(i - 1).Bezeichnung} ({List_OptParameter(i - 1).RWert})!")
+                End If
+            End If
         Next
     End Sub
+
+    ''' <summary>
+    ''' Checks whether a value satisfies a relationship to a reference value
+    ''' </summary>
+    ''' <param name="value">the (real) value to check</param>
+    ''' <param name="rel">the relationship</param>
+    ''' <param name="reference">the (real) value of the reference parameter</param>
+    ''' <returns>True if the relationship is satisfied or if there is no relationship</returns>
+    Public Shared Function isRelationshipSatisfied(ByVal value As Double, ByVal rel As Constants.Relationship, ByVal reference As Double) As Boolean
+        Select Case rel
+            Case Constants.Relationship.smaller_than
+                Return value < reference
+            Case Constants.Relationship.smaller_equal
+                Return value <= reference
+            Case Constants.Relationship.larger_than
+                Return value > reference
+            Case Constants.Relationship.larger_equal
+                Return value >= reference
+            Case Else
+                Return True
+        End Select
+    End Function
 
     '''' <summary>
     '''' Validierungsfunktion der Ziele Datei (Objectives), prüft ob die Gruppenzuordnung passt
