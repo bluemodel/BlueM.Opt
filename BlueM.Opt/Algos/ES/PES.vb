@@ -87,6 +87,7 @@ Public Class PES
     Const galpha As Double = 1.3            'Faktor alpha = 1.3 auf Generationsebene nach Rechenberg
     Const palpha As Double = 1.1            'Faktor alpha = 1.1 auf Populationsebene nach Rechenberg
     Private Const MaxMutationAttempts As Integer = 1000
+    Private Const MaxStepSize As Double = 1.0               'Höchstschrittweite: entspricht dem gesamten (skalierten) Wertebereich eines Parameters
     Private Const MaxStartValueAttempts As Integer = 1000
 
     Dim NDSorting() As Individuum_PES
@@ -758,8 +759,9 @@ Public Class PES
             expo = 2 * Int(Rnd() + 0.5) - 1
             'Schrittweite wird mutiert
             DeTemp(0, 0, PES_iAkt.iAktPop) = De(0, 0, PES_iAkt.iAktPop) * palpha ^ expo
-            'Mindestschrittweite muss eingehalten werden
+            'Mindest- und Höchstschrittweite müssen eingehalten werden (größere Schrittweiten als der gesamte Wertebereich bringen nichts)
             If DeTemp(0, 0, PES_iAkt.iAktPop) < mSettings.PES.SetMutation.DnEpsilon Then DeTemp(0, 0, PES_iAkt.iAktPop) = mSettings.PES.SetMutation.DnEpsilon
+            If DeTemp(0, 0, PES_iAkt.iAktPop) > MaxStepSize Then DeTemp(0, 0, PES_iAkt.iAktPop) = MaxStepSize
             'Schrittweite für alle übernehmen
             For n = 0 To mSettings.PES.N_Eltern - 1
                 For v = 0 To Me.mProblem.NumOptParams - 1
@@ -787,8 +789,9 @@ Public Class PES
                         expo = 2 * Int(Rnd() + 0.5) - 1
                         'Schrittweite wird mutiert
                         DeTemp(v, n, PES_iAkt.iAktPop) = De(v, n, PES_iAkt.iAktPop) * palpha ^ expo
-                        'Mindestschrittweite muss eingehalten werden
+                        'Mindest- und Höchstschrittweite müssen eingehalten werden (größere Schrittweiten als der gesamte Wertebereich bringen nichts)
                         If DeTemp(v, n, PES_iAkt.iAktPop) < mSettings.PES.SetMutation.DnEpsilon Then DeTemp(v, n, PES_iAkt.iAktPop) = mSettings.PES.SetMutation.DnEpsilon
+                        If DeTemp(v, n, PES_iAkt.iAktPop) > MaxStepSize Then DeTemp(v, n, PES_iAkt.iAktPop) = MaxStepSize
                     End If
 
                     'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(varanz)
@@ -865,8 +868,9 @@ Public Class PES
                     expo = 2 * Int(Rnd() + 0.5) - 1
                     'Schrittweite wird mutiert
                     DnTemp(0) = AktPara(0).Dn * galpha ^ expo
-                    'Mindestschrittweite muss eingehalten werden
+                    'Mindest- und Höchstschrittweite müssen eingehalten werden (größere Schrittweiten als der gesamte Wertebereich bringen nichts)
                     If DnTemp(0) < mSettings.PES.SetMutation.DnEpsilon Then DnTemp(0) = mSettings.PES.SetMutation.DnEpsilon
+                    If DnTemp(0) > MaxStepSize Then DnTemp(0) = MaxStepSize
                 End If
 
                 'Über alle Parameter
@@ -886,8 +890,9 @@ Public Class PES
                             expo = 2 * Int(Rnd() + 0.5) - 1
                             'Schrittweite wird mutiert
                             DnTemp(v) = AktPara(v).Dn * galpha ^ expo
-                            'Mindestschrittweite muss eingehalten werden
+                            'Mindest- und Höchstschrittweite müssen eingehalten werden (größere Schrittweiten als der gesamte Wertebereich bringen nichts)
                             If DnTemp(v) < mSettings.PES.SetMutation.DnEpsilon Then DnTemp(v) = mSettings.PES.SetMutation.DnEpsilon
+                            If DnTemp(v) > MaxStepSize Then DnTemp(v) = MaxStepSize
                         Else
                             DnTemp(v) = DnTemp(0)
                         End If
@@ -938,8 +943,9 @@ Public Class PES
                     Z = NormalDistributationRND(1.0, 0.0)
                     'Neue Schrittweite
                     DnTemp(0) = AktPara(0).Dn * Math.Exp(tau * Z)
-                    'Mindestschrittweite muss eingehalten werden
+                    'Mindest- und Höchstschrittweite müssen eingehalten werden (größere Schrittweiten als der gesamte Wertebereich bringen nichts)
                     If DnTemp(0) < mSettings.PES.SetMutation.DnEpsilon Then DnTemp(0) = mSettings.PES.SetMutation.DnEpsilon
+                    If DnTemp(0) > MaxStepSize Then DnTemp(0) = MaxStepSize
 
                 ElseIf mSettings.PES.SetMutation.IsDnVektor Then
                     'mit Vektor
@@ -966,8 +972,9 @@ Public Class PES
                             Z = NormalDistributationRND(1.0, 0.0)
                             'Neue Schrittweite
                             DnTemp(v) = AktPara(v).Dn * Math.Exp(taufix * ZFix + tau * Z)
-                            'Mindestschrittweite muss eingehalten werden
+                            'Mindest- und Höchstschrittweite müssen eingehalten werden (größere Schrittweiten als der gesamte Wertebereich bringen nichts)
                             If DnTemp(v) < mSettings.PES.SetMutation.DnEpsilon Then DnTemp(v) = mSettings.PES.SetMutation.DnEpsilon
+                            If DnTemp(v) > MaxStepSize Then DnTemp(v) = MaxStepSize
                         Else
                             DnTemp(v) = DnTemp(0)
                         End If

@@ -276,6 +276,50 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' The mutation must keep the maximum step size of 1 (the whole scaled value range),
+    ''' for both mutation operators, with and without step size vector, and on population level
+    ''' </summary>
+    <TestMethod>
+    Public Sub Mutation_KeepsMaximumStepSize()
+        Const maximumStepSize As Double = 1.0
+        For Each mutationOperator In {PES_MUTATIONSOP.Rechenberg, PES_MUTATIONSOP.Schwefel}
+            For Each useStepSizeVector In {False, True}
+                Dim pes = CreatePES(parentCount:=2, parameterCount:=2, mutationOperator:=mutationOperator, useStepSizeVector:=useStepSizeVector)
+                Dim values = GetPrivateField(Of Double(,,))(pes, "Xe")
+                Dim stepSizes = GetPrivateField(Of Double(,,))(pes, "De")
+                Dim message = $"{mutationOperator}, step size vector: {useStepSizeVector}"
+                For seed As Integer = 1 To 10
+                    Microsoft.VisualBasic.VBMath.Rnd(-seed)
+
+                    'offspring with step sizes far above the maximum
+                    For Each parameter In pes.EsGetParameter()
+                        parameter.Xn = 0.5
+                        parameter.Dn = 100.0
+                    Next
+                    pes.EsMutation()
+                    For Each parameter In pes.EsGetParameter()
+                        Assert.IsTrue(parameter.Dn <= maximumStepSize, $"EsMutation, {message}, seed {seed}: step size {parameter.Dn}")
+                    Next
+
+                    'parents with step sizes far above the maximum (population level)
+                    For parent As Integer = 0 To 1
+                        For i As Integer = 0 To 1
+                            values(i, parent, 0) = 0.5
+                            stepSizes(i, parent, 0) = 100.0
+                        Next
+                    Next
+                    pes.EsPopMutation()
+                    For parent As Integer = 0 To 1
+                        For i As Integer = 0 To 1
+                            Assert.IsTrue(stepSizes(i, parent, 0) <= maximumStepSize, $"EsPopMutation, {message}, seed {seed}: step size {stepSizes(i, parent, 0)}")
+                        Next
+                    Next
+                Next
+            Next
+        Next
+    End Sub
+
+    ''' <summary>
     ''' A starting step size of 0 (or less) must be rejected, because no mutation would take place
     ''' </summary>
     <TestMethod>
