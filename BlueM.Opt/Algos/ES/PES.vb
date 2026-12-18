@@ -58,6 +58,7 @@ Public Class PES
     Private Xbpop(,,) As Double             'Bestwertspeicher Variablenwerte für eine Population
     Private Dbpop(,,) As Double             'Bestwertspeicher Schrittweite für eine Population
     Private Qbpop(,) As Double              'Bestwertspeicher für eine Population
+    Private Rbpop() As Double               'Summe der Constraint-Verletzungen (negative Werte) für eine Population (nur Single-Objective)
 
     '---Elternwerte--------
     Private Xe(,,) As Double                'Elternwerte der Variablen
@@ -221,6 +222,7 @@ Public Class PES
         ReDim Dp(Me.mProblem.NumOptParams - 1, mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_PopEltern - 1)
         ReDim Xp(Me.mProblem.NumOptParams - 1, mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_PopEltern - 1)
         ReDim Qbpop(mSettings.PES.Pop.N_Popul - 1, Me.mProblem.NumPrimObjective - 1)
+        ReDim Rbpop(mSettings.PES.Pop.N_Popul - 1)
         ReDim Dbpop(Me.mProblem.NumOptParams - 1, mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1)
         ReDim Xbpop(Me.mProblem.NumOptParams - 1, mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1)
         '---------------------
@@ -283,6 +285,8 @@ Public Class PES
                     'Qualität der Populationseltern wird auf sehr großen Wert gesetzt
                     Qbpop(n, m) = 1.0E+300
                 Next m
+                'Constraint-Verletzung der Populationseltern wird auf sehr kleinen Wert gesetzt (leerer Speicherplatz)
+                Rbpop(n) = -1.0E+300
             Next n
         End If
 
@@ -1049,6 +1053,7 @@ Public Class PES
 
         Dim m, i, j, n As Integer
         Dim h1, h2 As Double
+        Dim violation As Double
 
         'Der schlechtetste der besten Qualitätswerte wird bestimmt ; Position -> i
         '(höchster Wert der Penaltyfunktion, niedrigster Wert der Crowding Distance)
@@ -1056,8 +1061,8 @@ Public Class PES
         h1 = Qbpop(0, 0)
         For m = 1 To mSettings.PES.Pop.N_Popul - 1
             If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
-                If Qbpop(m, 0) > h1 Then
-                    h1 = Qbpop(m, 0)
+                'Constraint-Verletzung hat Vorrang vor dem Zielfunktionswert
+                If ComparePopulationQuality(Rbpop(m), Qbpop(m, 0), Rbpop(i), Qbpop(i, 0)) > 0 Then
                     i = m
                 End If
             Else
@@ -1095,8 +1100,10 @@ Public Class PES
         'Qualität der aktuellen Population wird bestimmt
         h1 = 0
         If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
+            violation = 0
             For m = 0 To mSettings.PES.N_Eltern - 1
                 h1 = h1 + Best.Qb(m, PES_iAkt.iAktPop, 0) / mSettings.PES.N_Eltern
+                violation += GetBestConstraintViolation(m)
             Next m
         Else
             h2 = 0
@@ -1106,8 +1113,9 @@ Public Class PES
         'Falls die Qualität des aktuellen Population besser ist (Penaltyfunktion geringer)
         'als die schlechteste im Bestwertspeicher, wird diese ersetzt
         If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
-            If h1 < Qbpop(i, 0) Then
+            If ComparePopulationQuality(violation, h1, Rbpop(i), Qbpop(i, 0)) < 0 Then
                 Qbpop(i, 0) = h1
+                Rbpop(i) = violation
                 For m = 0 To Me.mProblem.NumOptParams - 1
                     For n = 0 To mSettings.PES.N_Eltern - 1
                         'Die Schrittweite wird ebenfalls übernommen
@@ -1266,6 +1274,21 @@ Public Class PES
     End Function
 
     ''' <summary>
+    ''' Compares the quality of two populations in single-objective mode.
+    ''' The total constraint violation (sum of the negative constraint values of all parents) takes precedence:
+    ''' a smaller violation (value closer to 0) is better. If the violations are equal, the smaller
+    ''' (averaged) objective value is better.
+    ''' </summary>
+    ''' <returns>-1 if population A is better, 1 if population B is better, 0 if both are equal</returns>
+    Private Shared Function ComparePopulationQuality(ByVal violationA As Double, ByVal qualityA As Double,
+                                                     ByVal violationB As Double, ByVal qualityB As Double) As Integer
+        If violationA <> violationB Then
+            Return If(violationA > violationB, -1, 1)
+        End If
+        Return qualityA.CompareTo(qualityB)
+    End Function
+
+    ''' <summary>
     ''' ES_BESTWERTSPEICHER
     ''' Führt einen Reset des Bestwertspeicher durch, falls eine Komma-Strategie gewählt ist
     ''' </summary>
@@ -1295,6 +1318,7 @@ Public Class PES
                 For i = 0 To Me.mProblem.NumPrimObjective - 1
                     Qbpop(n, i) = 1.0E+300
                 Next i
+                Rbpop(n) = -1.0E+300
             Next n
         End If
 
@@ -1328,9 +1352,11 @@ Public Class PES
         If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
             'Standard ES nach Rechenberg
             '---------------------------
+            'Sortierung nach Constraint-Verletzung, dann nach Zielfunktionswert
             For m = 0 To mSettings.PES.Pop.N_Popul - 1
                 For n = m To mSettings.PES.Pop.N_Popul - 1
-                    If Realisierungsspeicher(m, 0) > Realisierungsspeicher(n, 0) Then
+                    If ComparePopulationQuality(Rbpop(CInt(Realisierungsspeicher(m, 1))), Realisierungsspeicher(m, 0),
+                                                Rbpop(CInt(Realisierungsspeicher(n, 1))), Realisierungsspeicher(n, 0)) > 0 Then
                         swap(0) = Realisierungsspeicher(m, 0)
                         swap(1) = Realisierungsspeicher(m, 1)
                         Realisierungsspeicher(m, 0) = Realisierungsspeicher(n, 0)

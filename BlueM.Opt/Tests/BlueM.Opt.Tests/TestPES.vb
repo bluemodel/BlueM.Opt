@@ -163,6 +163,95 @@ Public Class TestPES
         Next
     End Sub
 
+    ''' <summary>
+    ''' Single-objective population selection must prefer a feasible population
+    ''' over an infeasible population with a better average objective value
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsPopEltern_PrefersFeasiblePopulationOverInfeasiblePopulation()
+        Dim pes = CreatePES(parentCount:=2, populationCount:=2, populationParentCount:=1)
+        'population 0: infeasible, better objective; population 1: feasible, worse objective
+        SetPopulationParents(pes, population:=0, objective:=1.0, constraint:=-0.5, parameterValue:=0.2)
+        SetPopulationParents(pes, population:=1, objective:=10.0, constraint:=0.1, parameterValue:=0.8)
+
+        pes.EsPopEltern()
+
+        Dim populationParameters = GetPrivateField(Of Double(,,))(pes, "Xp")
+        Assert.AreEqual(0.8, populationParameters(0, 0, 0), 0.000001, "The feasible population should be selected as population parent")
+    End Sub
+
+    ''' <summary>
+    ''' Among infeasible populations, the one with the smaller total constraint violation must be preferred
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsPopEltern_PrefersPopulationWithSmallerConstraintViolation()
+        Dim pes = CreatePES(parentCount:=2, populationCount:=2, populationParentCount:=1)
+        'population 0: larger violation, better objective; population 1: smaller violation, worse objective
+        SetPopulationParents(pes, population:=0, objective:=1.0, constraint:=-0.5, parameterValue:=0.2)
+        SetPopulationParents(pes, population:=1, objective:=10.0, constraint:=-0.1, parameterValue:=0.8)
+
+        pes.EsPopEltern()
+
+        Dim populationParameters = GetPrivateField(Of Double(,,))(pes, "Xp")
+        Assert.AreEqual(0.8, populationParameters(0, 0, 0), 0.000001, "The population with the smaller violation should be selected")
+    End Sub
+
+    ''' <summary>
+    ''' An infeasible population must not replace a stored feasible population,
+    ''' even if its average objective value is better
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsPopBest_DoesNotReplaceFeasiblePopulationWithInfeasiblePopulation()
+        Dim pes = CreatePES(parentCount:=2)
+        SetPopulationParents(pes, population:=0, objective:=10.0, constraint:=0.1, parameterValue:=0.8)
+        SetPopulationParents(pes, population:=0, objective:=1.0, constraint:=-0.5, parameterValue:=0.2)
+
+        Dim populationQuality = GetPrivateField(Of Double(,))(pes, "Qbpop")
+        Dim populationViolation = GetPrivateField(Of Double())(pes, "Rbpop")
+        Assert.AreEqual(10.0, populationQuality(0, 0), 0.000001)
+        Assert.AreEqual(0.0, populationViolation(0), 0.000001)
+    End Sub
+
+    ''' <summary>
+    ''' Without constraints, populations are compared by their average objective value only
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsPopEltern_WithoutConstraintsUsesAverageObjectiveValue()
+        Dim pes = CreatePES(parentCount:=2, constraintCount:=0, populationCount:=2, populationParentCount:=1)
+        SetPopulationParents(pes, population:=0, objective:=10.0, constraint:=Nothing, parameterValue:=0.2)
+        SetPopulationParents(pes, population:=1, objective:=1.0, constraint:=Nothing, parameterValue:=0.8)
+
+        pes.EsPopEltern()
+
+        Dim populationParameters = GetPrivateField(Of Double(,,))(pes, "Xp")
+        Assert.AreEqual(0.8, populationParameters(0, 0, 0), 0.000001)
+    End Sub
+
+    ''' <summary>
+    ''' Fills the best-value store of all parents of a population with the given values
+    ''' and stores the population in the population best-value store (EsPopBest)
+    ''' </summary>
+    Private Shared Sub SetPopulationParents(pes As PES, population As Integer, objective As Double,
+                                            constraint As Double?, parameterValue As Double)
+        pes.PES_iAkt.iAktPop = population
+        For parent As Integer = 0 To pes.Best.Qb.GetUpperBound(0)
+            pes.Best.ID(parent, population) = parent + 1
+            pes.Best.Qb(parent, population, 0) = objective
+            If constraint.HasValue Then
+                pes.Best.Rb(parent, population, 0) = constraint.Value
+            End If
+            pes.Best.Xb(0, parent, population) = parameterValue
+            pes.Best.Db(0, parent, population) = 0.1
+        Next
+        pes.EsPopBest()
+    End Sub
+
+    Private Shared Function GetPrivateField(Of T)(pes As PES, name As String) As T
+        Dim field = GetType(PES).GetField(name, Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(field, $"Field {name} not found")
+        Return DirectCast(field.GetValue(pes), T)
+    End Function
+
     <TestMethod>
     Public Sub NDSCrowdingDistanceCount_IncludesLastParentInMeanAndSpread()
         Dim pes = CreatePES(parentCount:=3,
@@ -463,7 +552,9 @@ Public Class TestPES
                                       Optional parameterCount As Integer = 1,
                                       Optional impossibleRelationship As Boolean = False,
                                       Optional mutationOperator As PES_MUTATIONSOP = PES_MUTATIONSOP.Rechenberg,
-                                      Optional useStepSizeVector As Boolean = False) As PES
+                                      Optional useStepSizeVector As Boolean = False,
+                                      Optional populationCount As Integer = 1,
+                                      Optional populationParentCount As Integer = 1) As PES
         Dim problem As New Problem("Test")
         ReDim problem.List_ObjectiveFunctions(objectiveCount - 1)
         For i As Integer = 0 To objectiveCount - 1
@@ -501,6 +592,11 @@ Public Class TestPES
         settings.PES.N_RekombXY = recombinationCount
         settings.PES.Mutationsop = mutationOperator
         settings.PES.SetMutation.IsDnVektor = useStepSizeVector
+        If populationCount > 1 Then
+            settings.PES.Pop.Is_POPUL = True
+            settings.PES.Pop.N_Popul = populationCount
+            settings.PES.Pop.N_PopEltern = populationParentCount
+        End If
 
         Dim pes As New PES()
         pes.PesInitialise(settings, problem)
