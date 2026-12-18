@@ -90,6 +90,40 @@ Public Class TestPES
         Next
     End Sub
 
+    ''' <summary>
+    ''' Neighbourhood distances are normalized by the range of each objective.
+    ''' An objective in which all parents have the same value must not result in NaN distances.
+    ''' </summary>
+    <TestMethod>
+    Public Sub NeighbourhoodAbstandsArray_NormalizesAndSkipsConstantObjectiveDimensions()
+        Dim pes = CreatePES(parentCount:=3,
+                            mode:=EVO_MODE.Multi_Objective,
+                            objectiveCount:=2,
+                            reproductionOperator:=PES_REPRODOP.Neighborhood,
+                            recombinationCount:=2)
+        'objective 1 varies (range 3), objective 2 is constant for all parents
+        Dim objective1 = {0.0, 1.0, 3.0}
+        For i As Integer = 0 To 2
+            pes.Best.Qb(i, 0, 0) = objective1(i)
+            pes.Best.Qb(i, 0, 1) = 5.0
+        Next
+
+        Dim method = GetType(PES).GetMethod("Neighbourhood_AbstandsArray", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Dim distanceField = GetType(PES).GetField("PenaltyDistance", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(method)
+        Assert.IsNotNull(distanceField)
+
+        method.Invoke(pes, Nothing)
+
+        Dim distances = DirectCast(distanceField.GetValue(pes), Double(,))
+        For i As Integer = 0 To 2
+            For j As Integer = 0 To 2
+                Assert.IsFalse(Double.IsNaN(distances(i, j)), $"Distance ({i}, {j}) is NaN")
+                Assert.AreEqual(Math.Abs(objective1(i) - objective1(j)) / 3.0, distances(i, j), 0.000001, $"Distance ({i}, {j})")
+            Next
+        Next
+    End Sub
+
     <TestMethod>
     Public Sub NDSCrowdingDistanceCount_IncludesLastParentInMeanAndSpread()
         Dim pes = CreatePES(parentCount:=3,

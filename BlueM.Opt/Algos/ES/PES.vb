@@ -1647,7 +1647,9 @@ Public Class PES
                 PenaltyDistance(i, j) = 0
                 For k = 0 To Me.mProblem.NumPrimObjective - 1
                     TempDistance(k) = Best.Qb(i, PES_iAkt.iAktPop, k) - Best.Qb(j, PES_iAkt.iAktPop, k)
-                    TempDistance(k) = TempDistance(k) / MinMax(k)
+                    'Normalize by the range of the objective. If all parents have the same value (range 0),
+                    'the difference is 0 anyway and dividing would result in NaN
+                    If MinMax(k) > 0 Then TempDistance(k) = TempDistance(k) / MinMax(k)
                     TempDistance(k) = TempDistance(k) * TempDistance(k)
                     PenaltyDistance(i, j) = PenaltyDistance(i, j) + TempDistance(k)
                 Next k
