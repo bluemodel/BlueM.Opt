@@ -146,8 +146,9 @@ Public Class PES
 
         'Überprüfung der Übergebenen Werte
         'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-        If settings.PES.SetMutation.DnStart < 0 Then
-            Throw New Exception("The starting step size can not be less than 0!")
+        If settings.PES.SetMutation.DnStart <= 0 Then
+            'a step size of 0 would never change (Rechenberg mutation multiplies it), so no mutation would take place
+            Throw New Exception("The starting step size must be greater than 0!")
         End If
         'Generationen
         If settings.PES.N_Gen < 1 Then

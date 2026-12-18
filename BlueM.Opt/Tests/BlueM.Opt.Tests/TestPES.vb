@@ -198,6 +198,25 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' A starting step size of 0 (or less) must be rejected, because no mutation would take place
+    ''' </summary>
+    <TestMethod>
+    Public Sub PesInitialise_ThrowsForStartStepSizeNotGreaterThanZero()
+        For Each startStepSize In {0.0, -0.1}
+            Dim pes = CreatePES()
+            Dim settings = GetPrivateField(Of Settings)(pes, "mSettings")
+            Dim problem = GetPrivateField(Of Problem)(pes, "mProblem")
+            settings.PES.SetMutation.DnStart = startStepSize
+            Try
+                pes.PesInitialise(settings, problem)
+                Assert.Fail($"Expected an exception for a starting step size of {startStepSize}")
+            Catch ex As Exception When Not TypeOf ex Is AssertFailedException
+                StringAssert.Contains(ex.Message, "starting step size")
+            End Try
+        Next
+    End Sub
+
+    ''' <summary>
     ''' #139: populations are not possible for multi-objective problems
     ''' </summary>
     <TestMethod>

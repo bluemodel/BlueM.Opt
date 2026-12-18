@@ -21,6 +21,7 @@ FIXED:
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 
 CHANGED:
+* PES algorithm now raises an error if the starting step size is 0 (previously only negative values were rejected, with a step size of 0 no mutation took place)
 * PES algorithm now raises an error if populations are activated for a multi-objective problem (e.g. in a loaded settings file) #139
 * The start values of optimization parameters are now checked against their relationships, an error is raised if a start value violates the relationship to the preceding parameter #170
 * PES algorithm now validates the number of parents used for X/Y and neighbourhood recombination against the number of parents #41
