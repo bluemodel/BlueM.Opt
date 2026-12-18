@@ -16,6 +16,8 @@
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
 
+Imports System.Runtime.CompilerServices
+
 ''' <summary>
 ''' Modul mit Konstanten
 ''' </summary>
@@ -133,10 +135,11 @@ Public Module Constants
     End Enum
 
     ''' <summary>
-    ''' String in der Form <![CDATA[< >, <=, >=]]> in Beziehung umwandeln
+    ''' Converts a relationship symbol as used in the OPT file (<![CDATA[<, <=, >, >=]]>) to a relationship
     ''' </summary>
-    Public Function getRelationship(ByVal rel_str As String) As Relationship
-        Select Case rel_str
+    ''' <remarks>Counterpart of ToSymbol()</remarks>
+    Public Function RelationshipFromSymbol(ByVal symbol As String) As Relationship
+        Select Case symbol
             Case "<"
                 Return Relationship.smaller_than
             Case "<="
@@ -146,7 +149,27 @@ Public Module Constants
             Case ">="
                 Return Relationship.larger_equal
             Case Else
-                Throw New Exception($"Relationship '{rel_str}' not recognized!")
+                Throw New Exception($"Relationship '{symbol}' not recognized!")
+        End Select
+    End Function
+
+    ''' <summary>
+    ''' Returns the symbol of a relationship as used in the OPT file (<![CDATA[<, <=, >, >=]]>)
+    ''' </summary>
+    ''' <remarks>Counterpart of RelationshipFromSymbol()</remarks>
+    <Extension()>
+    Public Function ToSymbol(ByVal rel As Relationship) As String
+        Select Case rel
+            Case Relationship.smaller_than
+                Return "<"
+            Case Relationship.smaller_equal
+                Return "<="
+            Case Relationship.larger_than
+                Return ">"
+            Case Relationship.larger_equal
+                Return ">="
+            Case Else
+                Return ""
         End Select
     End Function
 

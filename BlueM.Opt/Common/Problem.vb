@@ -333,7 +333,7 @@ Public Class Problem
             'liegt eine Beziehung vor?
             If i > 0 And array.GetUpperBound(0) > 6 Then
                 If Not array(6).Trim() = "" Then
-                    Me.List_OptParameter(i).Beziehung = Constants.getRelationship(array(6).Trim())
+                    Me.List_OptParameter(i).Beziehung = Constants.RelationshipFromSymbol(array(6).Trim())
                 End If
             End If
 
@@ -902,6 +902,28 @@ Public Class Problem
             End If
         Next
     End Sub
+
+    ''' <summary>
+    ''' Checks whether a value satisfies a relationship to a reference value
+    ''' </summary>
+    ''' <param name="value">the (real) value to check</param>
+    ''' <param name="rel">the relationship</param>
+    ''' <param name="reference">the (real) value of the reference parameter</param>
+    ''' <returns>True if the relationship is satisfied or if there is no relationship</returns>
+    Public Shared Function isRelationshipSatisfied(ByVal value As Double, ByVal rel As Constants.Relationship, ByVal reference As Double) As Boolean
+        Select Case rel
+            Case Constants.Relationship.smaller_than
+                Return value < reference
+            Case Constants.Relationship.smaller_equal
+                Return value <= reference
+            Case Constants.Relationship.larger_than
+                Return value > reference
+            Case Constants.Relationship.larger_equal
+                Return value >= reference
+            Case Else
+                Return True
+        End Select
+    End Function
 
     '''' <summary>
     '''' Validierungsfunktion der Ziele Datei (Objectives), prüft ob die Gruppenzuordnung passt

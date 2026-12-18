@@ -720,7 +720,7 @@ Public Class PES
                     'Restriktion für die mutierten Werte
                     mutationIsValid = XeTemp(v, n, PES_iAkt.iAktPop) >= 0 AndAlso
                                       XeTemp(v, n, PES_iAkt.iAktPop) <= 1 AndAlso
-                                      checkBeziehungPop(v, n, XeTemp)
+                                      IsRelationshipSatisfiedPop(v, n, XeTemp)
                 Loop
 
                 If Not mutationIsValid Then
@@ -816,7 +816,7 @@ Public Class PES
                         'Restriktion für die mutierten Werte
                         mutationIsValid = XnTemp(v) >= 0 AndAlso
                                           XnTemp(v) <= 1 AndAlso
-                                          checkBeziehung(v, XnTemp)
+                                          IsRelationshipSatisfied(v, XnTemp)
                     Loop
 
                     If Not mutationIsValid Then
@@ -893,7 +893,7 @@ Public Class PES
                         'Restriktion für die mutierten Werte
                         mutationIsValid = XnTemp(v) >= 0 AndAlso
                                           XnTemp(v) <= 1 AndAlso
-                                          checkBeziehung(v, XnTemp)
+                                          IsRelationshipSatisfied(v, XnTemp)
                     Loop
 
                     If Not mutationIsValid Then
@@ -1610,67 +1610,37 @@ Public Class PES
     End Sub
 
     ''' <summary>
-    ''' Einen Parameterwert auf Einhaltung der Beziehung überprüfen
+    ''' Checks whether a parameter value satisfies the relationship to the preceding parameter
     ''' </summary>
-    Private Function checkBeziehung(ByVal ipara As Integer, ByVal XnTemp() As Double) As Boolean
+    ''' <param name="ipara">index of the parameter to check</param>
+    ''' <param name="Xn">scaled values [0, 1] of all parameters</param>
+    ''' <returns>True if the relationship is satisfied or if the parameter has no relationship</returns>
+    Private Function IsRelationshipSatisfied(ByVal ipara As Integer, ByVal Xn() As Double) As Boolean
 
-        'ipara ist der Index des zu überprüfenden Parameters,
-        'XnTemp() die zu prüfenden (skalierten) Werte
+        If AktPara(ipara).Beziehung = Relationship.none Then Return True
 
-        Dim isOK As Boolean = False
-        If AktPara(ipara).Beziehung = Relationship.none Then
-            'Keine Beziehung vorhanden
-            isOK = True
-        Else
-            'Referenzierten Parameterwert vergleichen (reelle Werte!)
-            Dim wert As Double = AktPara(ipara).Min + (AktPara(ipara).Max - AktPara(ipara).Min) * XnTemp(ipara)
-            Dim ref As Double = AktPara(ipara - 1).Min + (AktPara(ipara - 1).Max - AktPara(ipara - 1).Min) * XnTemp(ipara - 1)
-            Select Case AktPara(ipara).Beziehung
-                Case Relationship.smaller_than
-                    If wert < ref Then isOK = True
-                Case Relationship.smaller_equal
-                    If wert <= ref Then isOK = True
-                Case Relationship.larger_than
-                    If wert > ref Then isOK = True
-                Case Relationship.larger_equal
-                    If wert >= ref Then isOK = True
-            End Select
-        End If
-
-        Return isOK
+        'compare the real parameter values
+        Dim value As Double = AktPara(ipara).Min + (AktPara(ipara).Max - AktPara(ipara).Min) * Xn(ipara)
+        Dim reference As Double = AktPara(ipara - 1).Min + (AktPara(ipara - 1).Max - AktPara(ipara - 1).Min) * Xn(ipara - 1)
+        Return Problem.isRelationshipSatisfied(value, AktPara(ipara).Beziehung, reference)
 
     End Function
 
     ''' <summary>
-    ''' Einen Parameterwert auf Einhaltung der Beziehung überprüfen (Populationsebene)
+    ''' Checks whether a parameter value of a parent satisfies the relationship to the preceding parameter (population level)
     ''' </summary>
-    Private Function checkBeziehungPop(ByVal ipara As Integer, ByVal iElter As Integer, ByVal XeTemp(,,) As Double) As Boolean
+    ''' <param name="ipara">index of the parameter to check</param>
+    ''' <param name="iElter">index of the parent</param>
+    ''' <param name="XeTemp">scaled values [0, 1] of the parents</param>
+    ''' <returns>True if the relationship is satisfied or if the parameter has no relationship</returns>
+    Private Function IsRelationshipSatisfiedPop(ByVal ipara As Integer, ByVal iElter As Integer, ByVal XeTemp(,,) As Double) As Boolean
 
-        'ipara ist der Index des zu überprüfenden Parameters,
-        'iElter der Index des Elters,
-        'XeTemp die aktuellen Werte
+        If AktPara(ipara).Beziehung = Constants.Relationship.none Then Return True
 
-        Dim isOK As Boolean = False
-        If AktPara(ipara).Beziehung = Relationship.none Then
-            'Keine Beziehung vorhanden
-            isOK = True
-        Else
-            'Referenzierten Parameterwert vergleichen
-            Dim wert As Double = AktPara(ipara).Min + (AktPara(ipara).Max - AktPara(ipara).Min) * XeTemp(ipara, iElter, PES_iAkt.iAktPop)
-            Dim ref As Double = AktPara(ipara - 1).Min + (AktPara(ipara - 1).Max - AktPara(ipara - 1).Min) * XeTemp(ipara - 1, iElter, PES_iAkt.iAktPop)
-            Select Case AktPara(ipara).Beziehung
-                Case Relationship.smaller_than
-                    If wert < ref Then isOK = True
-                Case Relationship.smaller_equal
-                    If wert <= ref Then isOK = True
-                Case Relationship.larger_than
-                    If wert > ref Then isOK = True
-                Case Relationship.larger_equal
-                    If wert >= ref Then isOK = True
-            End Select
-        End If
-
-        Return isOK
+        'compare the real parameter values
+        Dim value As Double = AktPara(ipara).Min + (AktPara(ipara).Max - AktPara(ipara).Min) * XeTemp(ipara, iElter, PES_iAkt.iAktPop)
+        Dim reference As Double = AktPara(ipara - 1).Min + (AktPara(ipara - 1).Max - AktPara(ipara - 1).Min) * XeTemp(ipara - 1, iElter, PES_iAkt.iAktPop)
+        Return Problem.isRelationshipSatisfied(value, AktPara(ipara).Beziehung, reference)
 
     End Function
 
