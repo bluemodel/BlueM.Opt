@@ -762,10 +762,10 @@ Public MustInherit Class Sim
     ''' <param name="destination">Zielverzeichnis</param>
     Public Sub copyDateset(destination As String)
 
-        Dim relPaths() As String
+        Dim relPaths As List(Of String)
 
         'zu kopierende Dateien bestimmen
-        relPaths = Me.getDatensatzFiles(Me.WorkDir_Original)
+        relPaths = Me.getDatasetFilePaths(Me.WorkDir_Original)
 
         'Dateien kopieren
         For Each relPath As String In relPaths
@@ -800,51 +800,49 @@ Public MustInherit Class Sim
     End Function
 
     ''' <summary>
-    ''' Gibt die relativen Pfade aller Datensatz-Dateien zurück
+    ''' Returns the relative paths of all dataset files
     ''' </summary>
-    ''' <param name="rootdirectory">Das zu durchsuchende Verzeichnis</param>
+    ''' <param name="rootdirectory">The root directory to search</param>
     ''' <returns></returns>
-    Private Function getDatensatzFiles(ByVal rootdirectory As String) As String()
+    Private Function getDatasetFilePaths(ByVal rootdirectory As String) As List(Of String)
 
         Dim files() As IO.FileInfo
-        Dim DirInfo, Dirs() As IO.DirectoryInfo
-        Dim paths(), subpaths(), ext As String
+        Dim dirInfo, subdirInfos() As IO.DirectoryInfo
+        Dim paths As New List(Of String)
+        Dim subpaths As List(Of String)
+        Dim ext As String
 
-        If rootdirectory.LastIndexOf("\"c) <> rootdirectory.Length - 1 Then
-            rootdirectory &= "\"
+        dirInfo = New IO.DirectoryInfo(rootdirectory)
+
+        If Not dirInfo.Exists Then
+            Throw New Exception($"Directory '{rootdirectory}' not found!")
         End If
 
-        ReDim paths(-1)
-
-        DirInfo = New IO.DirectoryInfo(rootdirectory)
-
         'zu kopierende Dateien anhand der Dateiendung bestimmen
-        files = DirInfo.GetFiles("*.*")
+        files = dirInfo.GetFiles("*.*")
         For Each file As IO.FileInfo In files
             'Dateiendung bestimmen
             If file.Extension.Length > 0 Then
                 ext = file.Extension.Substring(1).ToUpper()
                 'Prüfen, ob es sich ume eine zu kopierende Datei handelt
                 If Me.DatensatzDateiendungen.Contains(ext) Then
-                    'Relativen Pfad der Datei zu Array hinzufügen
-                    ReDim Preserve paths(paths.Length)
-                    paths(paths.Length - 1) = file.Name
+                    'Relativen Pfad der Datei zu Liste hinzufügen
+                    paths.Add(file.Name)
                 End If
             End If
         Next
 
         'Unterverzeichnisse rekursiv durchsuchen
-        Dirs = DirInfo.GetDirectories("*.*")
-        For Each dir As IO.DirectoryInfo In Dirs
+        subdirInfos = dirInfo.GetDirectories("*.*")
+        For Each dir As IO.DirectoryInfo In subdirInfos
             'versteckte und solution- sowie sensiplot-Verzeichnisse überspringen
             If Not (dir.Name.StartsWith("."c) Or dir.Name.StartsWith("solution_") Or dir.Name.StartsWith("sensiplot_")) Then
                 'Pfade aus Unterverzeichnis holen
-                subpaths = Me.getDatensatzFiles(dir.FullName)
-                'Pfade zu Array hinzufügen
+                subpaths = Me.getDatasetFilePaths(dir.FullName)
+                'Pfade zu Liste hinzufügen
                 For Each subpath As String In subpaths
-                    subpath = dir.Name & "\" & subpath
-                    ReDim Preserve paths(paths.Length)
-                    paths(paths.Length - 1) = subpath
+                    subpath = IO.Path.Combine(dir.Name, subpath)
+                    paths.Add(subpath)
                 Next
             End If
         Next

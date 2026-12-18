@@ -970,7 +970,7 @@ namespace BlueM.Opt.Algos.MetaEvo
             if (this.apptype == BlueM.Opt.Common.Constants.ApplicationTypes.Sim
                 && this.role == "Single PC")
             {
-                this.sim.OptResult.setSekPop(sekpop, settings.MetaEvo.CurrentGeneration - 1);
+                this.sim.OptResult.setSecPop(sekpop, settings.MetaEvo.CurrentGeneration - 1);
             }
 
             //SekPop zeichnen
