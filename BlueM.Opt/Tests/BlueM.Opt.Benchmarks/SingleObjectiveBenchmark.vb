@@ -16,29 +16,36 @@
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
 Imports BlueM.Opt.Algos.ES
+Imports BlueM.Opt.Apps
 Imports BlueM.Opt.Common
 
 ''' <summary>
 ''' Single-objective benchmark of PES on problems with optima on or near parameter bounds and with parameter relationships
-''' (used for review points 5 and 14). Writes a summary to the console and the results of all runs to a CSV file.
+''' and on test problems from BlueM.Opt.Apps.
+''' Writes a summary to the console and the results of all runs to a CSV file.
 ''' </summary>
 Public Class SingleObjectiveBenchmark
 
+    'number of parameters of the own benchmark problems
     Private Const NumParameters As Integer = 5
     Public Const DefaultGenerations As Integer = 150
     Public Const DefaultSeeds As Integer = 30
     Private Const SuccessThreshold As Double = 0.000001
 
     ''' <summary>
-    ''' Benchmark problem: minimize the sum of (x_i - Targets(i))^2 with x_i in [0, 1].
-    ''' If a relationship is given, each parameter x_i (i > 0) has this relationship to the preceding parameter x_(i-1).
-    ''' OptimalValue is the minimum objective value considering bounds and relationships.
+    ''' Benchmark problem, either
+    ''' * an own problem: minimize the sum of (x_i - Targets(i))^2 with x_i in [0, 1].
+    '''   If a relationship is given, each parameter x_i (i > 0) has this relationship to the preceding parameter x_(i-1).
+    ''' * or a test problem from BlueM.Opt.Apps (AppsProblem), optionally with a fixed start value for all parameters (StartValue)
+    ''' OptimalValue is the minimum objective value considering bounds, relationships and constraints.
     ''' </summary>
     Private Class BenchmarkProblem
         Public Name As String
         Public StartValues As Double()
         Public Targets As Double()
         Public Relationship As Constants.Relationship = Constants.Relationship.none
+        Public AppsProblem As TestproblemFactory.Testproblems? = Nothing
+        Public StartValue As Double? = Nothing
         Public OptimalValue As Double = 0.0
     End Class
 
@@ -64,7 +71,24 @@ Public Class SingleObjectiveBenchmark
         New BenchmarkProblem With {
             .Name = "Relationships x_i <= x_(i-1), inner optimum (x* = 0.9 ... 0.1), start on relationship boundary (all 0.5)",
             .StartValues = Repeat(0.5), .Targets = {0.9, 0.7, 0.5, 0.3, 0.1},
-            .Relationship = Constants.Relationship.smaller_equal}
+            .Relationship = Constants.Relationship.smaller_equal},
+        New BenchmarkProblem With {
+            .Name = "Apps: Beale (2 parameters, curved valley), start 0.5",
+            .AppsProblem = TestproblemFactory.Testproblems.Beale},
+        New BenchmarkProblem With {
+            .Name = "Apps: Schwefel 2.4 (5 parameters), start on upper bound",
+            .AppsProblem = TestproblemFactory.Testproblems.Schwefel24},
+        New BenchmarkProblem With {
+            .Name = "Apps: Sinus (50 parameters), start on lower bound",
+            .AppsProblem = TestproblemFactory.Testproblems.SinusFunktion},
+        New BenchmarkProblem With {
+            .Name = "Apps: Ackley (2 parameters, many local optima), start 0.9",
+            .AppsProblem = TestproblemFactory.Testproblems.Ackley,
+            .StartValue = 0.9}, 'the problem itself uses random start values; its optimum is at 0.5
+        New BenchmarkProblem With {
+            .Name = "Apps: G01 (13 parameters, 9 constraints), start 0.5",
+            .AppsProblem = TestproblemFactory.Testproblems.G01,
+            .OptimalValue = -15}
     }
 
     ''' <summary>
@@ -79,7 +103,7 @@ Public Class SingleObjectiveBenchmark
         Dim csv As New Text.StringBuilder()
         csv.AppendLine("problem;mutation;seed;final_gap;evaluations_to_threshold;final_step_size;fallbacks")
 
-        Console.WriteLine($"Single-objective: {NumParameters} parameters, {numGenerations} generations, {numSeeds} seeds, success threshold {SuccessThreshold}")
+        Console.WriteLine($"Single-objective: {numGenerations} generations, {numSeeds} seeds, success threshold {SuccessThreshold}")
         Console.WriteLine("problem | mutation | median final gap to optimum | success rate | median evaluations to threshold | median final step size | fallbacks per run")
 
         For Each problem In Problems
@@ -129,15 +153,27 @@ Public Class SingleObjectiveBenchmark
 
         'problem definition
         Dim prob As New Problem("PES")
-        prob.List_ObjectiveFunctions = {New ObjectiveFunction_Series With {.isPrimObjective = True, .Direction = EVO_DIRECTION.Minimization}}
-        prob.List_Constraintfunctions = Array.Empty(Of Constraintfunction)()
-        Dim optParameters(NumParameters - 1) As OptParameter
-        For i As Integer = 0 To NumParameters - 1
-            optParameters(i) = New OptParameter With {.Bezeichnung = $"x{i + 1}", .Min = 0, .Max = 1, .Xn = problem.StartValues(i)}
-            If i > 0 Then optParameters(i).Beziehung = problem.Relationship
-        Next
-        prob.List_OptParameter = optParameters
+        Dim testProblem As Testproblem = Nothing
+        If problem.AppsProblem.HasValue Then
+            testProblem = TestproblemFactory.CreateTestProblem(problem.AppsProblem.Value)
+            testProblem.DefineProblem(prob)
+            If problem.StartValue.HasValue Then
+                For Each optParameter In prob.List_OptParameter
+                    optParameter.Xn = problem.StartValue.Value
+                Next
+            End If
+        Else
+            prob.List_ObjectiveFunctions = {New ObjectiveFunction_Series With {.isPrimObjective = True, .Direction = EVO_DIRECTION.Minimization}}
+            prob.List_Constraintfunctions = Array.Empty(Of Constraintfunction)()
+            Dim optParameters(NumParameters - 1) As OptParameter
+            For i As Integer = 0 To NumParameters - 1
+                optParameters(i) = New OptParameter With {.Bezeichnung = $"x{i + 1}", .Min = 0, .Max = 1, .Xn = problem.StartValues(i)}
+                If i > 0 Then optParameters(i).Beziehung = problem.Relationship
+            Next
+            prob.List_OptParameter = optParameters
+        End If
         Individuum.Initialise(prob)
+        Dim numParams As Integer = prob.List_OptParameter.Length
 
         'settings: single-objective defaults, step size vector
         Dim settings As New Settings With {.PES = New Settings_PES()}
@@ -176,15 +212,22 @@ Public Class SingleObjectiveBenchmark
                     evaluations += 1
                     Dim ind As New Individuum_PES("PES", evaluations)
                     ind.OptParameter = OptParameter.Clone_Array(pes.EsGetParameter())
-                    Dim objective As Double = 0
-                    For i As Integer = 0 To NumParameters - 1
-                        objective += (ind.OptParameter(i).Xn - problem.Targets(i)) ^ 2
-                    Next
-                    ind.Objectives(0) = objective
-                    'distance to the optimal value
-                    Dim gap = objective - problem.OptimalValue
-                    If gap < result.FinalBest Then result.FinalBest = gap
-                    If result.EvaluationsToThreshold < 0 AndAlso gap < SuccessThreshold Then result.EvaluationsToThreshold = evaluations
+                    If testProblem IsNot Nothing Then
+                        Dim evaluated As Individuum = ind
+                        testProblem.Evaluate(evaluated)
+                    Else
+                        Dim objective As Double = 0
+                        For i As Integer = 0 To NumParameters - 1
+                            objective += (ind.OptParameter(i).Xn - problem.Targets(i)) ^ 2
+                        Next
+                        ind.Objectives(0) = objective
+                    End If
+                    'distance to the optimal value (only feasible solutions count)
+                    If ind.Is_Feasible Then
+                        Dim gap = ind.Objectives(0) - problem.OptimalValue
+                        If gap < result.FinalBest Then result.FinalBest = gap
+                        If result.EvaluationsToThreshold < 0 AndAlso gap < SuccessThreshold Then result.EvaluationsToThreshold = evaluations
+                    End If
                     pes.PES_iAkt.iAktNachf = child
                     pes.EsBest(ind)
                 Next
@@ -198,7 +241,7 @@ Public Class SingleObjectiveBenchmark
         'mean step size of the final parents
         Dim stepSizes As New List(Of Double)
         For parent As Integer = 0 To settings.PES.N_Eltern - 1
-            For i As Integer = 0 To NumParameters - 1
+            For i As Integer = 0 To numParams - 1
                 stepSizes.Add(pes.Best.Db(i, parent, 0))
             Next
         Next

@@ -16,26 +16,34 @@
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
 Imports BlueM.Opt.Algos.ES
+Imports BlueM.Opt.Apps
 Imports BlueM.Opt.Common
 
 ''' <summary>
-''' Multi-objective benchmark of PES with neighbourhood recombination on the ZDT test problems (used for review point 8).
+''' Multi-objective benchmark of PES with neighbourhood recombination on the ZDT test problems from BlueM.Opt.Apps (used for review point 8).
 ''' Writes a summary to the console and the results of all runs to a CSV file.
 ''' </summary>
 Public Class MultiObjectiveBenchmark
 
-    Private Const NumParameters As Integer = 10
     Public Const DefaultGenerations As Integer = 100
     Public Const DefaultSeeds As Integer = 50
     Private Shared ReadOnly ReferencePoint As Double() = {1.1, 1.1}
     'generous reference point, in case the front has not yet converged far enough to lie within (1.1, 1.1)
     Private Shared ReadOnly ReferencePointWide As Double() = {11.0, 11.0}
-    Private Shared ReadOnly Problems As String() = {"ZDT1", "ZDT2", "ZDT3"}
+    'test problems from BlueM.Opt.Apps (number of parameters: ZDT1 30, ZDT2 30, ZDT3 15, ZDT4 10) and their short names
+    Private Shared ReadOnly Problems As (Type As TestproblemFactory.Testproblems, Name As String)() = {
+        (TestproblemFactory.Testproblems.ZitzlerDebT1, "ZDT1"),
+        (TestproblemFactory.Testproblems.ZitzlerDebT2, "ZDT2"),
+        (TestproblemFactory.Testproblems.ZitzlerDebT3, "ZDT3"),
+        (TestproblemFactory.Testproblems.ZitzlerDebT4, "ZDT4")
+    }
+    'start value of all parameters (the test problems themselves use random start values that are not reproducible)
+    Private Const StartValue As Double = 0.5
 
     ''' <summary>
     ''' Multi-objective benchmark: PES with neighbourhood recombination on the ZDT test problems.
     ''' The quality of the secondary population is measured with the hypervolume (reference point 1.1, 1.1;
-    ''' optimal values: ZDT1 0.877, ZDT2 0.543) and the extent of the front in f1 (optimal: 1, for ZDT3 0.85).
+    ''' optimal values: ZDT1 and ZDT4 0.877, ZDT2 0.543) and the extent of the front in f1 (optimal: 1, for ZDT3 0.85).
     ''' </summary>
     ''' <param name="numSeeds">number of seeds per problem and mutation</param>
     ''' <param name="numGenerations">number of generations per run</param>
@@ -46,7 +54,7 @@ Public Class MultiObjectiveBenchmark
         Dim csv As New Text.StringBuilder()
         csv.AppendLine("problem;mutation;seed;hypervolume;hypervolume_wide;f1_min;f1_max;secpop_members")
 
-        Console.WriteLine($"Multi-objective: {NumParameters} parameters, {numGenerations} generations, {numSeeds} seeds, neighbourhood recombination, reference point ({ReferencePoint(0)}, {ReferencePoint(1)})")
+        Console.WriteLine($"Multi-objective: {numGenerations} generations, {numSeeds} seeds, neighbourhood recombination, reference point ({ReferencePoint(0)}, {ReferencePoint(1)})")
         Console.WriteLine("problem | mutation | median hypervolume | min hypervolume | median hypervolume (11, 11) | median extent f1 | median secondary population members")
 
         Dim inv = Globalization.CultureInfo.InvariantCulture
@@ -57,7 +65,7 @@ Public Class MultiObjectiveBenchmark
                 Dim extents As New List(Of Double)
                 Dim members As New List(Of Double)
                 For seed As Integer = 1 To numSeeds
-                    Dim front = RunPES(problem, mutation, seed, numGenerations)
+                    Dim front = RunPES(problem.Type, mutation, seed, numGenerations)
                     Dim hv = Hypervolume2D(front, ReferencePoint)
                     Dim hvWide = Hypervolume2D(front, ReferencePointWide)
                     Dim f1Min = front.Min(Function(f) f(0))
@@ -66,10 +74,10 @@ Public Class MultiObjectiveBenchmark
                     hypervolumesWide.Add(hvWide)
                     extents.Add(f1Max - f1Min)
                     members.Add(front.Count)
-                    csv.AppendLine(String.Join(";", problem, mutation, seed,
+                    csv.AppendLine(String.Join(";", problem.Name, mutation, seed,
                                                hv.ToString("G6", inv), hvWide.ToString("G6", inv), f1Min.ToString("G6", inv), f1Max.ToString("G6", inv), front.Count))
                 Next
-                Console.WriteLine(String.Join(" | ", problem, mutation,
+                Console.WriteLine(String.Join(" | ", problem.Name, mutation,
                                                Median(hypervolumes).ToString("F4"),
                                                hypervolumes.Min().ToString("F4"),
                                                Median(hypervolumesWide).ToString("F4"),
@@ -84,41 +92,19 @@ Public Class MultiObjectiveBenchmark
     End Sub
 
     ''' <summary>
-    ''' ZDT test problems (Zitzler, Deb, Thiele 2000), all parameters in [0, 1], both objectives minimized
-    ''' </summary>
-    Private Shared Function EvaluateZDT(problem As String, x As Double()) As Double()
-        Dim g As Double = 1 + 9 * x.Skip(1).Sum() / (x.Length - 1)
-        Dim f1 As Double = x(0)
-        Select Case problem
-            Case "ZDT1"
-                Return {f1, g * (1 - Math.Sqrt(f1 / g))}
-            Case "ZDT2"
-                Return {f1, g * (1 - (f1 / g) ^ 2)}
-            Case "ZDT3"
-                Return {f1, g * (1 - Math.Sqrt(f1 / g) - f1 / g * Math.Sin(10 * Math.PI * f1))}
-            Case Else
-                Throw New ArgumentException($"Unknown problem {problem}")
-        End Select
-    End Function
-
-    ''' <summary>
     ''' Runs PES (multi-objective default settings with neighbourhood recombination) on a ZDT problem,
     ''' using the same sequence of calls as ESController
     ''' </summary>
     ''' <returns>the objective values of the members of the secondary population</returns>
-    Private Shared Function RunPES(problem As String, mutation As PES_MUTATIONSOP, seed As Integer, numGenerations As Integer) As List(Of Double())
+    Private Shared Function RunPES(problemType As TestproblemFactory.Testproblems, mutation As PES_MUTATIONSOP, seed As Integer, numGenerations As Integer) As List(Of Double())
 
+        Dim testProblem = TestproblemFactory.CreateTestProblem(problemType)
         Dim prob As New Problem("PES")
-        prob.List_ObjectiveFunctions = {
-            New ObjectiveFunction_Series With {.isPrimObjective = True, .Direction = EVO_DIRECTION.Minimization},
-            New ObjectiveFunction_Series With {.isPrimObjective = True, .Direction = EVO_DIRECTION.Minimization}
-        }
-        prob.List_Constraintfunctions = Array.Empty(Of Constraintfunction)()
-        Dim optParameters(NumParameters - 1) As OptParameter
-        For i As Integer = 0 To NumParameters - 1
-            optParameters(i) = New OptParameter With {.Bezeichnung = $"x{i + 1}", .Min = 0, .Max = 1, .Xn = 0.5}
+        testProblem.DefineProblem(prob)
+        'the test problem sets random start values (seeded from the clock): use fixed start values for reproducibility
+        For Each optParameter In prob.List_OptParameter
+            optParameter.Xn = StartValue
         Next
-        prob.List_OptParameter = optParameters
         Individuum.Initialise(prob)
 
         Dim settings As New Settings With {.PES = New Settings_PES()}
@@ -149,9 +135,8 @@ Public Class MultiObjectiveBenchmark
                 evaluations += 1
                 Dim ind As New Individuum_PES("PES", evaluations)
                 ind.OptParameter = OptParameter.Clone_Array(pes.EsGetParameter())
-                Dim objectives = EvaluateZDT(problem, ind.OptParameter.Select(Function(p) p.Xn).ToArray())
-                ind.Objectives(0) = objectives(0)
-                ind.Objectives(1) = objectives(1)
+                Dim evaluated As Individuum = ind
+                testProblem.Evaluate(evaluated)
                 pes.PES_iAkt.iAktNachf = child
                 pes.EsBest(ind)
             Next
