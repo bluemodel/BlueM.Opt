@@ -758,6 +758,8 @@ Public Class PES
             expo = 2 * Int(Rnd() + 0.5) - 1
             'Schrittweite wird mutiert
             DeTemp(0, 0, PES_iAkt.iAktPop) = De(0, 0, PES_iAkt.iAktPop) * palpha ^ expo
+            'Mindestschrittweite muss eingehalten werden
+            If DeTemp(0, 0, PES_iAkt.iAktPop) < mSettings.PES.SetMutation.DnEpsilon Then DeTemp(0, 0, PES_iAkt.iAktPop) = mSettings.PES.SetMutation.DnEpsilon
             'Schrittweite für alle übernehmen
             For n = 0 To mSettings.PES.N_Eltern - 1
                 For v = 0 To Me.mProblem.NumOptParams - 1
@@ -785,6 +787,8 @@ Public Class PES
                         expo = 2 * Int(Rnd() + 0.5) - 1
                         'Schrittweite wird mutiert
                         DeTemp(v, n, PES_iAkt.iAktPop) = De(v, n, PES_iAkt.iAktPop) * palpha ^ expo
+                        'Mindestschrittweite muss eingehalten werden
+                        If DeTemp(v, n, PES_iAkt.iAktPop) < mSettings.PES.SetMutation.DnEpsilon Then DeTemp(v, n, PES_iAkt.iAktPop) = mSettings.PES.SetMutation.DnEpsilon
                     End If
 
                     'Normalverteilte Zufallszahl mit Standardabweichung 1/sqr(varanz)
@@ -861,6 +865,8 @@ Public Class PES
                     expo = 2 * Int(Rnd() + 0.5) - 1
                     'Schrittweite wird mutiert
                     DnTemp(0) = AktPara(0).Dn * galpha ^ expo
+                    'Mindestschrittweite muss eingehalten werden
+                    If DnTemp(0) < mSettings.PES.SetMutation.DnEpsilon Then DnTemp(0) = mSettings.PES.SetMutation.DnEpsilon
                 End If
 
                 'Über alle Parameter
@@ -880,6 +886,8 @@ Public Class PES
                             expo = 2 * Int(Rnd() + 0.5) - 1
                             'Schrittweite wird mutiert
                             DnTemp(v) = AktPara(v).Dn * galpha ^ expo
+                            'Mindestschrittweite muss eingehalten werden
+                            If DnTemp(v) < mSettings.PES.SetMutation.DnEpsilon Then DnTemp(v) = mSettings.PES.SetMutation.DnEpsilon
                         Else
                             DnTemp(v) = DnTemp(0)
                         End If

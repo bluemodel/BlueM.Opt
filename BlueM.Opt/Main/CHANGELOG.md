@@ -23,6 +23,7 @@ FIXED:
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 
 CHANGED:
+* PES algorithm Rechenberg mutation and the mutation on population level now also keep the minimum step size (previously only Schwefel mutation did), so that step sizes can no longer shrink towards 0
 * PES algorithm now also uses a default minimum step size of 0.001 in multi-objective mode (previously 0, i.e. no minimum step size with Schwefel mutation)
 * PES algorithm now raises an error if the starting step size is 0 (previously only negative values were rejected, with a step size of 0 no mutation took place)
 * PES algorithm now raises an error if populations are activated for a multi-objective problem (e.g. in a loaded settings file) #139

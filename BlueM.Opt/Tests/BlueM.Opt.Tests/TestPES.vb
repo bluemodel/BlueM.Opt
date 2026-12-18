@@ -218,6 +218,64 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' Rechenberg mutation must keep the minimum step size (DnEpsilon), with and without step size vector
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsMutation_RechenbergKeepsMinimumStepSize()
+        For Each useStepSizeVector In {False, True}
+            Dim pes = CreatePES(parameterCount:=2, mutationOperator:=PES_MUTATIONSOP.Rechenberg, useStepSizeVector:=useStepSizeVector)
+            Dim minimumStepSize = GetPrivateField(Of Settings)(pes, "mSettings").PES.SetMutation.DnEpsilon
+            Assert.IsTrue(minimumStepSize > 0)
+            For seed As Integer = 1 To 20
+                Microsoft.VisualBasic.VBMath.Rnd(-seed)
+                'step sizes far below the minimum
+                For Each parameter In pes.EsGetParameter()
+                    parameter.Xn = 0.5
+                    parameter.Dn = minimumStepSize / 100
+                Next
+
+                pes.EsMutation()
+
+                For Each parameter In pes.EsGetParameter()
+                    Assert.IsTrue(parameter.Dn >= minimumStepSize, $"Step size vector: {useStepSizeVector}, seed {seed}: step size {parameter.Dn}")
+                Next
+            Next
+        Next
+    End Sub
+
+    ''' <summary>
+    ''' The mutation on population level must keep the minimum step size (DnEpsilon), with and without step size vector
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsPopMutation_KeepsMinimumStepSize()
+        For Each useStepSizeVector In {False, True}
+            Dim pes = CreatePES(parentCount:=2, parameterCount:=2, useStepSizeVector:=useStepSizeVector)
+            Dim minimumStepSize = GetPrivateField(Of Settings)(pes, "mSettings").PES.SetMutation.DnEpsilon
+            Assert.IsTrue(minimumStepSize > 0)
+            Dim values = GetPrivateField(Of Double(,,))(pes, "Xe")
+            Dim stepSizes = GetPrivateField(Of Double(,,))(pes, "De")
+            For seed As Integer = 1 To 20
+                Microsoft.VisualBasic.VBMath.Rnd(-seed)
+                'step sizes far below the minimum
+                For parent As Integer = 0 To 1
+                    For i As Integer = 0 To 1
+                        values(i, parent, 0) = 0.5
+                        stepSizes(i, parent, 0) = minimumStepSize / 100
+                    Next
+                Next
+
+                pes.EsPopMutation()
+
+                For parent As Integer = 0 To 1
+                    For i As Integer = 0 To 1
+                        Assert.IsTrue(stepSizes(i, parent, 0) >= minimumStepSize, $"Step size vector: {useStepSizeVector}, seed {seed}: step size {stepSizes(i, parent, 0)}")
+                    Next
+                Next
+            Next
+        Next
+    End Sub
+
+    ''' <summary>
     ''' A starting step size of 0 (or less) must be rejected, because no mutation would take place
     ''' </summary>
     <TestMethod>
