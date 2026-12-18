@@ -1672,14 +1672,14 @@ Public Class PES
         Dim Nachbarn() As Struct_Neighbourhood
         Dim swap As Struct_Neighbourhood
 
-        '#68 ganze Funktion
         ReDim Nachbarn(mSettings.PES.N_Eltern - 2)
 
-        For i = 0 To IndexElter - 2
+        'All other parents are potential neighbours (the parent itself is excluded)
+        For i = 0 To IndexElter - 1
             Nachbarn(i).distance = PenaltyDistance(IndexElter, i)
             Nachbarn(i).Index = i
         Next i
-        For i = IndexElter To mSettings.PES.N_Eltern - 1
+        For i = IndexElter + 1 To mSettings.PES.N_Eltern - 1
             Nachbarn(i - 1).distance = PenaltyDistance(IndexElter, i)
             Nachbarn(i - 1).Index = i
         Next i

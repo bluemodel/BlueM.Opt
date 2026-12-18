@@ -124,6 +124,45 @@ Public Class TestPES
         Next
     End Sub
 
+    ''' <summary>
+    ''' Neighbourhood recombination must select the nearest other parents as neighbours,
+    ''' i.e. the parent itself must never be selected and no other parent must be skipped
+    ''' </summary>
+    <TestMethod>
+    Public Sub NeighbourhoodEltern_SelectsNearestOtherParents()
+        Dim pes = CreatePES(parentCount:=5,
+                            mode:=EVO_MODE.Multi_Objective,
+                            objectiveCount:=2,
+                            reproductionOperator:=PES_REPRODOP.Neighborhood,
+                            recombinationCount:=2)
+        'parents on a line, distances between them are all different
+        Dim positions = {0.0, 1.0, 3.0, 4.5, 10.0}
+        Dim distanceField = GetType(PES).GetField("PenaltyDistance", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Dim method = GetType(PES).GetMethod("Neighbourhood_Eltern", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(distanceField)
+        Assert.IsNotNull(method)
+        Dim distances = DirectCast(distanceField.GetValue(pes), Double(,))
+        For i As Integer = 0 To 4
+            For j As Integer = 0 To 4
+                distances(i, j) = Math.Abs(positions(i) - positions(j))
+            Next
+        Next
+
+        Dim expectedNeighbours = {
+            ({1, 2}),
+            ({0, 2}),
+            ({1, 3}),
+            ({1, 2}),
+            ({2, 3})
+        }
+        For parent As Integer = 0 To 4
+            Dim arguments As Object() = {parent, New Integer(4) {}}
+            method.Invoke(pes, arguments)
+            Dim neighbours = DirectCast(arguments(1), Integer()).Take(2).ToArray()
+            CollectionAssert.AreEquivalent(expectedNeighbours(parent), neighbours, $"Neighbours of parent {parent}")
+        Next
+    End Sub
+
     <TestMethod>
     Public Sub NDSCrowdingDistanceCount_IncludesLastParentInMeanAndSpread()
         Dim pes = CreatePES(parentCount:=3,
