@@ -79,7 +79,6 @@ Public Class PES
     Public Best As Bestwerte
 
     '---Stuff--------------
-    Private Distanceb() As Double           'Array mit Crowding-Distance (Neighbourhood-Rekomb.)
     Private PenaltyDistance(,) As Double    'Array für normierte Raumabstände (Neighbourhood-Rekomb.)
     '---------------------
     Public SekundärQb(-1) As Individuum     'Sekundäre Population wird mit -1 initialisiert dann länge 0
@@ -243,7 +242,6 @@ Public Class PES
             NDSorting = Individuum.New_Indi_Array(Individuum.Individuumsklassen.Individuum_PES, mSettings.PES.N_Eltern + mSettings.PES.N_Nachf, "NDSorting")
             If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighbourhood Then
                 ReDim PenaltyDistance(mSettings.PES.N_Eltern - 1, mSettings.PES.N_Eltern - 1)
-                ReDim Distanceb(mSettings.PES.N_Eltern - 1)
             End If
         End If
 
@@ -702,18 +700,6 @@ Public Class PES
                 Next v
 
             Case PES_REPRODOP.Neighbourhood 'Neighbourhood Rekombination
-
-                'Z1 = Int(Settings.PES.n_Eltern * Rnd())
-                'Do
-                '    Z2 = Int(Settings.PES.n_Eltern * Rnd())
-                'Loop While Z1 = Z2
-
-                ''Tournament über Crowding Distance
-                'If Distanceb(Z1) > Distanceb(Z2) Then
-                '    Elter = Z1
-                'Else
-                '    Elter = Z2
-                'End If
 
                 'Anzahl der Verfügbaren Eltern (n_Eltern)
                 ReDim Elternspeicher(mSettings.PES.N_Eltern - 1)
@@ -1474,7 +1460,6 @@ Public Class PES
             '----------------------------------------------------------------------------
             If mSettings.PES.Reproduktionsop = PES_REPRODOP.Neighbourhood Then
                 Call Neighbourhood_AbstandsArray()
-                Call Neighbourhood_Crowding_Distance()
             End If
 
         End If
@@ -1697,51 +1682,6 @@ Public Class PES
         For i = 0 To mSettings.PES.N_RekombXY - 1
             IndexEltern(i) = Nachbarn(i).Index
         Next i
-
-    End Sub
-
-    ''' <summary>
-    ''' Neighbourhood_Crowding_Distance
-    ''' Bestimme die NAnzahlEltern mit geringsten Raumabständen für Neighbourhood-Rekombination
-    ''' </summary>
-    Private Sub Neighbourhood_Crowding_Distance()
-
-        Dim i As Integer
-        Dim j As Integer
-        Dim k As Integer
-        Dim QbTemp(,,) As Double
-        Dim swap As Double
-        Dim fmin, fmax As Double
-
-        ReDim QbTemp(mSettings.PES.N_Eltern - 1, mSettings.PES.Pop.N_Popul - 1, Me.mProblem.NumPrimObjective - 1)
-
-        Array.Copy(Best.Qb, QbTemp, Best.Qb.GetLength(0))
-        For i = 0 To mSettings.PES.N_Eltern - 1
-            Distanceb(i) = 0
-        Next i
-
-        For k = 0 To Me.mProblem.NumPrimObjective - 1
-            For i = 0 To mSettings.PES.N_Eltern - 1
-                For j = 0 To mSettings.PES.N_Eltern - 1
-                    If QbTemp(i, PES_iAkt.iAktPop, k) < QbTemp(j, PES_iAkt.iAktPop, k) Then
-                        swap = QbTemp(i, PES_iAkt.iAktPop, k)
-                        QbTemp(i, PES_iAkt.iAktPop, k) = QbTemp(j, PES_iAkt.iAktPop, k)
-                        QbTemp(j, PES_iAkt.iAktPop, k) = swap
-                    End If
-                Next j
-            Next i
-
-            fmin = QbTemp(0, PES_iAkt.iAktPop, k)
-            fmax = QbTemp(mSettings.PES.N_Eltern - 1, PES_iAkt.iAktPop, k)
-            If fmax = fmin Then Continue For
-
-            Distanceb(0) = 1.0E+300
-            Distanceb(mSettings.PES.N_Eltern - 1) = 1.0E+300
-
-            For i = 1 To mSettings.PES.N_Eltern - 2
-                Distanceb(i) = Distanceb(i) + (QbTemp(i + 1, PES_iAkt.iAktPop, k) - QbTemp(i - 1, PES_iAkt.iAktPop, k)) / (fmax - fmin)
-            Next i
-        Next k
 
     End Sub
 
