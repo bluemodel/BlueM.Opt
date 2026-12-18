@@ -536,6 +536,53 @@ Public Class TestPES
         Next
     End Sub
 
+    ''' <summary>
+    ''' Random start values must satisfy the parameter relationships
+    ''' </summary>
+    <TestMethod>
+    Public Sub PESStartvalues_RandomStartValuesSatisfyRelationships()
+        For Each relationship In {Constants.Relationship.smaller_than, Constants.Relationship.smaller_equal,
+                                  Constants.Relationship.larger_than, Constants.Relationship.larger_equal}
+            Dim pes = CreatePES(parentCount:=50,
+                                parameterCount:=2,
+                                relationship:=relationship,
+                                startParameters:=EVO_STARTPARAMETERS.Random)
+            Dim problem = GetPrivateField(Of Problem)(pes, "mProblem")
+
+            'same value ranges, then different value ranges that only partly overlap
+            For Each range In {(Min:=0.0, Max:=1.0), (Min:=0.5, Max:=2.0)}
+                problem.List_OptParameter(1).Min = range.Min
+                problem.List_OptParameter(1).Max = range.Max
+                pes.PES_Startvalues()
+
+                Dim startValues = GetPrivateField(Of Double(,,))(pes, "Xp")
+                Dim distinctValues As New HashSet(Of Double)
+                For parent As Integer = 0 To 49
+                    Dim reference = problem.List_OptParameter(0).Min + (problem.List_OptParameter(0).Max - problem.List_OptParameter(0).Min) * startValues(0, parent, 0)
+                    Dim value = problem.List_OptParameter(1).Min + (problem.List_OptParameter(1).Max - problem.List_OptParameter(1).Min) * startValues(1, parent, 0)
+                    Assert.IsTrue(Problem.isRelationshipSatisfied(value, relationship, reference),
+                                  $"{relationship}, range {range}, parent {parent}: {value} vs. {reference}")
+                    Assert.IsTrue(startValues(1, parent, 0) >= 0 AndAlso startValues(1, parent, 0) <= 1)
+                    distinctValues.Add(startValues(1, parent, 0))
+                Next
+                Assert.IsTrue(distinctValues.Count > 1, "Start values should be random")
+            Next
+        Next
+    End Sub
+
+    ''' <summary>
+    ''' If no random start values can satisfy the relationships, an exception must be thrown
+    ''' </summary>
+    <TestMethod>
+    Public Sub PESStartvalues_ThrowsIfRelationshipCanNotBeSatisfied()
+        Try
+            CreatePES(parameterCount:=2, impossibleRelationship:=True, startParameters:=EVO_STARTPARAMETERS.Random)
+            Assert.Fail("Expected an exception")
+        Catch ex As Exception When Not TypeOf ex Is AssertFailedException
+            StringAssert.Contains(ex.Message, "relationships")
+        End Try
+    End Sub
+
     <TestMethod>
     Public Sub EsReproduktion_XYVariantsHandleOnlyOneParentLeft()
         Dim operators = {
@@ -691,7 +738,8 @@ Public Class TestPES
                                       Optional useStepSizeVector As Boolean = False,
                                       Optional populationCount As Integer = 1,
                                       Optional populationParentCount As Integer = 1,
-                                      Optional relationship As Constants.Relationship = Constants.Relationship.none) As PES
+                                      Optional relationship As Constants.Relationship = Constants.Relationship.none,
+                                      Optional startParameters As EVO_STARTPARAMETERS = EVO_STARTPARAMETERS.Original) As PES
         Dim problem As New Problem("Test")
         ReDim problem.List_ObjectiveFunctions(objectiveCount - 1)
         For i As Integer = 0 To objectiveCount - 1
@@ -733,6 +781,7 @@ Public Class TestPES
         settings.PES.N_RekombXY = recombinationCount
         settings.PES.Mutationsop = mutationOperator
         settings.PES.SetMutation.IsDnVektor = useStepSizeVector
+        settings.PES.Startparameter = startParameters
         If populationCount > 1 Then
             settings.PES.Pop.Is_POPUL = True
             settings.PES.Pop.N_Popul = populationCount

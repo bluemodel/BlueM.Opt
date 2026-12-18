@@ -12,11 +12,14 @@ FIXED:
 * Fixed PES algorithm endless loop in tournament selection when using too few parents #41
 * Fixed PES algorithm potential endless loop during mutation of parameters with relationships (a warning is now logged when no valid parameter set can be generated) #170
 * Fixed PES algorithm discrete recombination producing parameter sets that violate parameter relationships (parameters with a relationship are now inherited from the same parent as their reference parameter) #170
+* Fixed PES algorithm random start values violating parameter relationships #170
+* Fixed test problem DependentParameters having start values that violate its parameter relationship #170
 * Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space
 * Fixed PES algorithm neighbourhood recombination not using normalized objective differences when calculating distances
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 
 CHANGED:
+* The start values of optimization parameters are now checked against their relationships, an error is raised if a start value violates the relationship to the preceding parameter #170
 * PES algorithm now validates the number of parents used for X/Y and neighbourhood recombination against the number of parents #41
 * Upgraded from .NET Framework 4.8 to .NET 10
 * Updated BlueM.Wave to v3.1.1

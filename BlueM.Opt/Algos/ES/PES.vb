@@ -87,6 +87,7 @@ Public Class PES
     Const galpha As Double = 1.3            'Faktor alpha = 1.3 auf Generationsebene nach Rechenberg
     Const palpha As Double = 1.1            'Faktor alpha = 1.1 auf Populationsebene nach Rechenberg
     Private Const MaxMutationAttempts As Integer = 1000
+    Private Const MaxStartValueAttempts As Integer = 1000
 
     Dim NDSorting() As Individuum_PES
     Private Property INDSorting() As Individuum()
@@ -343,6 +344,16 @@ Public Class PES
                     Next n
                 Next v
 
+                'Random start values must satisfy the parameter relationships:
+                'draw the start values of parents violating a relationship again
+                For n = 0 To mSettings.PES.N_Eltern - 1
+                    For m = 0 To mSettings.PES.Pop.N_PopEltern - 1
+                        If Not IsValidStartParameterSet(n, m) Then
+                            Call DrawValidRandomStartParameterSet(n, m)
+                        End If
+                    Next m
+                Next n
+
             Case EVO_STARTPARAMETERS.Original 'Originalparameter
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     For n = 0 To mSettings.PES.N_Eltern - 1
@@ -356,6 +367,80 @@ Public Class PES
                     Next n
                 Next v
         End Select
+
+    End Sub
+
+    ''' <summary>
+    ''' Checks whether the start values of a parent satisfy all parameter relationships
+    ''' </summary>
+    ''' <param name="n">index of the parent</param>
+    ''' <param name="m">index of the population parent</param>
+    Private Function IsValidStartParameterSet(ByVal n As Integer, ByVal m As Integer) As Boolean
+
+        Dim x(Me.mProblem.NumOptParams - 1) As Double
+
+        For v As Integer = 0 To Me.mProblem.NumOptParams - 1
+            x(v) = Xp(v, n, m)
+            If Not IsRelationshipSatisfied(v, x) Then Return False
+        Next
+
+        Return True
+
+    End Function
+
+    ''' <summary>
+    ''' Draws random start values for a parent that satisfy all parameter relationships.
+    ''' The parameters are drawn one after another. A parameter with a relationship is drawn
+    ''' only from the part of its value range that is allowed by the value of its reference parameter.
+    ''' If this part is empty, all values of the parent are drawn again.
+    ''' </summary>
+    ''' <param name="n">index of the parent</param>
+    ''' <param name="m">index of the population parent</param>
+    Private Sub DrawValidRandomStartParameterSet(ByVal n As Integer, ByVal m As Integer)
+
+        Dim x(Me.mProblem.NumOptParams - 1) As Double
+        Dim lower, upper, reference As Double
+        Dim isValid As Boolean
+
+        For attempt As Integer = 1 To MaxStartValueAttempts
+            isValid = True
+            For v As Integer = 0 To Me.mProblem.NumOptParams - 1
+                lower = 0
+                upper = 1
+                If AktPara(v).Beziehung <> Relationship.none AndAlso AktPara(v).Max > AktPara(v).Min Then
+                    'real value of the reference parameter, scaled to the value range of the current parameter
+                    reference = AktPara(v - 1).Min + (AktPara(v - 1).Max - AktPara(v - 1).Min) * x(v - 1)
+                    reference = (reference - AktPara(v).Min) / (AktPara(v).Max - AktPara(v).Min)
+                    Select Case AktPara(v).Beziehung
+                        Case Relationship.smaller_than, Relationship.smaller_equal
+                            upper = Math.Min(upper, reference)
+                        Case Relationship.larger_than, Relationship.larger_equal
+                            lower = Math.Max(lower, reference)
+                    End Select
+                End If
+                If lower > upper Then
+                    'no allowed value for this parameter
+                    isValid = False
+                    Exit For
+                End If
+                x(v) = lower + Rnd() * (upper - lower)
+                'final check (e.g. strict relationships at the boundary of the allowed range)
+                If Not IsRelationshipSatisfied(v, x) Then
+                    isValid = False
+                    Exit For
+                End If
+            Next
+
+            If isValid Then
+                For v As Integer = 0 To Me.mProblem.NumOptParams - 1
+                    Xp(v, n, m) = x(v)
+                Next
+                Return
+            End If
+        Next
+
+        Throw New Exception($"No random start values satisfying all parameter relationships could be generated within {MaxStartValueAttempts} attempts. " &
+                            "Please check the relationships and value ranges of the optimization parameters or use the original start values!")
 
     End Sub
 

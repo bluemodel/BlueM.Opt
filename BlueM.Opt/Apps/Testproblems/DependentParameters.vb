@@ -55,6 +55,8 @@ Public Class DependentParameters
         'Beziehungen
         Me.mOptPara(0).Beziehung = Constants.Relationship.none
         Me.mOptPara(1).Beziehung = Constants.Relationship.larger_than
+        'the start values must satisfy the relationship Y > X
+        Me.mOptPara(0).Xn = 0.5
 
         Call MyBase.FillProblemDefinition()
 
