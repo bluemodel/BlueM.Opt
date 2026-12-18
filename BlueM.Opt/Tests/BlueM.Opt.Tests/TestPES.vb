@@ -22,36 +22,72 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
 <TestClass>
 Public Class TestPES
 
+    ''' <summary>
+    ''' #170: if no valid value can be found for a parameter, the offspring must remain unchanged,
+    ''' including the step sizes of all parameters (also those after the failing parameter)
+    ''' </summary>
     <TestMethod>
     Public Sub EsMutation_FallsBackToOriginalVectorWhenNoValidMutationCanBeGenerated()
+        Dim originalValues = {0.25, 0.75, 0.5}
+        Dim originalStepSizes = {0.1, 0.2, 0.3}
         For Each mutationOperator In {PES_MUTATIONSOP.Rechenberg, PES_MUTATIONSOP.Schwefel}
-            Dim pes = CreatePES(parameterCount:=2,
-                                impossibleRelationship:=True,
-                                mutationOperator:=mutationOperator)
-            Dim parameters = pes.EsGetParameter()
-            parameters(0).Xn = 0.25
-            parameters(1).Xn = 0.75
+            For Each useStepSizeVector In {False, True}
+                'parameter 1 can never satisfy its relationship, parameter 2 comes after the failing parameter
+                Dim pes = CreatePES(parameterCount:=3,
+                                    impossibleRelationship:=True,
+                                    mutationOperator:=mutationOperator,
+                                    useStepSizeVector:=useStepSizeVector)
+                Dim parameters = pes.EsGetParameter()
+                For i As Integer = 0 To 2
+                    parameters(i).Xn = originalValues(i)
+                    parameters(i).Dn = originalStepSizes(i)
+                Next
 
-            pes.EsMutation()
+                pes.EsMutation()
 
-            Assert.AreEqual(0.25, pes.EsGetParameter()(0).Xn, 0.000001)
-            Assert.AreEqual(0.75, pes.EsGetParameter()(1).Xn, 0.000001)
+                Dim message = $"Mutation operator: {mutationOperator}, step size vector: {useStepSizeVector}, parameter "
+                For i As Integer = 0 To 2
+                    Assert.AreEqual(originalValues(i), pes.EsGetParameter()(i).Xn, 0.000001, message & i)
+                    Assert.AreEqual(originalStepSizes(i), pes.EsGetParameter()(i).Dn, 0.000001, message & i)
+                Next
+            Next
         Next
     End Sub
 
+    ''' <summary>
+    ''' #170: if no valid value can be found for a parameter, the parent must remain unchanged,
+    ''' including the step sizes of all parameters (also those after the failing parameter)
+    ''' </summary>
     <TestMethod>
     Public Sub EsPopMutation_FallsBackToOriginalVectorWhenNoValidMutationCanBeGenerated()
-        Dim pes = CreatePES(parentCount:=1, parameterCount:=2, impossibleRelationship:=True)
-        Dim parameterField = GetType(PES).GetField("Xe", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
-        Assert.IsNotNull(parameterField)
-        Dim parameters = DirectCast(parameterField.GetValue(pes), Double(,,))
-        parameters(0, 0, 0) = 0.25
-        parameters(1, 0, 0) = 0.75
+        Dim originalValues = {0.25, 0.75, 0.5}
+        Dim originalStepSizes = {0.1, 0.2, 0.3}
+        Dim valueField = GetType(PES).GetField("Xe", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Dim stepSizeField = GetType(PES).GetField("De", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(valueField)
+        Assert.IsNotNull(stepSizeField)
 
-        pes.EsPopMutation()
+        For Each useStepSizeVector In {False, True}
+            'parameter 1 can never satisfy its relationship, parameter 2 comes after the failing parameter
+            Dim pes = CreatePES(parentCount:=1,
+                                parameterCount:=3,
+                                impossibleRelationship:=True,
+                                useStepSizeVector:=useStepSizeVector)
+            Dim values = DirectCast(valueField.GetValue(pes), Double(,,))
+            Dim stepSizes = DirectCast(stepSizeField.GetValue(pes), Double(,,))
+            For i As Integer = 0 To 2
+                values(i, 0, 0) = originalValues(i)
+                stepSizes(i, 0, 0) = originalStepSizes(i)
+            Next
 
-        Assert.AreEqual(0.25, parameters(0, 0, 0), 0.000001)
-        Assert.AreEqual(0.75, parameters(1, 0, 0), 0.000001)
+            pes.EsPopMutation()
+
+            Dim message = $"Step size vector: {useStepSizeVector}, parameter "
+            For i As Integer = 0 To 2
+                Assert.AreEqual(originalValues(i), values(i, 0, 0), 0.000001, message & i)
+                Assert.AreEqual(originalStepSizes(i), stepSizes(i, 0, 0), 0.000001, message & i)
+            Next
+        Next
     End Sub
 
     <TestMethod>
@@ -277,7 +313,8 @@ Public Class TestPES
                                       Optional recombinationCount As Integer = 1,
                                       Optional parameterCount As Integer = 1,
                                       Optional impossibleRelationship As Boolean = False,
-                                      Optional mutationOperator As PES_MUTATIONSOP = PES_MUTATIONSOP.Rechenberg) As PES
+                                      Optional mutationOperator As PES_MUTATIONSOP = PES_MUTATIONSOP.Rechenberg,
+                                      Optional useStepSizeVector As Boolean = False) As PES
         Dim problem As New Problem("Test")
         ReDim problem.List_ObjectiveFunctions(objectiveCount - 1)
         For i As Integer = 0 To objectiveCount - 1
@@ -314,6 +351,7 @@ Public Class TestPES
         settings.PES.Reproduktionsop = reproductionOperator
         settings.PES.N_RekombXY = recombinationCount
         settings.PES.Mutationsop = mutationOperator
+        settings.PES.SetMutation.IsDnVektor = useStepSizeVector
 
         Dim pes As New PES()
         pes.PesInitialise(settings, problem)

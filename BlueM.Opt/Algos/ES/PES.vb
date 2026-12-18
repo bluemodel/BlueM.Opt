@@ -848,8 +848,13 @@ Public Class PES
                 Loop
 
                 If Not mutationIsValid Then
+                    'no valid value could be found for this parameter (e.g. because of a relationship
+                    'that can not be fulfilled with the current step size): leave this parent unchanged,
+                    'i.e. restore all parameter values AND step sizes (otherwise step sizes of parameters
+                    'after the current one would remain 0 when using a step size vector)
                     For rollbackIndex As Integer = 0 To Me.mProblem.NumOptParams - 1
                         XeTemp(rollbackIndex, n, PES_iAkt.iAktPop) = Xe(rollbackIndex, n, PES_iAkt.iAktPop)
+                        DeTemp(rollbackIndex, n, PES_iAkt.iAktPop) = De(rollbackIndex, n, PES_iAkt.iAktPop)
                     Next
                     Exit For
                 End If
@@ -935,8 +940,13 @@ Public Class PES
                     Loop
 
                     If Not mutationIsValid Then
+                        'no valid value could be found for this parameter (e.g. because of a relationship
+                        'that can not be fulfilled with the current step size): leave the offspring unchanged,
+                        'i.e. restore all parameter values AND step sizes (otherwise step sizes of parameters
+                        'after the current one would remain 0 when using a step size vector)
                         For rollbackIndex As Integer = 0 To Me.mProblem.NumOptParams - 1
                             XnTemp(rollbackIndex) = AktPara(rollbackIndex).Xn
+                            DnTemp(rollbackIndex) = AktPara(rollbackIndex).Dn
                         Next
                         Exit For
                     End If
@@ -1003,8 +1013,13 @@ Public Class PES
                     Loop
 
                     If Not mutationIsValid Then
+                        'no valid value could be found for this parameter (e.g. because of a relationship
+                        'that can not be fulfilled with the current step size): leave the offspring unchanged,
+                        'i.e. restore all parameter values AND step sizes (otherwise step sizes of parameters
+                        'after the current one would remain 0 when using a step size vector)
                         For rollbackIndex As Integer = 0 To Me.mProblem.NumOptParams - 1
                             XnTemp(rollbackIndex) = AktPara(rollbackIndex).Xn
+                            DnTemp(rollbackIndex) = AktPara(rollbackIndex).Dn
                         Next
                         Exit For
                     End If
