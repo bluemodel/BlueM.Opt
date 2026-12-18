@@ -712,6 +712,10 @@ Public Class PES
                         XeTemp(rollbackIndex, n, PES_iAkt.iAktPop) = Xe(rollbackIndex, n, PES_iAkt.iAktPop)
                         DeTemp(rollbackIndex, n, PES_iAkt.iAktPop) = De(rollbackIndex, n, PES_iAkt.iAktPop)
                     Next
+                    Log.AddMessage(Log.levels.warning,
+                                   $"PES: No valid value could be found for optimization parameter '{Me.mProblem.List_OptParameter(v).Bezeichnung}' " &
+                                   $"within {MaxMutationAttempts} mutation attempts (parameter bounds or relationship not satisfied). " &
+                                   $"The population parent {n + 1} (round {PES_iAkt.iAktRunde + 1}, population {PES_iAkt.iAktPop + 1}) is left unchanged.")
                     Exit For
                 End If
             Next v
@@ -804,6 +808,10 @@ Public Class PES
                             XnTemp(rollbackIndex) = AktPara(rollbackIndex).Xn
                             DnTemp(rollbackIndex) = AktPara(rollbackIndex).Dn
                         Next
+                        Log.AddMessage(Log.levels.warning,
+                                       $"PES: No valid value could be found for optimization parameter '{Me.mProblem.List_OptParameter(v).Bezeichnung}' " &
+                                       $"within {MaxMutationAttempts} mutation attempts (parameter bounds or relationship not satisfied). " &
+                                       $"The offspring (population {PES_iAkt.iAktPop + 1}, generation {PES_iAkt.iAktGen + 1}) is left unchanged.")
                         Exit For
                     End If
                 Next v
@@ -877,6 +885,10 @@ Public Class PES
                             XnTemp(rollbackIndex) = AktPara(rollbackIndex).Xn
                             DnTemp(rollbackIndex) = AktPara(rollbackIndex).Dn
                         Next
+                        Log.AddMessage(Log.levels.warning,
+                                       $"PES: No valid value could be found for optimization parameter '{Me.mProblem.List_OptParameter(v).Bezeichnung}' " &
+                                       $"within {MaxMutationAttempts} mutation attempts (parameter bounds or relationship not satisfied). " &
+                                       $"The offspring (population {PES_iAkt.iAktPop + 1}, generation {PES_iAkt.iAktGen + 1}) is left unchanged.")
                         Exit For
                     End If
                 Next v

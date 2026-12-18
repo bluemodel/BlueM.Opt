@@ -91,6 +91,40 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' #170: a warning naming the parameter must be logged when the mutation falls back to the original values
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsMutationAndEsPopMutation_LogWarningWhenFallingBackToOriginalValues()
+        Dim messages As New List(Of String)
+        Dim handler As Log.LogMessageAddedEventHandler = Sub(msg) messages.Add(msg)
+        AddHandler Log.LogMessageAdded, handler
+        Try
+            'parameter p1 can never satisfy its relationship
+            Dim pes = CreatePES(parameterCount:=3, impossibleRelationship:=True)
+            pes.EsMutation()
+            Assert.AreEqual(1, messages.Count, "EsMutation")
+            StringAssert.Contains(messages(0), "WARNING")
+            StringAssert.Contains(messages(0), "'p1'")
+            StringAssert.Contains(messages(0), "offspring")
+
+            messages.Clear()
+            pes = CreatePES(parentCount:=1, parameterCount:=3, impossibleRelationship:=True)
+            pes.EsPopMutation()
+            Assert.AreEqual(1, messages.Count, "EsPopMutation")
+            StringAssert.Contains(messages(0), "'p1'")
+            StringAssert.Contains(messages(0), "population parent 1")
+
+            'no warning if a valid mutation is found
+            messages.Clear()
+            pes = CreatePES(parameterCount:=3)
+            pes.EsMutation()
+            Assert.AreEqual(0, messages.Count, "Valid mutation")
+        Finally
+            RemoveHandler Log.LogMessageAdded, handler
+        End Try
+    End Sub
+
+    ''' <summary>
     ''' Neighbourhood distances are normalized by the range of each objective.
     ''' An objective in which all parents have the same value must not result in NaN distances.
     ''' </summary>
@@ -629,7 +663,7 @@ Public Class TestPES
         Next
         Dim optParameters(parameterCount - 1) As OptParameter
         For i As Integer = 0 To parameterCount - 1
-            optParameters(i) = New OptParameter With {.Min = 0, .Max = 1}
+            optParameters(i) = New OptParameter With {.Bezeichnung = $"p{i}", .Min = 0, .Max = 1}
         Next
         If impossibleRelationship Then
             optParameters(0).Min = 0
