@@ -435,6 +435,7 @@ Public Class Settings_PES
 
                 Me.Mutationsop = PES_MUTATIONSOP.Rechenberg
                 Me.SetMutation.DnStart = 0.1
+                Me.SetMutation.DnEpsilon = 0.001
                 Me.SetMutation.IsDnVektor = False
                 Me.SetMutation.DnC = 1.0
 
