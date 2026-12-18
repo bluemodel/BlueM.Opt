@@ -1195,6 +1195,11 @@ Public Class PES
     ''' ES_BESTWERTSPEICHER
     ''' Führt einen Reset des Bestwertspeicher durch, falls eine Komma-Strategie gewählt ist
     ''' </summary>
+    ''' <remarks>
+    ''' In multi-objective mode, the parents are always included in the Pareto sorting.
+    ''' When using comma strategy, the reset parents must therefore be worse than any child, also with regard to the constraints:
+    ''' otherwise a formerly feasible parent would dominate infeasible children despite its reset objective values.
+    ''' </remarks>
     Public Sub EsResetBWSpeicher()
         Dim n, i As Integer
 
@@ -1202,6 +1207,9 @@ Public Class PES
             For n = 0 To mSettings.PES.N_Eltern - 1
                 For i = 0 To Me.mProblem.NumPrimObjective - 1
                     Best.Qb(n, PES_iAkt.iAktPop, i) = 1.0E+300
+                Next i
+                For i = 0 To Me.mProblem.NumConstraints - 1
+                    Best.Rb(n, PES_iAkt.iAktPop, i) = -1.0E+300
                 Next i
                 Best.ID(n, PES_iAkt.iAktPop) = -1
             Next n

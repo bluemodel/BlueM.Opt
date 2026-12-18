@@ -428,6 +428,31 @@ Public Class TestPES
         Assert.AreEqual(0.1, pes.Best.Rb(0, 0, 0), 0.000001)
     End Sub
 
+    ''' <summary>
+    ''' Comma strategy, multi-objective: a reset parent that was feasible must not dominate infeasible children
+    ''' </summary>
+    <TestMethod>
+    Public Sub EsResetBWSpeicher_CommaStrategyResetParentDoesNotDominateInfeasibleChildren()
+        Dim pes = CreatePES(parentCount:=1, constraintCount:=1, mode:=EVO_MODE.Multi_Objective, objectiveCount:=2)
+        GetPrivateField(Of Settings)(pes, "mSettings").PES.Strategie = EVO_STRATEGY.Comma_Strategy
+        'feasible parent from the previous generation
+        pes.Best.ID(0, 0) = 5
+        pes.Best.Qb(0, 0, 0) = 1.0
+        pes.Best.Qb(0, 0, 1) = 1.0
+        pes.Best.Rb(0, 0, 0) = 0.1
+
+        pes.EsResetBWSpeicher()
+        'all children are infeasible
+        AddMultiObjectiveChild(pes, 0, CreateIndividual(10, New List(Of Double) From {2, 2}, New List(Of Double) From {-1}))
+        AddMultiObjectiveChild(pes, 1, CreateIndividual(11, New List(Of Double) From {3, 3}, New List(Of Double) From {-2}))
+        pes.EsEltern()
+
+        Assert.AreEqual(10, pes.Best.ID(0, 0), "The child with the smaller violation should become the parent")
+        Assert.AreEqual(2.0, pes.Best.Qb(0, 0, 0), 0.000001)
+        Assert.IsFalse(pes.SekundärQb.Any(Function(ind) ind.PrimObjectives.Any(Function(value) value >= 1.0E+300)),
+                       "The reset parent must not enter the secondary population")
+    End Sub
+
     <TestMethod>
     Public Sub EsBest_MultiObjectiveParetoSelectionPrefersSmallerConstraintViolation()
         Dim pes = CreatePES(parentCount:=1, constraintCount:=2, mode:=EVO_MODE.Multi_Objective, objectiveCount:=2)
