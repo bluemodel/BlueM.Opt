@@ -26,6 +26,10 @@
     </Project>
   </Folder>
   <Folder Name="/BlueM.Opt.Tests/">
+    <Project Path="BlueM.Opt/Tests/BlueM.Opt.Benchmarks/BlueM.Opt.Benchmarks.vbproj">
+      <Platform Project="x64" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
     <Project Path="BlueM.Opt/Tests/BlueM.Opt.Tests/BlueM.Opt.Tests.vbproj">
       <Platform Project="x64" />
       <Build Solution="Release|*" Project="false" />

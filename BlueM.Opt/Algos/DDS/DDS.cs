@@ -378,7 +378,7 @@ namespace modelEAU.DDS
         }
 
         /// <summary>
-        /// Purpose is to generate a neighboring decision variable value for a single
+        /// Purpose is to generate a neighbouring decision variable value for a single
         /// decision variable value being perturbed by the DDS optimization algorithm.
         /// New DV value respects the upper and lower DV bounds.
         /// Coded by Bryan Tolson, Nov 2005, reengineered by Dirk Muschalla, Nov 2008.
@@ -388,7 +388,7 @@ namespace modelEAU.DDS
         //x_cur - current decision variable (DV) value
         //x_min - min DV value
         //x_max - max DV value
-        //r  - the neighborhood perturbation factor
+        //r  - the neighbourhood perturbation factor
         //new_value - new DV variable value (within specified min and max)
         {
             //declarations

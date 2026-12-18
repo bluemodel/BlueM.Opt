@@ -420,7 +420,7 @@ Partial Class EVO_Einstellungen
         Label5.Name = "Label5"
         Label5.Size = New Size(154, 13)
         Label5.TabIndex = 0
-        Label5.Text = "Neighborhood pertubation size:"
+        Label5.Text = "Neighbourhood perturbation size:"
         ' 
         ' Label10
         ' 
