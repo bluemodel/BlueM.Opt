@@ -99,7 +99,7 @@ Public Class TestPES
         Dim pes = CreatePES(parentCount:=3,
                             mode:=EVO_MODE.Multi_Objective,
                             objectiveCount:=2,
-                            reproductionOperator:=PES_REPRODOP.Neighborhood,
+                            reproductionOperator:=PES_REPRODOP.Neighbourhood,
                             recombinationCount:=2)
         'objective 1 varies (range 3), objective 2 is constant for all parents
         Dim objective1 = {0.0, 1.0, 3.0}
@@ -133,7 +133,7 @@ Public Class TestPES
         Dim pes = CreatePES(parentCount:=5,
                             mode:=EVO_MODE.Multi_Objective,
                             objectiveCount:=2,
-                            reproductionOperator:=PES_REPRODOP.Neighborhood,
+                            reproductionOperator:=PES_REPRODOP.Neighbourhood,
                             recombinationCount:=2)
         'parents on a line, distances between them are all different
         Dim positions = {0.0, 1.0, 3.0, 4.5, 10.0}

@@ -172,9 +172,9 @@ Public Class PES
                 If settings.PES.N_RekombXY > settings.PES.N_Eltern Then
                     Throw New Exception("The number of parents selected for X/Y recombination can not exceed the number of parents!")
                 End If
-            Case PES_REPRODOP.Neighborhood
+            Case PES_REPRODOP.Neighbourhood
                 If settings.PES.N_RekombXY >= settings.PES.N_Eltern Then
-                    Throw New Exception("The number of neighbors selected for Neighborhood recombination must be less than the number of parents!")
+                    Throw New Exception("The number of neighbours selected for neighbourhood recombination must be less than the number of parents!")
                 End If
         End Select
         'Populationen

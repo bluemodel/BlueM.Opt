@@ -12,8 +12,8 @@ FIXED:
 * Fixed PES algorithm endless loop in tournament selection when using too few parents #41
 * Fixed PES algorithm potential endless loop during mutation of parameters with relationships #170
 * Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space
-* Fixed PES algorithm neighborhood recombination not using normalized objective differences when calculating distances
-* Fixed PES algorithm neighborhood recombination selecting the parent itself as one of its neighbors while omitting the preceding parent
+* Fixed PES algorithm neighbourhood recombination not using normalized objective differences when calculating distances
+* Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 
 CHANGED:
 * PES algorithm now validates the number of parents used for X/Y and neighbourhood recombination against the number of parents #41
