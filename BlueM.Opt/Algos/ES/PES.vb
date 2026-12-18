@@ -772,6 +772,9 @@ Public Class PES
             For v = 0 To Me.mProblem.NumOptParams - 1
                 i = 0
                 mutationIsValid = False
+                Dim baseValue As Double = GetMutationBaseValue(v, Xe(v, n, PES_iAkt.iAktPop),
+                                                               If(v > 0, Xe(v - 1, n, PES_iAkt.iAktPop), 0.0),
+                                                               If(v > 0, XeTemp(v - 1, n, PES_iAkt.iAktPop), 0.0))
                 Do While Not mutationIsValid AndAlso i < MaxMutationAttempts
                     i += 1
 
@@ -788,7 +791,7 @@ Public Class PES
                     Dim Z As Double
                     Z = Math.Sqrt(-2 * Math.Log(1 - Rnd()) / Me.mProblem.NumOptParams) * Math.Sin(6.2832 * Rnd())
                     'Mutation wird durchgeführt
-                    XeTemp(v, n, PES_iAkt.iAktPop) = Xe(v, n, PES_iAkt.iAktPop) + DeTemp(v, n, PES_iAkt.iAktPop) * Z
+                    XeTemp(v, n, PES_iAkt.iAktPop) = baseValue + DeTemp(v, n, PES_iAkt.iAktPop) * Z
 
                     'Restriktion für die mutierten Werte
                     mutationIsValid = XeTemp(v, n, PES_iAkt.iAktPop) >= 0 AndAlso
@@ -864,6 +867,9 @@ Public Class PES
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     i = 0
                     mutationIsValid = False
+                    Dim baseValue As Double = GetMutationBaseValue(v, AktPara(v).Xn,
+                                                                   If(v > 0, AktPara(v - 1).Xn, 0.0),
+                                                                   If(v > 0, XnTemp(v - 1), 0.0))
                     Do While Not mutationIsValid AndAlso i < MaxMutationAttempts
                         i += 1
 
@@ -885,7 +891,7 @@ Public Class PES
 
                         'Mutation wird durchgeführt
                         '**************************
-                        XnTemp(v) = AktPara(v).Xn + DnTemp(v) * Z
+                        XnTemp(v) = baseValue + DnTemp(v) * Z
                         'Restriktion für die mutierten Werte
                         mutationIsValid = XnTemp(v) >= 0 AndAlso
                                           XnTemp(v) <= 1 AndAlso
@@ -938,6 +944,9 @@ Public Class PES
                 For v = 0 To Me.mProblem.NumOptParams - 1
                     i = 0
                     mutationIsValid = False
+                    Dim baseValue As Double = GetMutationBaseValue(v, AktPara(v).Xn,
+                                                                   If(v > 0, AktPara(v - 1).Xn, 0.0),
+                                                                   If(v > 0, XnTemp(v - 1), 0.0))
                     Do While Not mutationIsValid AndAlso i < MaxMutationAttempts
                         i += 1
 
@@ -962,7 +971,7 @@ Public Class PES
 
                         'Mutation wird durchgeführt
                         '**************************
-                        XnTemp(v) = AktPara(v).Xn + DnTemp(v) * Z
+                        XnTemp(v) = baseValue + DnTemp(v) * Z
                         'Restriktion für die mutierten Werte
                         mutationIsValid = XnTemp(v) >= 0 AndAlso
                                           XnTemp(v) <= 1 AndAlso
@@ -1017,6 +1026,39 @@ Public Class PES
         gauss = V2 * fac
         gauss = gauss * sd + mean
         Return gauss
+    End Function
+
+    ''' <summary>
+    ''' Returns the value from which a parameter is mutated.
+    ''' A parameter with a relationship is mutated after its reference parameter. If its value would violate
+    ''' the relationship to the already mutated reference parameter, it first follows the shift of the
+    ''' reference parameter (in real units), so that the distance to the reference parameter is kept.
+    ''' Without this, almost all mutation attempts fail when the reference parameter moves further than
+    ''' the step size of the parameter covers
+    ''' </summary>
+    ''' <param name="ipara">index of the parameter</param>
+    ''' <param name="parentValue">scaled value of the parameter before the mutation</param>
+    ''' <param name="oldReferenceValue">scaled value of the reference parameter before the mutation</param>
+    ''' <param name="newReferenceValue">scaled value of the reference parameter after the mutation</param>
+    Private Function GetMutationBaseValue(ByVal ipara As Integer, ByVal parentValue As Double,
+                                          ByVal oldReferenceValue As Double, ByVal newReferenceValue As Double) As Double
+
+        If ipara = 0 OrElse AktPara(ipara).Beziehung = Relationship.none Then Return parentValue
+
+        Dim range As Double = AktPara(ipara).Max - AktPara(ipara).Min
+        Dim referenceRange As Double = AktPara(ipara - 1).Max - AktPara(ipara - 1).Min
+
+        'relationship to the mutated reference parameter still satisfied: no shift
+        Dim value As Double = AktPara(ipara).Min + range * parentValue
+        Dim reference As Double = AktPara(ipara - 1).Min + referenceRange * newReferenceValue
+        If Problem.isRelationshipSatisfied(value, AktPara(ipara).Beziehung, reference) Then Return parentValue
+
+        If range <= 0 Then Return parentValue
+
+        'follow the shift of the reference parameter (converted to the value range of this parameter)
+        Dim shift As Double = (newReferenceValue - oldReferenceValue) * referenceRange / range
+        Return Math.Min(Math.Max(parentValue + shift, 0.0), 1.0)
+
     End Function
 
     ''' <summary>

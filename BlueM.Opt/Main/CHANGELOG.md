@@ -12,6 +12,7 @@ FIXED:
 * Fixed PES algorithm endless loop in tournament selection when using too few parents #41
 * Fixed PES algorithm potential endless loop during mutation of parameters with relationships (a warning is now logged when no valid parameter set can be generated) #170
 * Fixed PES algorithm discrete recombination producing parameter sets that violate parameter relationships (parameters with a relationship are now inherited from the same parent as their reference parameter) #170
+* Fixed PES algorithm mutation of parameters with relationships frequently failing (leaving the offspring unchanged) when the reference parameter moves: if the relationship would otherwise be violated, such a parameter now first follows the shift of its reference parameter #170
 * Fixed PES algorithm random start values violating parameter relationships #170
 * Fixed test problem DependentParameters having start values that violate its parameter relationship #170
 * Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space

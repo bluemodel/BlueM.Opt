@@ -665,6 +665,28 @@ Public Class TestPES
         End Try
     End Sub
 
+    ''' <summary>
+    ''' Starting value for the mutation of a parameter with a relationship (x1 <= x0)
+    ''' </summary>
+    <TestMethod>
+    Public Sub GetMutationBaseValue_FollowsReferenceParameterOnlyIfRelationshipIsViolated()
+        Dim pes = CreatePES(parameterCount:=2, relationship:=Constants.Relationship.smaller_equal)
+        Dim method = GetType(PES).GetMethod("GetMutationBaseValue", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(method)
+        Dim baseValue = Function(ipara As Integer, parent As Double, oldReference As Double, newReference As Double) As Double
+                            Return CDbl(method.Invoke(pes, New Object() {ipara, parent, oldReference, newReference}))
+                        End Function
+
+        'parameter without relationship (index 0): always the parent value
+        Assert.AreEqual(0.4, baseValue(0, 0.4, 0.6, 0.3), 0.000001)
+        'relationship still satisfied (0.4 <= 0.5): parent value
+        Assert.AreEqual(0.4, baseValue(1, 0.4, 0.6, 0.5), 0.000001)
+        'relationship violated (0.4 > 0.3): the parameter follows the shift of the reference parameter (-0.3)
+        Assert.AreEqual(0.1, baseValue(1, 0.4, 0.6, 0.3), 0.000001)
+        'the result is limited to [0, 1]
+        Assert.AreEqual(0.0, baseValue(1, 0.4, 0.6, 0.1), 0.000001)
+    End Sub
+
     <TestMethod>
     Public Sub EsReproduktion_XYVariantsHandleOnlyOneParentLeft()
         Dim operators = {
