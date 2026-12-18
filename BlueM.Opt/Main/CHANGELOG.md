@@ -23,6 +23,7 @@ FIXED:
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 
 CHANGED:
+* PES algorithm diversity tournament selection is now only available for multi-objective problems; in single-objective mode it had no effect, since fronts and diversity values only exist in multi-objective mode
 * PES algorithm now limits step sizes to a maximum of 1 (the whole scaled value range of a parameter); larger step sizes made the search random and caused most mutations to fall outside the value range
 * PES algorithm Rechenberg mutation and the mutation on population level now also keep the minimum step size (previously only Schwefel mutation did), so that step sizes can no longer shrink towards 0
 * PES algorithm now also uses a default minimum step size of 0.001 in multi-objective mode (previously 0, i.e. no minimum step size with Schwefel mutation)

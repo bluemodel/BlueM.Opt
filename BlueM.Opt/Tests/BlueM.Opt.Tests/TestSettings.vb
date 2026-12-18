@@ -22,6 +22,29 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
 Public Class TestSettings
 
     ''' <summary>
+    ''' The diversity tournament is only available (and only switched on automatically) in multi-objective mode
+    ''' </summary>
+    <TestMethod>
+    Public Sub DiversityTournament_OnlyAvailableInMultiObjectiveMode()
+        For Each mode In {EVO_MODE.Single_Objective, EVO_MODE.Multi_Objective}
+            Dim settings As New Settings_PES()
+            settings.setStandard(mode)
+            Dim isMultiObjective = (mode = EVO_MODE.Multi_Objective)
+
+            For Each reproductionOperator In {PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.XY_Average_Discrete}
+                settings.Reproduktionsop = reproductionOperator
+                Assert.AreEqual(isMultiObjective, settings.DiversityTournamentEnabled, $"{mode}, {reproductionOperator}")
+                Assert.AreEqual(isMultiObjective, settings.Is_DiversityTournament, $"{mode}, {reproductionOperator}")
+            Next
+
+            'operators without parent selection: never available
+            settings.Reproduktionsop = PES_REPRODOP.XX_Average_Discrete
+            Assert.IsFalse(settings.DiversityTournamentEnabled, mode.ToString())
+            Assert.IsFalse(settings.Is_DiversityTournament, mode.ToString())
+        Next
+    End Sub
+
+    ''' <summary>
     ''' The only option for the population quality is "Average" (in both modes)
     ''' </summary>
     <TestMethod>

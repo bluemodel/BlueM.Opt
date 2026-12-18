@@ -656,6 +656,31 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' In single-objective mode, the diversity tournament is ignored (e.g. when switched on in an old settings file):
+    ''' the parent is drawn at random, with the same random numbers as without tournament
+    ''' </summary>
+    <TestMethod>
+    Public Sub SelectParentPosition_IgnoresDiversityTournamentInSingleObjectiveMode()
+        Dim pes = CreatePES(parentCount:=4, reproductionOperator:=PES_REPRODOP.XY_Discrete, recombinationCount:=2)
+        Dim settings = GetPrivateField(Of Settings)(pes, "mSettings")
+        Dim method = GetType(PES).GetMethod("SelectParentPosition", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
+        Assert.IsNotNull(method)
+        Dim candidates As IList(Of Integer) = New List(Of Integer) From {0, 1, 2, 3}
+
+        For seed As Integer = 1 To 10
+            Dim results As New List(Of Double)
+            For Each tournament In {False, True}
+                settings.PES.Is_DiversityTournament = tournament
+                Microsoft.VisualBasic.VBMath.Rnd(-seed)
+                Dim position = CInt(method.Invoke(pes, New Object() {candidates}))
+                'the next random number shows whether the same number of random numbers was used
+                results.Add(position + Microsoft.VisualBasic.VBMath.Rnd())
+            Next
+            Assert.AreEqual(results(0), results(1), 0.0, $"seed {seed}")
+        Next
+    End Sub
+
+    ''' <summary>
     ''' X/Y parent selection must select N_RekombXY different parents
     ''' </summary>
     <TestMethod>

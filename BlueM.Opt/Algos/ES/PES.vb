@@ -697,7 +697,7 @@ Public Class PES
 
     ''' <summary>
     ''' Selects a parent from a list of candidates.
-    ''' If the diversity tournament is activated, two different candidates are drawn at random:
+    ''' If the diversity tournament is activated (multi-objective only), two different candidates are drawn at random:
     ''' the one on the better (lower) front wins; if both are on the same front, the one with
     ''' the larger diversity (crowding distance) wins; remaining ties are decided at random.
     ''' Otherwise, a candidate is drawn at random.
@@ -713,7 +713,8 @@ Public Class PES
         'Only one candidate left: neither a tournament nor a random selection is possible #41
         If count = 1 Then Return 0
 
-        If Not mSettings.PES.Is_DiversityTournament Then
+        'The diversity tournament needs fronts and diversity values, which only exist in multi-objective mode
+        If Not mSettings.PES.Is_DiversityTournament OrElse mSettings.PES.OptModus <> EVO_MODE.Multi_Objective Then
             Return CInt(Int(count * Rnd()))
         End If
 

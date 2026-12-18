@@ -113,13 +113,8 @@ Public Class Settings_PES
         End Get
         Set(ByVal value As PES_REPRODOP)
             _Reproduktionsoperator = value
-            'Diversity Tournament aktualisieren
-            Select Case Me.Reproduktionsop
-                Case PES_REPRODOP.XY_Discrete, PES_REPRODOP.XY_Average, PES_REPRODOP.Neighbourhood, PES_REPRODOP.XY_Average_Discrete
-                    Me.Is_DiversityTournament = True
-                Case Else
-                    Me.Is_DiversityTournament = False
-            End Select
+            'Diversity Tournament aktualisieren (nur bei Multi-Objective sinnvoll, siehe DiversityTournamentEnabled)
+            Me.Is_DiversityTournament = Me.DiversityTournamentEnabled
         End Set
     End Property
 
@@ -149,6 +144,7 @@ Public Class Settings_PES
 
     ''' <summary>
     ''' Vor der eigentlichen Auswahl eines Elter wird zunächst nach der besseren Diversität geschaut
+    ''' (nur bei Multi-Objective, bei Single-Objective gibt es keine Fronten und Diversitätswerte und die Option wird ignoriert)
     ''' </summary>
     Public Property Is_DiversityTournament() As Boolean
         Get
@@ -157,6 +153,17 @@ Public Class Settings_PES
         Set(ByVal value As Boolean)
             _Is_DiversityTournament = value
         End Set
+    End Property
+
+    ''' <summary>
+    ''' The diversity tournament compares the front and the diversity (crowding distance) of the parents,
+    ''' which only exist in multi-objective mode. It is therefore only available for multi-objective
+    ''' problems and for the recombination operators that select parents (X/Y and neighbourhood).
+    ''' </summary>
+    Public ReadOnly Property DiversityTournamentEnabled() As Boolean
+        Get
+            Return Me.RecombXYEnabled AndAlso Me.OptModus = EVO_MODE.Multi_Objective
+        End Get
     End Property
 
     'Unterklassen
@@ -284,7 +291,7 @@ Public Class Settings_PES
         ''' <summary>
         ''' Mit Populationen?
         ''' </summary>
-        <XmlAttribute()> _
+        <XmlAttribute()>
         Public Property Is_POPUL() As Boolean
             Get
                 Return _Is_POPUL
