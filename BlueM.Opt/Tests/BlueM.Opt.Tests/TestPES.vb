@@ -198,6 +198,19 @@ Public Class TestPES
     End Sub
 
     ''' <summary>
+    ''' #139: populations are not possible for multi-objective problems
+    ''' </summary>
+    <TestMethod>
+    Public Sub PesInitialise_ThrowsForPopulationsInMultiObjectiveMode()
+        Try
+            CreatePES(parentCount:=2, mode:=EVO_MODE.Multi_Objective, objectiveCount:=2, populationCount:=2)
+            Assert.Fail("Expected an exception")
+        Catch ex As Exception When Not TypeOf ex Is AssertFailedException
+            StringAssert.Contains(ex.Message, "multi-objective")
+        End Try
+    End Sub
+
+    ''' <summary>
     ''' Single-objective population selection must prefer a feasible population
     ''' over an infeasible population with a better average objective value
     ''' </summary>
@@ -285,25 +298,6 @@ Public Class TestPES
         Assert.IsNotNull(field, $"Field {name} not found")
         Return DirectCast(field.GetValue(pes), T)
     End Function
-
-    <TestMethod>
-    Public Sub NDSCrowdingDistanceCount_IncludesLastParentInMeanAndSpread()
-        Dim pes = CreatePES(parentCount:=3,
-                            mode:=EVO_MODE.Multi_Objective,
-                            objectiveCount:=1)
-        Dim objectiveValues = {0.0, 1.0, 3.0}
-        For i As Integer = 0 To objectiveValues.Length - 1
-            pes.Best.Qb(i, 0, 0) = objectiveValues(i)
-        Next
-
-        Dim countMethod = GetType(PES).GetMethod("NDS_Crowding_Distance_Count", Reflection.BindingFlags.Instance Or Reflection.BindingFlags.NonPublic)
-        Assert.IsNotNull(countMethod)
-        Dim arguments As Object() = {0.0}
-        Dim distanceSpread = CDbl(countMethod.Invoke(pes, arguments))
-
-        Assert.AreEqual(Math.Sqrt(2.0 / 9.0), distanceSpread, 0.000001)
-        Assert.AreEqual(3.0, CDbl(arguments(0)), 0.000001)
-    End Sub
 
     <TestMethod>
     Public Sub ParetoCrowdingDistance_SkipsConstantObjectiveDimensions()

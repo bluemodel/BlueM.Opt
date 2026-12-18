@@ -191,6 +191,10 @@ Public Class PES
         If settings.PES.Pop.N_Popul < settings.PES.Pop.N_PopEltern Then
             Throw New Exception("The number of population parents can not be larger than the number of populations!")
         End If
+        If settings.PES.OptModus = EVO_MODE.Multi_Objective And settings.PES.Pop.Is_POPUL Then
+            '#139
+            Throw New Exception("Populations can not be used for multi-objective optimization problems!")
+        End If
 
         'Übergabe der Optionen
         'xxxxxxxxxxxxxxxxxxxxx
@@ -264,32 +268,15 @@ Public Class PES
             Next m
         Next
 
-        'Falls NDSorting Crowding Distance wird initialisiert
-        If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
-            For n = 0 To mSettings.PES.Pop.N_Popul - 1
-                For m = 0 To Me.mProblem.NumPrimObjective - 1
-                    Select Case mSettings.PES.Pop.PopPenalty
-
-                        Case EVO_POP_PENALTY.Crowding
-                            'Qualität der Populationseltern wird auf sehr großen Wert gesetzt
-                            Qbpop(n, m) = 1.0E+300
-
-                        Case EVO_POP_PENALTY.Span
-                            'Qualität der Populationseltern wird auf 0 gesetzt
-                            Qbpop(n, m) = 0
-                    End Select
-                Next m
-            Next n
-        Else
-            For n = 0 To mSettings.PES.Pop.N_Popul - 1
-                For m = 0 To Me.mProblem.NumPrimObjective - 1
-                    'Qualität der Populationseltern wird auf sehr großen Wert gesetzt
-                    Qbpop(n, m) = 1.0E+300
-                Next m
-                'Constraint-Verletzung der Populationseltern wird auf sehr kleinen Wert gesetzt (leerer Speicherplatz)
-                Rbpop(n) = -1.0E+300
-            Next n
-        End If
+        'Populationsbestwertspeicher initialisieren
+        For n = 0 To mSettings.PES.Pop.N_Popul - 1
+            For m = 0 To Me.mProblem.NumPrimObjective - 1
+                'Qualität der Populationseltern wird auf sehr großen Wert gesetzt
+                Qbpop(n, m) = 1.0E+300
+            Next m
+            'Constraint-Verletzung der Populationseltern wird auf sehr kleinen Wert gesetzt (leerer Speicherplatz)
+            Rbpop(n) = -1.0E+300
+        Next n
 
         'Zufallsgenerator initialisieren
         Randomize()
@@ -1034,109 +1021,42 @@ Public Class PES
     ''' </summary>
     Public Sub EsPopBest()
 
-        Dim m, i, j, n As Integer
-        Dim h1, h2 As Double
-        Dim violation As Double
+        'Populations are only possible for single-objective problems (#139).
+        'In multi-objective mode, this is called with a single population whose quality is not used.
 
-        'Der schlechtetste der besten Qualitätswerte wird bestimmt ; Position -> i
-        '(höchster Wert der Penaltyfunktion, niedrigster Wert der Crowding Distance)
+        Dim m, i, n As Integer
+        Dim quality, violation As Double
+
+        'Die schlechteste Population im Bestwertspeicher wird bestimmt ; Position -> i
+        '(Constraint-Verletzung hat Vorrang vor dem Zielfunktionswert)
         i = 0
-        h1 = Qbpop(0, 0)
         For m = 1 To mSettings.PES.Pop.N_Popul - 1
-            If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
-                'Constraint-Verletzung hat Vorrang vor dem Zielfunktionswert
-                If ComparePopulationQuality(Rbpop(m), Qbpop(m, 0), Rbpop(i), Qbpop(i, 0)) > 0 Then
-                    i = m
-                End If
-            Else
-                Select Case mSettings.PES.Pop.PopPenalty
-
-                    Case EVO_POP_PENALTY.Crowding
-                        If Qbpop(m, 0) > h1 Then
-                            h1 = Qbpop(m, 0)
-                            i = m
-                        End If
-
-                    Case EVO_POP_PENALTY.Span
-                        If Qbpop(m, 0) < h1 Then
-                            h2 = Qbpop(m, 1)
-                            i = m
-                        End If
-                End Select
+            If ComparePopulationQuality(Rbpop(m), Qbpop(m, 0), Rbpop(i), Qbpop(i, 0)) > 0 Then
+                i = m
             End If
         Next m
 
-        'Der schlechteste der besten Qualitätswerte wird bestimmt ; Position -> j
-        '(höchster Wert der Kostenfunktion, niedrigster Wert der Spannweite)
-        If mSettings.PES.OptModus = EVO_MODE.Multi_Objective Then
-            '#139: no populations in multi-objective mode allowed
-            j = 0
-            h2 = Qbpop(0, 1)
-            For m = 1 To mSettings.PES.Pop.N_Popul - 1
-                If Qbpop(m, 1) < h2 Then
-                    h2 = Qbpop(m, 1)
-                    j = m
-                End If
-            Next m
-        End If
+        'Qualität der aktuellen Population wird bestimmt (Mittelwert der Eltern)
+        quality = 0
+        violation = 0
+        For m = 0 To mSettings.PES.N_Eltern - 1
+            quality += Best.Qb(m, PES_iAkt.iAktPop, 0) / mSettings.PES.N_Eltern
+            violation += GetBestConstraintViolation(m)
+        Next m
 
-        'Qualität der aktuellen Population wird bestimmt
-        h1 = 0
-        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
-            violation = 0
-            For m = 0 To mSettings.PES.N_Eltern - 1
-                h1 = h1 + Best.Qb(m, PES_iAkt.iAktPop, 0) / mSettings.PES.N_Eltern
-                violation += GetBestConstraintViolation(m)
-            Next m
-        Else
-            h2 = 0
-            h1 = NDS_Crowding_Distance_Count(h2)
-        End If
-
-        'Falls die Qualität des aktuellen Population besser ist (Penaltyfunktion geringer)
+        'Falls die Qualität der aktuellen Population besser ist
         'als die schlechteste im Bestwertspeicher, wird diese ersetzt
-        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
-            If ComparePopulationQuality(violation, h1, Rbpop(i), Qbpop(i, 0)) < 0 Then
-                Qbpop(i, 0) = h1
-                Rbpop(i) = violation
-                For m = 0 To Me.mProblem.NumOptParams - 1
-                    For n = 0 To mSettings.PES.N_Eltern - 1
-                        'Die Schrittweite wird ebenfalls übernommen
-                        Dbpop(m, n, i) = Best.Db(m, n, PES_iAkt.iAktPop)
-                        'Die eigentlichen Parameterwerte werden übernommen
-                        Xbpop(m, n, i) = Best.Xb(m, n, PES_iAkt.iAktPop)
-                    Next n
-                Next m
-            End If
-        Else
-            Select Case mSettings.PES.Pop.PopPenalty
-
-                Case EVO_POP_PENALTY.Crowding
-                    If h1 < Qbpop(i, 0) Then
-                        Qbpop(i, 0) = h1
-                        For m = 0 To Me.mProblem.NumOptParams - 1
-                            For n = 0 To mSettings.PES.N_Eltern - 1
-                                'Die Schrittweite wird ebenfalls übernommen
-                                Dbpop(m, n, i) = Best.Db(m, n, PES_iAkt.iAktPop)
-                                'Die eigentlichen Parameterwerte werden übernommen
-                                Xbpop(m, n, i) = Best.Xb(m, n, PES_iAkt.iAktPop)
-                            Next n
-                        Next m
-                    End If
-
-                Case EVO_POP_PENALTY.Span
-                    If h2 > Qbpop(j, 1) Then
-                        Qbpop(j, 1) = h2
-                        For m = 0 To Me.mProblem.NumOptParams - 1
-                            For n = 0 To mSettings.PES.N_Eltern - 1
-                                'Die Schrittweite wird ebenfalls übernommen
-                                Dbpop(m, n, j) = Best.Db(m, n, PES_iAkt.iAktPop)
-                                'Die eigentlichen Parameterwerte werden übernommen
-                                Xbpop(m, n, j) = Best.Xb(m, n, PES_iAkt.iAktPop)
-                            Next n
-                        Next m
-                    End If
-            End Select
+        If ComparePopulationQuality(violation, quality, Rbpop(i), Qbpop(i, 0)) < 0 Then
+            Qbpop(i, 0) = quality
+            Rbpop(i) = violation
+            For m = 0 To Me.mProblem.NumOptParams - 1
+                For n = 0 To mSettings.PES.N_Eltern - 1
+                    'Die Schrittweite wird ebenfalls übernommen
+                    Dbpop(m, n, i) = Best.Db(m, n, PES_iAkt.iAktPop)
+                    'Die eigentlichen Parameterwerte werden übernommen
+                    Xbpop(m, n, i) = Best.Xb(m, n, PES_iAkt.iAktPop)
+                Next n
+            Next m
         End If
 
     End Sub
@@ -1315,75 +1235,29 @@ Public Class PES
         Dim n, m, v As Integer
         Dim swap(1) As Double
         Dim Realisierungsspeicher(,) As Double
-        Dim Z As Integer
-
-        Select Case mSettings.PES.Pop.PopPenalty
-            Case EVO_POP_PENALTY.Crowding
-                Z = 0
-            Case EVO_POP_PENALTY.Span
-                Z = 1
-        End Select
 
         ReDim Realisierungsspeicher(mSettings.PES.Pop.N_Popul - 1, 1)
 
         'Die NPopEltern besten Individium-Sätze werden ermittelt
         For m = 0 To mSettings.PES.Pop.N_Popul - 1
-            Realisierungsspeicher(m, 0) = Qbpop(m, Z)
+            Realisierungsspeicher(m, 0) = Qbpop(m, 0)
             Realisierungsspeicher(m, 1) = m
         Next m
 
-        If mSettings.PES.OptModus = EVO_MODE.Single_Objective Then
-            'Standard ES nach Rechenberg
-            '---------------------------
-            'Sortierung nach Constraint-Verletzung, dann nach Zielfunktionswert
-            For m = 0 To mSettings.PES.Pop.N_Popul - 1
-                For n = m To mSettings.PES.Pop.N_Popul - 1
-                    If ComparePopulationQuality(Rbpop(CInt(Realisierungsspeicher(m, 1))), Realisierungsspeicher(m, 0),
-                                                Rbpop(CInt(Realisierungsspeicher(n, 1))), Realisierungsspeicher(n, 0)) > 0 Then
-                        swap(0) = Realisierungsspeicher(m, 0)
-                        swap(1) = Realisierungsspeicher(m, 1)
-                        Realisierungsspeicher(m, 0) = Realisierungsspeicher(n, 0)
-                        Realisierungsspeicher(m, 1) = Realisierungsspeicher(n, 1)
-                        Realisierungsspeicher(n, 0) = swap(0)
-                        Realisierungsspeicher(n, 1) = swap(1)
-                    End If
-                Next
+        'Sortierung nach Constraint-Verletzung, dann nach Zielfunktionswert
+        For m = 0 To mSettings.PES.Pop.N_Popul - 1
+            For n = m To mSettings.PES.Pop.N_Popul - 1
+                If ComparePopulationQuality(Rbpop(CInt(Realisierungsspeicher(m, 1))), Realisierungsspeicher(m, 0),
+                                            Rbpop(CInt(Realisierungsspeicher(n, 1))), Realisierungsspeicher(n, 0)) > 0 Then
+                    swap(0) = Realisierungsspeicher(m, 0)
+                    swap(1) = Realisierungsspeicher(m, 1)
+                    Realisierungsspeicher(m, 0) = Realisierungsspeicher(n, 0)
+                    Realisierungsspeicher(m, 1) = Realisierungsspeicher(n, 1)
+                    Realisierungsspeicher(n, 0) = swap(0)
+                    Realisierungsspeicher(n, 1) = swap(1)
+                End If
             Next
-
-        Else
-            'Multi-Objective mit Paretofront
-            '-------------------------------
-            Select Case mSettings.PES.Pop.PopPenalty
-
-                Case EVO_POP_PENALTY.Crowding
-                    For m = 0 To mSettings.PES.Pop.N_Popul - 1
-                        For n = m To mSettings.PES.Pop.N_Popul - 1
-                            If Realisierungsspeicher(m, 0) > Realisierungsspeicher(n, 0) Then
-                                swap(0) = Realisierungsspeicher(m, 0)
-                                swap(1) = Realisierungsspeicher(m, 1)
-                                Realisierungsspeicher(m, 0) = Realisierungsspeicher(n, 0)
-                                Realisierungsspeicher(m, 1) = Realisierungsspeicher(n, 1)
-                                Realisierungsspeicher(n, 0) = swap(0)
-                                Realisierungsspeicher(n, 1) = swap(1)
-                            End If
-                        Next
-                    Next
-
-                Case EVO_POP_PENALTY.Span
-                    For m = 0 To mSettings.PES.Pop.N_Popul - 1
-                        For n = m To mSettings.PES.Pop.N_Popul - 1
-                            If Realisierungsspeicher(m, 0) < Realisierungsspeicher(n, 0) Then
-                                swap(0) = Realisierungsspeicher(m, 0)
-                                swap(1) = Realisierungsspeicher(m, 1)
-                                Realisierungsspeicher(m, 0) = Realisierungsspeicher(n, 0)
-                                Realisierungsspeicher(m, 1) = Realisierungsspeicher(n, 1)
-                                Realisierungsspeicher(n, 0) = swap(0)
-                                Realisierungsspeicher(n, 1) = swap(1)
-                            End If
-                        Next
-                    Next
-            End Select
-        End If
+        Next
 
         'Die Eltern werden gleich der besten Kinder gesetzt (Schrittweite und Parameterwert)
         For m = 0 To mSettings.PES.Pop.N_PopEltern - 1
@@ -1540,72 +1414,6 @@ Public Class PES
         Individ(i_indi).Distance = 0
 
     End Sub
-
-    ''' <summary>
-    ''' NDS_Crowding_Distance_Count
-    ''' </summary>
-    Private Function NDS_Crowding_Distance_Count(ByRef Spannweite As Double) As Double
-
-        Dim i As Integer
-        Dim j As Integer
-        Dim k As Integer
-        Dim TempDistance() As Double
-        Dim PenaltyDistance(,) As Double
-
-        Dim d() As Double
-        Dim d_mean As Double
-
-        ReDim TempDistance(Me.mProblem.NumPrimObjective - 1)
-        ReDim PenaltyDistance(mSettings.PES.N_Eltern - 1, mSettings.PES.N_Eltern - 1)
-        ReDim d(mSettings.PES.N_Eltern - 1)
-
-        'Bestimmen der normierten Raumabstände zwischen allen Elternindividuen
-        For i = 0 To mSettings.PES.N_Eltern - 1
-            PenaltyDistance(i, i) = 0
-            For j = i + 1 To mSettings.PES.N_Eltern - 1
-                PenaltyDistance(i, j) = 0
-                For k = 0 To Me.mProblem.NumPrimObjective - 1
-                    TempDistance(k) = Best.Qb(i, PES_iAkt.iAktPop, k) - Best.Qb(j, PES_iAkt.iAktPop, k)
-                    TempDistance(k) = TempDistance(k) * TempDistance(k)
-                    PenaltyDistance(i, j) += TempDistance(k)
-                Next k
-                PenaltyDistance(i, j) = Math.Sqrt(PenaltyDistance(i, j))
-                PenaltyDistance(j, i) = PenaltyDistance(i, j)
-            Next j
-        Next i
-
-        d_mean = 0
-
-        For i = 0 To mSettings.PES.N_Eltern - 1
-            d(i) = 1.0E+300
-            For j = 0 To i - 1
-                If PenaltyDistance(i, j) < d(i) Then d(i) = PenaltyDistance(i, j)
-            Next j
-            For j = i + 1 To mSettings.PES.N_Eltern - 1
-                If PenaltyDistance(i, j) < d(i) Then d(i) = PenaltyDistance(i, j)
-            Next j
-            d_mean += d(i)
-        Next i
-
-        d_mean = d_mean / mSettings.PES.N_Eltern
-        NDS_Crowding_Distance_Count = 0
-
-        For i = 0 To mSettings.PES.N_Eltern - 1
-            NDS_Crowding_Distance_Count += (d_mean - d(i)) * (d_mean - d(i))
-        Next i
-
-        NDS_Crowding_Distance_Count = NDS_Crowding_Distance_Count / mSettings.PES.N_Eltern
-        NDS_Crowding_Distance_Count = Math.Sqrt(NDS_Crowding_Distance_Count)
-
-        Spannweite = 0
-        For i = 0 To mSettings.PES.N_Eltern - 1
-            'TODO: sollte hier nicht j = i + 1 stehen?
-            For j = i To mSettings.PES.N_Eltern - 1
-                If PenaltyDistance(i, j) > Spannweite Then Spannweite = PenaltyDistance(i, j)
-            Next j
-        Next i
-
-    End Function
 
     ''' <summary>
     ''' Neighbourhood_AbstandsArray - Bestimme Array der Raumabstände für Neighbourhood-Rekombination

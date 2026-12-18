@@ -22,14 +22,40 @@ Imports Microsoft.VisualStudio.TestTools.UnitTesting
 Public Class TestSettings
 
     ''' <summary>
-    ''' The option "Worst" for the population quality is no longer offered in single-objective mode
+    ''' The only option for the population quality is "Average" (in both modes)
     ''' </summary>
     <TestMethod>
-    Public Sub PopPenaltyOptions_SingleObjectiveOffersOnlyAverage()
-        Dim settings As New Settings_PES()
-        settings.setStandard(EVO_MODE.Single_Objective)
+    Public Sub PopPenaltyOptions_OffersOnlyAverage()
+        For Each mode In {EVO_MODE.Single_Objective, EVO_MODE.Multi_Objective}
+            Dim settings As New Settings_PES()
+            settings.setStandard(mode)
 
-        CollectionAssert.AreEqual({EVO_POP_PENALTY.Average}, settings.PopPenaltyOptions)
+            CollectionAssert.AreEqual({EVO_POP_PENALTY.Average}, settings.PopPenaltyOptions, mode.ToString())
+            Assert.AreEqual(EVO_POP_PENALTY.Average, settings.Pop.PopPenalty, mode.ToString())
+        Next
+    End Sub
+
+    ''' <summary>
+    ''' The former multi-objective options "Crowding" and "Span" are silently replaced by "Average" (#183)
+    ''' </summary>
+    <TestMethod>
+    Public Sub PopPenalty_CrowdingAndSpanAreReplacedByAverageWithoutWarning()
+        Dim messages As New List(Of String)
+        Dim handler As Log.LogMessageAddedEventHandler = Sub(msg) messages.Add(msg)
+        AddHandler Log.LogMessageAdded, handler
+        Try
+            For Each penalty In {EVO_POP_PENALTY.Crowding, EVO_POP_PENALTY.Span}
+                Dim settings As New Settings_PES()
+                settings.setStandard(EVO_MODE.Multi_Objective)
+
+                settings.Pop.PopPenalty = penalty
+
+                Assert.AreEqual(EVO_POP_PENALTY.Average, settings.Pop.PopPenalty, penalty.ToString())
+            Next
+            Assert.AreEqual(0, messages.Count)
+        Finally
+            RemoveHandler Log.LogMessageAdded, handler
+        End Try
     End Sub
 
     ''' <summary>

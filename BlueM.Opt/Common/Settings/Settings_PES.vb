@@ -39,13 +39,8 @@ Public Class Settings_PES
         End Get
         Set(ByVal value As EVO_MODE)
             _OptModus = value
-            'Neuen Standardwert für PopPenalty setzen
-            Select Case _OptModus
-                Case EVO_MODE.Single_Objective
-                    Me.Pop.PopPenalty = EVO_POP_PENALTY.Average
-                Case EVO_MODE.Multi_Objective
-                    Me.Pop.PopPenalty = EVO_POP_PENALTY.Crowding
-            End Select
+            'Standardwert für PopPenalty setzen
+            Me.Pop.PopPenalty = EVO_POP_PENALTY.Average
         End Set
     End Property
 
@@ -370,20 +365,25 @@ Public Class Settings_PES
         End Property
 
         ''' <summary>
-        ''' Art der Beurteilung der Populationsgüte
-        ''' (Single-Objective: Average, Multi-Objective: Crowding oder Span)
+        ''' Art der Beurteilung der Populationsgüte (nur Average, Populationen sind nur bei Single-Objective möglich)
         ''' </summary>
         Public Property PopPenalty() As EVO_POP_PENALTY
             Get
                 Return _PopPenalty
             End Get
             Set(ByVal value As EVO_POP_PENALTY)
-                If value = EVO_POP_PENALTY.Worst Then
-                    'The option "Worst" was never implemented (it behaved like "Average") and is no longer supported.
-                    'It can still occur in old settings files and is replaced by "Average"
-                    Log.AddMessage(Log.levels.warning, "The option 'Worst' for the determination of the population quality is no longer supported and has been replaced by 'Average'!")
-                    value = EVO_POP_PENALTY.Average
-                End If
+                Select Case value
+                    Case EVO_POP_PENALTY.Worst
+                        'The option "Worst" was never implemented (it behaved like "Average") and is no longer supported.
+                        'It can still occur in old settings files and is replaced by "Average"
+                        Log.AddMessage(Log.levels.warning, "The option 'Worst' for the determination of the population quality is no longer supported and has been replaced by 'Average'!")
+                        value = EVO_POP_PENALTY.Average
+                    Case EVO_POP_PENALTY.Crowding, EVO_POP_PENALTY.Span
+                        'The multi-objective options were never used, because populations are not possible
+                        'for multi-objective problems (#139, #183). They were the default in multi-objective mode
+                        'and therefore occur in old settings files, they are silently replaced by "Average"
+                        value = EVO_POP_PENALTY.Average
+                End Select
                 _PopPenalty = value
             End Set
         End Property
@@ -488,15 +488,8 @@ Public Class Settings_PES
 
     Public ReadOnly Property PopPenaltyOptions() As EVO_POP_PENALTY()
         Get
-            Dim Items() As EVO_POP_PENALTY = Array.Empty(Of EVO_POP_PENALTY)()
-            Select Case Me._OptModus
-                Case EVO_MODE.Single_Objective
-                    Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average}
-                Case EVO_MODE.Multi_Objective
-                    'TODO: Popgüte bei MultiObjective überflüssig? (#183)
-                    Items = New EVO_POP_PENALTY() {EVO_POP_PENALTY.Crowding, EVO_POP_PENALTY.Span}
-            End Select
-            Return Items
+            'Populations are only possible for single-objective problems (#139), the only option is "Average"
+            Return New EVO_POP_PENALTY() {EVO_POP_PENALTY.Average}
         End Get
     End Property
 

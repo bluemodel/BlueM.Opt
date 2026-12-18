@@ -19,6 +19,7 @@ FIXED:
 * Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
 
 CHANGED:
+* PES algorithm now raises an error if populations are activated for a multi-objective problem (e.g. in a loaded settings file) #139
 * The start values of optimization parameters are now checked against their relationships, an error is raised if a start value violates the relationship to the preceding parameter #170
 * PES algorithm now validates the number of parents used for X/Y and neighbourhood recombination against the number of parents #41
 * Upgraded from .NET Framework 4.8 to .NET 10
@@ -26,6 +27,7 @@ CHANGED:
 
 REMOVED:
 * Removed the PES option "Worst" for the determination of the population quality in single-objective mode, which had never been implemented and behaved like "Average". Settings files using this option are loaded with "Average" and a warning
+* Removed the PES options "Crowding" and "Span" for the determination of the population quality in multi-objective mode and the corresponding code, which was never used because populations are not possible for multi-objective problems #183
  
 Version 2.7.0
 -------------

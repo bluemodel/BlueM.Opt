@@ -119,8 +119,8 @@ Public Module Constants
     Public Enum EVO_POP_PENALTY As Integer
         Average = 1                             'SingleObjective
         Worst = 2                               'SingleObjective - not supported: was never implemented, is replaced by Average (only kept for loading old settings files)
-        Crowding = 3                            'MultiObjective
-        Span = 4                                'MultiObjective
+        Crowding = 3                            'MultiObjective - not supported: populations are not possible for multi-objective problems (#139), only kept for loading old settings files
+        Span = 4                                'MultiObjective - not supported: populations are not possible for multi-objective problems (#139), only kept for loading old settings files
     End Enum
 
     ''' <summary>
