@@ -176,7 +176,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.Data.Sqlite">
-      <Version>10.0.16</Version>
+      <Version>11.0.1</Version>
     </PackageReference>
     <PackageReference Include="Steema.TeeChart.NET">
       <Version>6.2026.11.11</Version>
