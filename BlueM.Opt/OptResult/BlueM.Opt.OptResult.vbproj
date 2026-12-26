@@ -114,6 +114,7 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Steema.TeeChart.NET" Version="6.2026.12.17" />
     <PackageReference Include="System.Data.OleDb" Version="10.0.15" />
   </ItemGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
