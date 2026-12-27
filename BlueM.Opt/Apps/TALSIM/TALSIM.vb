@@ -289,7 +289,7 @@ Public Class Talsim
 
             'write a new run file
             Dim runfilename As String = MyBase.Datensatz & ".run"
-            runfile = IO.Path.Combine(IO.Path.GetDirectoryName(Me.exe_path), runfilename)
+            runfile = IO.Path.Combine(Me.WorkDir_Current, runfilename)
             Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
             For Each line In lines
                 If line.StartsWith("Path=") Then
@@ -309,7 +309,7 @@ Public Class Talsim
             Dim proc As Process
             Dim startInfo As New ProcessStartInfo With {
                 .FileName = Me.exe_path,
-                .Arguments = runfilename,
+                .Arguments = runfile,
                 .UseShellExecute = True,
                 .WindowStyle = ProcessWindowStyle.Hidden,
                 .WorkingDirectory = IO.Path.GetDirectoryName(Me.exe_path)
