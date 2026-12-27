@@ -45,6 +45,7 @@ Public MustInherit Class Sim
 
     Public Datensatz As String                           'Name des zu simulierenden Datensatzes
 
+    Private ReadOnly TempDir As String                   'temporary directory for simulations
     Public WorkDir_Current As String                     'aktuelles Arbeits-/Datensatzverzeichnis
     Public WorkDir_Original As String                    'Original-Arbeits-/Datensatzverzeichnis
 
@@ -146,6 +147,10 @@ Public MustInherit Class Sim
         Me.isPause = False
         Me.isStopped = False
 
+        'define temporary directory for simulations
+        Me.TempDir = IO.Path.Combine(IO.Path.GetTempPath(), "BlueM.Opt")
+        Log.AddMessage(levels.info, $"Temporary directory for simulations set to {Me.TempDir}")
+
     End Sub
 
     ''' <summary>
@@ -154,7 +159,7 @@ Public MustInherit Class Sim
     Public Overridable Sub prepareSimulation()
 
         'Datensätze für Multithreading kopieren
-        Call Me.createThreadWorkDirs()
+        Call Me.createSimulationWorkDirs()
 
         'Standardmäßig in Ordner Thread_0 simulieren
         Me.WorkDir_Current = getThreadWorkDir(0)
@@ -779,19 +784,18 @@ Public MustInherit Class Sim
     ''' </summary>
     ''' <returns>True wenn fertig</returns>
     ''' <remarks>Erstellt im bin-Ordner Verzeichnisse Thread_0 bis Thread_n mit Kopien des Original-Datensatzes</remarks>
-    Private Function createThreadWorkDirs() As Boolean
+    Private Function createSimulationWorkDirs() As Boolean
 
         Dim i As Integer
         Dim isOK As Boolean
         Dim threadDir As String
-        Dim binPath As String = Application.StartupPath()
 
         'Alte Thread-Ordner löschen
-        isOK = deleteThreadWorkDirs()
+        isOK = deleteSimulationWorkDirs()
 
         'Datensatz in alle Thread-Ordner kopieren
         For i = 0 To Me.n_Threads - 1
-            threadDir = IO.Path.Combine(binPath, "Thread_" & i)
+            threadDir = IO.Path.Combine(Me.TempDir, $"Thread_{i}")
             Call Me.copyDateset(threadDir)
         Next
 
@@ -852,22 +856,28 @@ Public MustInherit Class Sim
     End Function
 
     ''' <summary>
-    ''' Datensätze für Multithreading löschen
+    ''' Delete temporary simulation directories
     ''' </summary>
-    ''' <returns>True wenn fertig</returns>
-    ''' <remarks>löscht die Ordner Thread_0 bis Thread_9 im bin-Verzeichnis</remarks>
-    Private Shared Function deleteThreadWorkDirs() As Boolean
+    ''' <returns>True when done</returns>
+    ''' <remarks>deletes the folders BlueM.Opt\Thread_0 to Thread_99 in the user's temp directory</remarks>
+    Public Function deleteSimulationWorkDirs() As Boolean
 
         Dim i As Integer
         Dim dir As String
 
-        For i = 0 To 9
+        For i = 0 To 99
 
-            dir = IO.Path.Combine(Application.StartupPath(), "Thread_" & i.ToString())
+            dir = IO.Path.Combine(Me.TempDir, $"Thread_{i}")
 
             If IO.Directory.Exists(dir) Then
-                Call FileHelper.purgeReadOnly(dir)
-                IO.Directory.Delete(dir, True)
+                Try
+                    Call FileHelper.purgeReadOnly(dir)
+                    IO.Directory.Delete(dir, True)
+                Catch ex As Exception
+                    Log.AddMessage(Log.levels.warning, $"Unable to delete temporary simulation directory '{dir}': {ex.Message}")
+                End Try
+            Else
+                Exit For
             End If
         Next
 
@@ -879,11 +889,11 @@ Public MustInherit Class Sim
     ''' Gibt den Datensatz Ordner eines Threads zurück
     ''' </summary>
     ''' <param name="Thread_ID">Die ID des Threads</param>
-    Protected Shared Function getThreadWorkDir(ByVal Thread_ID As Integer) As String
+    Protected Function getThreadWorkDir(ByVal Thread_ID As Integer) As String
 
         Dim dir As String
 
-        dir = IO.Path.Combine(Application.StartupPath(), "Thread_" & Thread_ID.ToString())
+        dir = IO.Path.Combine(Me.TempDir, $"Thread_{Thread_ID}")
 
         Return dir
 
