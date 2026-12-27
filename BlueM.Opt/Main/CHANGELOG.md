@@ -5,6 +5,7 @@ Version 3.0.0
 -------------
 NEW:
 * Added new test problems G01 and SingleObjectiveConstraint for testing single objective optimization with constraints
+* Added an installer for BlueM.Opt
 
 CHANGED:
 * Upgraded from .NET Framework 4.8 to .NET 10
