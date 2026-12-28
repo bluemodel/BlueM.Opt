@@ -153,10 +153,9 @@ Public Class Talsim
         Call MyBase.prepareSimulation()
 
         'Thread-Objekte instanzieren
-        TalsimThread.exe_path = Me.exe_path
         ReDim MyTalsimThreads(n_Threads - 1)
         For i = 0 To n_Threads - 1
-            MyTalsimThreads(i) = New TalsimThread(i, -1, "Folder", Datensatz)
+            MyTalsimThreads(i) = New TalsimThread(i, -1, Me.exe_path, "Folder", Datensatz)
             MyTalsimThreads(i).set_is_OK()
         Next
         ReDim MyThreads(n_Threads - 1)
@@ -292,7 +291,7 @@ Public Class Talsim
         Dim Folder As String
 
         Folder = getThreadWorkDir(Thread_ID)
-        MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, Child_ID, Folder, Datensatz)
+        MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, Child_ID, Me.exe_path, Folder, Datensatz)
         MyThreads(Thread_ID) = New Thread(AddressOf MyTalsimThreads(Thread_ID).launchSim) With {
             .IsBackground = True
         }
@@ -312,44 +311,16 @@ Public Class Talsim
 
         Dim filestr As IO.FileStream
         Dim strread As IO.StreamReader
+        Dim line As String
         Dim simOK As Boolean
         Dim isFinished As Boolean
 
         Try
 
-            'write the path to the dataset and the dataset name into a new run file
-            'this is done for every simulation because the workdir may change
-            Dim runfile As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim.run")
-            If Not IO.File.Exists(runfile) Then
-                Throw New Exception(runfile & " not found!")
-            End If
-            Dim line As String
-            'read the template run file
-            filestr = New IO.FileStream(runfile, IO.FileMode.Open, IO.FileAccess.Read)
-            strread = New IO.StreamReader(filestr, Text.Encoding.GetEncoding("iso8859-1"))
-            Dim lines As New Collections.Generic.List(Of String)
-            Do
-                line = strread.ReadLine()
-                lines.Add(line)
-            Loop Until strread.Peek = -1
-            strread.Close()
-            filestr.Close()
-
             'write a new run file
             Dim runfilename As String = MyBase.Datensatz & ".run"
-            runfile = IO.Path.Combine(Me.WorkDir_Current, runfilename)
-            Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
-            For Each line In lines
-                If line.StartsWith("Path=") Then
-                    'update the sim path
-                    line = "Path=" & MyBase.WorkDir_Current
-                ElseIf line.StartsWith("System=") Then
-                    'update the dataset name
-                    line = "System=" & MyBase.Datensatz
-                End If
-                strwrite.WriteLine(line)
-            Next
-            strwrite.Close()
+            Dim runfile As String = IO.Path.Combine(Me.WorkDir_Current, runfilename)
+            Call Me.WriteRunFile(runfile)
 
             'TALSIM starten
             Dim errfile As String = IO.Path.Combine(Me.WorkDir_Current, Me.Datensatz & ".err")
@@ -417,6 +388,45 @@ Public Class Talsim
     End Function
 
     ''' <summary>
+    ''' Write a new run file for Talsim with the current dataset and working directory
+    ''' This is done for every simulation because the working directory may change
+    ''' </summary>
+    ''' <param name="runfile">The path to the run file to be written</param>
+    Protected Overridable Sub WriteRunFile(runfile As String)
+
+        'read the template run file
+        Dim runfileTemplate As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim.run")
+        If Not IO.File.Exists(runfileTemplate) Then
+            Throw New Exception(runfileTemplate & " not found!")
+        End If
+        Dim filestr As New IO.FileStream(runfileTemplate, IO.FileMode.Open, IO.FileAccess.Read)
+        Dim strread As New IO.StreamReader(filestr, Text.Encoding.GetEncoding("iso8859-1"))
+        Dim line As String
+        Dim lines As New List(Of String)
+        Do
+            line = strread.ReadLine()
+            lines.Add(line)
+        Loop Until strread.Peek = -1
+        strread.Close()
+        filestr.Close()
+
+        'write a new run file
+        Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
+        For Each line In lines
+            If line.StartsWith("Path=") Then
+                'update the sim path
+                line = "Path=" & MyBase.WorkDir_Current
+            ElseIf line.StartsWith("System=") Then
+                'update the dataset name
+                line = "System=" & MyBase.Datensatz
+            End If
+            strwrite.WriteLine(line)
+        Next
+        strwrite.Close()
+
+    End Sub
+
+    ''' <summary>
     ''' Prüft ob das aktuelle Child mit der ID die oben übergeben wurde fertig ist
     ''' Gibt die Thread ID zurück um zum auswerten in das Arbeitsverzeichnis zu wechseln
     ''' </summary>
@@ -434,7 +444,7 @@ Public Class Talsim
                 SimIsOK = Thr_C.Sim_Is_OK
                 Thread_ID = Thr_C.get_Thread_ID
                 MyThreads(Thread_ID).Join()
-                MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, -1, "Folder", Datensatz)
+                MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, -1, Me.exe_path, "Folder", Datensatz)
                 MyTalsimThreads(Thread_ID).set_is_OK()
             End If
         Next
