@@ -2181,10 +2181,10 @@ Partial Public Class Form1
             Dim talsimEnginePath As String = Me.OpenFileDialog1.FileName
             Select Case Me.Anwendung
                 Case ANW_TALSIM
-                    Me.Sim1 = New BlueM.Opt.Apps.Talsim(talsimEnginePath)
+                    CType(Sim1, BlueM.Opt.Apps.Talsim).SetTalsimEnginePath(talsimEnginePath)
                     Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim).TalsimVersion}. Click to select different engine.")
                 Case ANW_TALSIM5
-                    Me.Sim1 = New BlueM.Opt.Apps.Talsim5(talsimEnginePath)
+                    CType(Sim1, BlueM.Opt.Apps.Talsim5).SetTalsimEnginePath(talsimEnginePath)
                     Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim5).TalsimVersion}. Click to select different engine.")
                 Case Else
                     Throw New NotImplementedException($"Selecting a Talsim.Engine is not implemented for application type {Me.Anwendung}.")

@@ -27,8 +27,8 @@ Imports Microsoft.Data.Sqlite
 Public Class Talsim5
     Inherits Sim
 
-    Private ReadOnly exe_path As String
-    Public ReadOnly TalsimVersion As String
+    Private exe_path As String
+    Public TalsimVersion As String
     Private scenarioId As Integer
     Private simulationId As Integer
     Private timeseriesPath As String
@@ -96,8 +96,8 @@ Public Class Talsim5
     ''' <summary>
     ''' Constructor
     ''' </summary>
-    ''' <param name="talsimExePath">Optional path to the Talsim executable, if not provided, the default path will be used</param>
-    Public Sub New(Optional talsimExePath As String = Nothing)
+    ''' <param name="talsimEnginePath">Optional path to the Talsim executable, if not provided, the default path will be used</param>
+    Public Sub New(Optional talsimEnginePath As String = Nothing)
 
         Call MyBase.New()
 
@@ -105,35 +105,45 @@ Public Class Talsim5
         Me.resultFiles = New List(Of String)
 
         'set path to Talsim executable
-        If Not IsNothing(talsimExePath) Then
-            exe_path = talsimExePath
-        Else
+        If IsNothing(talsimEnginePath) Then
             'use default path (TALSIM\talsimw64.exe in the application startup directory)
-            exe_path = IO.Path.Combine(Application.StartupPath(), "TALSIM\talsimw64.exe")
+            talsimEnginePath = IO.Path.Combine(Application.StartupPath(), "TALSIM", "talsimw64.exe")
+        End If
+        Me.SetTalsimEnginePath(talsimEnginePath)
+
+    End Sub
+
+    ''' <summary>
+    ''' Set the path to the Talsim executable (Talsim.Engine)
+    ''' </summary>
+    ''' <param name="path">The path to the Talsim executable</param>
+    Public Sub SetTalsimEnginePath(path As String)
+
+        If Not IO.File.Exists(path) Then
+            Throw New Exception($"Talsim.Engine {path} not found!")
         End If
 
-        If Not IO.File.Exists(exe_path) Then
-            Throw New Exception($"Talsim executable {exe_path} not found!")
-        End If
+        Me.exe_path = path
 
+        'get version info
         Me.TalsimVersion = getTalsimVersion(exe_path)
-        Log.AddMessage(levels.info, $"Using Talsim version {Me.TalsimVersion}")
+        Log.AddMessage(levels.info, $"Using Talsim.Engine version {Me.TalsimVersion}")
 
     End Sub
 
     ''' <summary>
     ''' Get Talsim version information
     ''' </summary>
-    ''' <param name="exePath">Path to the Talsim executable</param>
+    ''' <param name="talsimEnginePath">Path to the Talsim executable</param>
     ''' <returns></returns>
-    Friend Shared Function getTalsimVersion(exePath As String) As String
+    Friend Shared Function getTalsimVersion(talsimEnginePath As String) As String
 
         'Dim versionInfo As FileVersionInfo = FileVersionInfo.GetVersionInfo(exePath) ' I wish!
 
         Dim talsimVersion As String = "unknown"
 
         Try
-            Dim changelogPath As String = IO.Path.Combine(IO.Path.GetDirectoryName(exePath), "TALSIM.CHANGELOG")
+            Dim changelogPath As String = IO.Path.Combine(IO.Path.GetDirectoryName(talsimEnginePath), "TALSIM.CHANGELOG")
             If Not IO.File.Exists(changelogPath) Then
                 Throw New Exception($"Talsim changelog file {changelogPath} not found!")
             End If
