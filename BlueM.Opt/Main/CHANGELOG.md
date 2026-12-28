@@ -4,11 +4,40 @@
 Version 3.0.0
 -------------
 NEW:
+* The PES algorithm now also considers constraints in single-objective optimization problems
 * Added new test problems G01 and SingleObjectiveConstraint for testing single objective optimization with constraints
 
+FIXED:
+* Fixed PES algorithm XY tournament selection in all three variants (XY_Discrete, XY_Average, and XY_Average_Discrete)
+* Fixed PES algorithm endless loop in tournament selection when using too few parents #41
+* Fixed PES algorithm potential endless loop during mutation of parameters with relationships (a warning is now logged when no valid parameter set can be generated) #170
+* Fixed PES algorithm discrete recombination producing parameter sets that violate parameter relationships (parameters with a relationship are now inherited from the same parent as their reference parameter) #170
+* Fixed PES algorithm mutation of parameters with relationships frequently failing (leaving the offspring unchanged) when the reference parameter moves: if the relationship would otherwise be violated, such a parameter now first follows the shift of its reference parameter #170
+* Fixed PES algorithm random start values violating parameter relationships #170
+* Fixed test problem DependentParameters having start values that violate its parameter relationship #170
+* Fixed PES algorithm potential division by zero when calculating the distance of solutions in the objective space
+* Fixed PES algorithm crowding distances of the secondary population accumulating over generations, which caused old and former boundary solutions to be preferred when limiting the size of the secondary population
+* Fixed PES algorithm comma strategy in multi-objective mode: parents of the previous generation that were feasible could dominate infeasible children and end up in the secondary population with invalid objective values
+* Fixed PES algorithm normally distributed random numbers used for mutation potentially being NaN
+* Fixed PES algorithm neighbourhood recombination not using normalized objective differences when calculating distances
+* Fixed PES algorithm neighbourhood recombination selecting the parent itself as one of its neighbours while omitting the preceding parent
+* Fixed PES algorithm neighbourhood recombination determining the edge solutions of the front (which are only mutated, not recombined) by their position in the parent array instead of by their objective values
+
 CHANGED:
+* PES algorithm diversity tournament selection is now only available for multi-objective problems; in single-objective mode it had no effect, since fronts and diversity values only exist in multi-objective mode
+* PES algorithm now limits step sizes to a maximum of 1 (the whole scaled value range of a parameter); larger step sizes made the search random and caused most mutations to fall outside the value range
+* PES algorithm Rechenberg mutation and the mutation on population level now also keep the minimum step size (previously only Schwefel mutation did), so that step sizes can no longer shrink towards 0
+* PES algorithm now also uses a default minimum step size of 0.001 in multi-objective mode (previously 0, i.e. no minimum step size with Schwefel mutation)
+* PES algorithm now raises an error if the starting step size is 0 (previously only negative values were rejected, with a step size of 0 no mutation took place)
+* PES algorithm now raises an error if populations are activated for a multi-objective problem (e.g. in a loaded settings file) #139
+* The start values of optimization parameters are now checked against their relationships, an error is raised if a start value violates the relationship to the preceding parameter #170
+* PES algorithm now validates the number of parents used for X/Y and neighbourhood recombination against the number of parents #41
 * Upgraded from .NET Framework 4.8 to .NET 10
 * Updated BlueM.Wave to v3.1.1
+
+REMOVED:
+* Removed the PES option "Worst" for the determination of the population quality in single-objective mode, which had never been implemented and behaved like "Average". Settings files using this option are loaded with "Average" and a warning
+* Removed the PES options "Crowding" and "Span" for the determination of the population quality in multi-objective mode and the corresponding code, which was never used because populations are not possible for multi-objective problems #183
  
 Version 2.7.0
 -------------

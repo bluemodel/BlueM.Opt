@@ -151,24 +151,14 @@ Public Class SensiPlotController
             For j = 1 To Me.myProblem.List_OptParameter.Length - 1 'start checking from the second parameter
 
                 If Me.myProblem.List_OptParameter(j).Beziehung <> Relationship.none Then
-                    Dim relationshipSatisfied As Boolean = False
                     Dim ref As Double = Me.myProblem.List_OptParameter(j - 1).RWert
                     Dim wert As Double = Me.myProblem.List_OptParameter(j).RWert
 
-                    Select Case Me.myProblem.List_OptParameter(j).Beziehung
-                        Case Relationship.smaller_than
-                            If wert < ref Then relationshipSatisfied = True
-                        Case Relationship.smaller_equal
-                            If wert <= ref Then relationshipSatisfied = True
-                        Case Relationship.larger_than
-                            If wert > ref Then relationshipSatisfied = True
-                        Case Relationship.larger_equal
-                            If wert >= ref Then relationshipSatisfied = True
-                    End Select
-
-                    If Not relationshipSatisfied Then
+                    If Not Problem.isRelationshipSatisfied(wert, Me.myProblem.List_OptParameter(j).Beziehung, ref) Then
                         allRelationshipsSatisfied = False
-                        Log.AddMessage(Log.levels.warning, $"Relationship for optimization parameter {Me.myProblem.List_OptParameter(j).Bezeichnung} is not satisfied!")
+                        Log.AddMessage(Log.levels.warning, $"Relationship for optimization parameter {Me.myProblem.List_OptParameter(j).Bezeichnung} is not satisfied: " &
+                                                           $"{Me.myProblem.List_OptParameter(j).Bezeichnung} ({wert}) {Me.myProblem.List_OptParameter(j).Beziehung.ToSymbol()} " &
+                                                           $"{Me.myProblem.List_OptParameter(j - 1).Bezeichnung} ({ref})!")
                     End If
                 End If
             Next

@@ -831,7 +831,7 @@ Partial Class EVO_Einstellungen
         ' 
         PES_Checkbox_isTournamentSelection.AutoSize = True
         PES_Checkbox_isTournamentSelection.DataBindings.Add(New Binding("Checked", BindingSource_PES, "Is_DiversityTournament", True, DataSourceUpdateMode.OnPropertyChanged))
-        PES_Checkbox_isTournamentSelection.DataBindings.Add(New Binding("Enabled", BindingSource_PES, "RecombXYEnabled", True, DataSourceUpdateMode.Never))
+        PES_Checkbox_isTournamentSelection.DataBindings.Add(New Binding("Enabled", BindingSource_PES, "DiversityTournamentEnabled", True, DataSourceUpdateMode.Never))
         PES_Checkbox_isTournamentSelection.Location = New Point(11, 81)
         PES_Checkbox_isTournamentSelection.Name = "PES_Checkbox_isTournamentSelection"
         PES_Checkbox_isTournamentSelection.Size = New Size(140, 19)

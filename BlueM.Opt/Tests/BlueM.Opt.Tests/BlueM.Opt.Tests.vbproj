@@ -16,6 +16,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\BlueM.Wave\source\Wave.vbproj" />
     <ProjectReference Include="..\..\Common\BlueM.Opt.Common.vbproj" />
+    <ProjectReference Include="..\..\Algos\ES\ES.vbproj" />
     <ProjectReference Include="..\..\MO_Indicators\MO_Indicators\BlueM.Opt.MO_Indicators.csproj" />
   </ItemGroup>
   <ItemGroup>
