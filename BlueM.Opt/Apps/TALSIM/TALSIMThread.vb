@@ -27,14 +27,12 @@ Public Class TalsimThread
     Protected ReadOnly Child_ID As Integer
     Protected ReadOnly WorkFolder As String
     Protected ReadOnly DS_Name As String
-    Protected ReadOnly exe_path As String
     Protected SimIsOK As Boolean
     Protected launchReady As Boolean
 
-    Public Sub New(ByVal _Thread_ID As Integer, ByVal _Child_ID As Integer, ByVal _exe_path As String, ByVal _WorkFolder As String, ByVal _DS_Name As String)
+    Public Sub New(ByVal _Thread_ID As Integer, ByVal _Child_ID As Integer, ByVal _WorkFolder As String, ByVal _DS_Name As String)
         Me.Thread_ID = _Thread_ID
         Me.Child_ID = _Child_ID
-        Me.exe_path = _exe_path
         Me.WorkFolder = _WorkFolder
         Me.DS_Name = _DS_Name
     End Sub
@@ -67,11 +65,11 @@ Public Class TalsimThread
             Dim simendfile As String = IO.Path.Combine(Me.WorkFolder, Me.DS_Name & ".SIMEND")
             Dim proc As Process
             Dim startInfo As New ProcessStartInfo With {
-                .FileName = Me.exe_path,
+                .FileName = Talsim.EnginePath,
                 .Arguments = runfile,
                 .UseShellExecute = True,
                 .WindowStyle = ProcessWindowStyle.Hidden,
-                .WorkingDirectory = IO.Path.GetDirectoryName(Me.exe_path)
+                .WorkingDirectory = IO.Path.GetDirectoryName(Talsim.EnginePath)
             }
 
             'Carry out up to 5 simulation attempts, because TALSIM sometimes blocks access to the time series files in multithreading mode

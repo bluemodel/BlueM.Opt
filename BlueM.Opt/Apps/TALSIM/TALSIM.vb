@@ -26,8 +26,21 @@ Imports BlueM.Opt.Common
 Public Class Talsim
     Inherits Sim
 
-    Protected exe_path As String
-    Public TalsimVersion As String
+    ''' <summary>
+    ''' Path to the Talsim.Engine executable
+    ''' </summary>
+    Friend Shared EnginePath As String
+
+    ''' <summary>
+    ''' Version of TALSIM.Engine
+    ''' </summary>
+    Public Shared ReadOnly Property EngineVersion As String
+        Get
+            Return Talsim._engineVersion
+        End Get
+    End Property
+
+    Private Shared _engineVersion As String
 
     ''' <summary>
     ''' List of result file extensions to use (e.g. "WEL", "KTR.WEL", "CHLO.WEL", "WBL", etc.)
@@ -81,7 +94,7 @@ Public Class Talsim
             'use default path (TALSIM\talsimw64.exe in the application startup directory)
             talsimEnginePath = IO.Path.Combine(Application.StartupPath(), "TALSIM", "talsimw64.exe")
         End If
-        Me.SetTalsimEnginePath(talsimEnginePath)
+        Talsim.SetTalsimEnginePath(talsimEnginePath)
 
     End Sub
 
@@ -89,33 +102,32 @@ Public Class Talsim
     ''' Set the path to the Talsim executable (Talsim.Engine)
     ''' </summary>
     ''' <param name="path">The path to the Talsim executable</param>
-    Public Sub SetTalsimEnginePath(path As String)
+    Public Shared Sub SetTalsimEnginePath(path As String)
 
         If Not IO.File.Exists(path) Then
             Throw New Exception($"Talsim.Engine {path} not found!")
         End If
 
-        Me.exe_path = path
+        Talsim.EnginePath = path
 
-        'get version info
-        Me.TalsimVersion = getTalsimVersion(exe_path)
-        Log.AddMessage(levels.info, $"Using Talsim.Engine version {Me.TalsimVersion}")
+        'update version info
+        Talsim._engineVersion = Talsim.getTalsimVersion()
+        Log.AddMessage(levels.info, $"Using Talsim.Engine version {Talsim.EngineVersion}")
 
     End Sub
 
     ''' <summary>
     ''' Get Talsim version information
     ''' </summary>
-    ''' <param name="talsimEnginePath">Path to the Talsim executable</param>
     ''' <returns></returns>
-    Friend Shared Function getTalsimVersion(talsimEnginePath As String) As String
+    Friend Shared Function getTalsimVersion() As String
 
         'Dim versionInfo As FileVersionInfo = FileVersionInfo.GetVersionInfo(exePath) ' I wish!
 
         Dim talsimVersion As String = "unknown"
 
         Try
-            Dim changelogPath As String = IO.Path.Combine(IO.Path.GetDirectoryName(talsimEnginePath), "TALSIM.CHANGELOG")
+            Dim changelogPath As String = IO.Path.Combine(IO.Path.GetDirectoryName(Talsim.EnginePath), "TALSIM.CHANGELOG")
             If Not IO.File.Exists(changelogPath) Then
                 Throw New Exception($"Talsim changelog file {changelogPath} not found!")
             End If
@@ -155,7 +167,7 @@ Public Class Talsim
         'Thread-Objekte instanzieren
         ReDim MyTalsimThreads(n_Threads - 1)
         For i = 0 To n_Threads - 1
-            MyTalsimThreads(i) = New TalsimThread(i, -1, Me.exe_path, "Folder", Datensatz)
+            MyTalsimThreads(i) = New TalsimThread(i, -1, "Folder", Datensatz)
             MyTalsimThreads(i).set_is_OK()
         Next
         ReDim MyThreads(n_Threads - 1)
@@ -291,7 +303,7 @@ Public Class Talsim
         Dim Folder As String
 
         Folder = getThreadWorkDir(Thread_ID)
-        MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, Child_ID, Me.exe_path, Folder, Datensatz)
+        MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, Child_ID, Folder, Datensatz)
         MyThreads(Thread_ID) = New Thread(AddressOf MyTalsimThreads(Thread_ID).launchSim) With {
             .IsBackground = True
         }
@@ -327,11 +339,11 @@ Public Class Talsim
             Dim simendfile As String = IO.Path.Combine(Me.WorkDir_Current, Me.Datensatz & ".SIMEND")
             Dim proc As Process
             Dim startInfo As New ProcessStartInfo With {
-                .FileName = Me.exe_path,
+                .FileName = Talsim.EnginePath,
                 .Arguments = runfile,
                 .UseShellExecute = True,
                 .WindowStyle = ProcessWindowStyle.Hidden,
-                .WorkingDirectory = IO.Path.GetDirectoryName(Me.exe_path)
+                .WorkingDirectory = IO.Path.GetDirectoryName(Talsim.EnginePath)
             }
             'start
             proc = Process.Start(startInfo)
@@ -444,7 +456,7 @@ Public Class Talsim
                 SimIsOK = Thr_C.Sim_Is_OK
                 Thread_ID = Thr_C.get_Thread_ID
                 MyThreads(Thread_ID).Join()
-                MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, -1, Me.exe_path, "Folder", Datensatz)
+                MyTalsimThreads(Thread_ID) = New TalsimThread(Thread_ID, -1, "Folder", Datensatz)
                 MyTalsimThreads(Thread_ID).set_is_OK()
             End If
         Next

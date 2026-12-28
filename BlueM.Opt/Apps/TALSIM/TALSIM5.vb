@@ -97,7 +97,7 @@ Public Class Talsim5
         'Thread-Objekte instanzieren
         ReDim MyTalsimThreads(n_Threads - 1)
         For i = 0 To n_Threads - 1
-            MyTalsimThreads(i) = New Talsim5Thread(i, -1, Me.exe_path, "Folder", Datensatz, Me.scenarioId, Me.simulationId, Me.timeseriesPath)
+            MyTalsimThreads(i) = New Talsim5Thread(i, -1, "Folder", Datensatz, Me.scenarioId, Me.simulationId, Me.timeseriesPath)
             MyTalsimThreads(i).set_is_OK()
         Next
         ReDim MyThreads(n_Threads - 1)
@@ -181,7 +181,7 @@ Public Class Talsim5
         Dim Folder As String
 
         Folder = getThreadWorkDir(Thread_ID)
-        MyTalsimThreads(Thread_ID) = New Talsim5Thread(Thread_ID, Child_ID, Me.exe_path, Folder, Datensatz, Me.scenarioId, Me.simulationId, Me.timeseriesPath)
+        MyTalsimThreads(Thread_ID) = New Talsim5Thread(Thread_ID, Child_ID, Folder, Datensatz, Me.scenarioId, Me.simulationId, Me.timeseriesPath)
         MyThreads(Thread_ID) = New Thread(AddressOf MyTalsimThreads(Thread_ID).launchSim) With {
             .IsBackground = True
         }
@@ -256,7 +256,7 @@ Public Class Talsim5
                 SimIsOK = Thr_C.Sim_Is_OK
                 Thread_ID = Thr_C.get_Thread_ID
                 MyThreads(Thread_ID).Join()
-                MyTalsimThreads(Thread_ID) = New Talsim5Thread(Thread_ID, -1, Me.exe_path, "Folder", Datensatz, Me.scenarioId, Me.simulationId, Me.timeseriesPath)
+                MyTalsimThreads(Thread_ID) = New Talsim5Thread(Thread_ID, -1, "Folder", Datensatz, Me.scenarioId, Me.simulationId, Me.timeseriesPath)
                 MyTalsimThreads(Thread_ID).set_is_OK()
             End If
         Next

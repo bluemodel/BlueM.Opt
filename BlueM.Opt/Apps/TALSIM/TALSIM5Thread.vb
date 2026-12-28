@@ -38,8 +38,8 @@ Public Class Talsim5Thread
         End Get
     End Property
 
-    Public Sub New(_Thread_ID As Integer, _Child_ID As Integer, exePath As String, _WorkFolder As String, _DS_Name As String, scenarioId As Integer, simulationId As Integer, timeseriesPath As String)
-        Call MyBase.New(_Thread_ID, _Child_ID, exePath, _WorkFolder, _DS_Name)
+    Public Sub New(_Thread_ID As Integer, _Child_ID As Integer, _WorkFolder As String, _DS_Name As String, scenarioId As Integer, simulationId As Integer, timeseriesPath As String)
+        Call MyBase.New(_Thread_ID, _Child_ID, _WorkFolder, _DS_Name)
         Me.ScenarioId = scenarioId
         Me.SimulationId = simulationId
         Me.TimeseriesPath = timeseriesPath

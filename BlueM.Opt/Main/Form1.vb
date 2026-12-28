@@ -419,7 +419,7 @@ Partial Public Class Form1
                     End If
 
                     'update Talsim engine button
-                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim).TalsimVersion}. Click to select different engine.")
+                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {BlueM.Opt.Apps.Talsim.EngineVersion}. Click to select different engine.")
                     Me.Button_TalsimEngine.Enabled = True
 
                 Case ANW_TALSIM5 'Anwendung TALSIM5
@@ -435,7 +435,7 @@ Partial Public Class Form1
                     End If
 
                     'update Talsim engine button
-                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim5).TalsimVersion}. Click to select different engine.")
+                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {BlueM.Opt.Apps.Talsim.EngineVersion}. Click to select different engine.")
                     Me.Button_TalsimEngine.Enabled = True
 
                 Case ANW_TESTPROBLEMS 'Anwendung Testprobleme
@@ -2180,12 +2180,9 @@ Partial Public Class Form1
         If dlgResult = DialogResult.OK Then
             Dim talsimEnginePath As String = Me.OpenFileDialog1.FileName
             Select Case Me.Anwendung
-                Case ANW_TALSIM
-                    CType(Sim1, BlueM.Opt.Apps.Talsim).SetTalsimEnginePath(talsimEnginePath)
-                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim).TalsimVersion}. Click to select different engine.")
-                Case ANW_TALSIM5
-                    CType(Sim1, BlueM.Opt.Apps.Talsim5).SetTalsimEnginePath(talsimEnginePath)
-                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim5).TalsimVersion}. Click to select different engine.")
+                Case ANW_TALSIM, ANW_TALSIM5
+                    BlueM.Opt.Apps.Talsim.SetTalsimEnginePath(talsimEnginePath)
+                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {BlueM.Opt.Apps.Talsim.EngineVersion}. Click to select different engine.")
                 Case Else
                     Throw New NotImplementedException($"Selecting a Talsim.Engine is not implemented for application type {Me.Anwendung}.")
             End Select
