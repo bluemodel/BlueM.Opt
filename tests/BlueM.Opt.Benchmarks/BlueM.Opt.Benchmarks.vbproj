@@ -12,9 +12,9 @@
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\BlueM.Wave\source\Wave.vbproj" />
-    <ProjectReference Include="..\..\Common\BlueM.Opt.Common.vbproj" />
-    <ProjectReference Include="..\..\Apps\BlueM.Opt.Apps.vbproj" />
-    <ProjectReference Include="..\..\Algos\ES\ES.vbproj" />
+    <ProjectReference Include="..\..\source\BlueM.Wave\source\Wave.vbproj" />
+    <ProjectReference Include="..\..\source\Common\BlueM.Opt.Common.vbproj" />
+    <ProjectReference Include="..\..\source\Apps\BlueM.Opt.Apps.vbproj" />
+    <ProjectReference Include="..\..\source\Algos\ES\ES.vbproj" />
   </ItemGroup>
 </Project>

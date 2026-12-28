@@ -30,7 +30,7 @@ jobs:
         run: |
           copy ${{ steps.teechart-license.outputs.file }} "source\Main\My Project\TeeChart.licenses"
           copy ${{ steps.teechart-license.outputs.file }} "source\BlueM.Wave\source\My Project\TeeChart.licenses"
-          copy ${{ steps.teechart-license.outputs.file }} "source\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
+          copy ${{ steps.teechart-license.outputs.file }} "tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
 
       - name: Build BlueM.Opt
         run: dotnet build BlueM.Opt.slnx --configuration Release

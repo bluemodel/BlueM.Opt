@@ -14,9 +14,9 @@
     <PackageReference Include="MSTest" Version="4.5.3" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\..\BlueM.Wave\source\Wave.vbproj" />
-    <ProjectReference Include="..\..\Common\BlueM.Opt.Common.vbproj" />
-    <ProjectReference Include="..\..\MO_Indicators\MO_Indicators\BlueM.Opt.MO_Indicators.csproj" />
+    <ProjectReference Include="..\..\source\BlueM.Wave\source\Wave.vbproj" />
+    <ProjectReference Include="..\..\source\Common\BlueM.Opt.Common.vbproj" />
+    <ProjectReference Include="..\..\source\MO_Indicators\MO_Indicators\BlueM.Opt.MO_Indicators.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />

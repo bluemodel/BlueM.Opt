@@ -20,15 +20,15 @@ jobs:
         run: |
           copy /Y nul > "source\Main\My Project\TeeChart.licenses"
           copy /Y nul > "source\BlueM.Wave\source\My Project\TeeChart.licenses"
-          copy /Y nul > "source\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
+          copy /Y nul > "tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
         shell: cmd
 
       - name: Build and test BlueM.Opt.Tests
-        run: dotnet test --project source\Tests\BlueM.Opt.Tests\BlueM.Opt.Tests.vbproj
+        run: dotnet test --project tests\BlueM.Opt.Tests\BlueM.Opt.Tests.vbproj
 
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: test-results
-          path: source\Tests\BlueM.Opt.Tests\TestResults
+          path: tests\BlueM.Opt.Tests\TestResults

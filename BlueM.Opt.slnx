@@ -26,15 +26,15 @@
     </Project>
   </Folder>
   <Folder Name="/BlueM.Opt.Tests/">
-    <Project Path="source/Tests/BlueM.Opt.Benchmarks/BlueM.Opt.Benchmarks.vbproj">
+    <Project Path="tests/BlueM.Opt.Benchmarks/BlueM.Opt.Benchmarks.vbproj">
       <Platform Project="x64" />
       <Build Solution="Release|*" Project="false" />
     </Project>
-    <Project Path="source/Tests/BlueM.Opt.Tests/BlueM.Opt.Tests.vbproj">
+    <Project Path="tests/BlueM.Opt.Tests/BlueM.Opt.Tests.vbproj">
       <Platform Project="x64" />
       <Build Solution="Release|*" Project="false" />
     </Project>
-    <Project Path="source/Tests/SensiPlot_ParameterSampling/SensiPlot_ParameterSampling.vbproj">
+    <Project Path="tests/SensiPlot_ParameterSampling/SensiPlot_ParameterSampling.vbproj">
       <Platform Project="x64" />
       <Build Solution="Release|*" Project="false" />
     </Project>
