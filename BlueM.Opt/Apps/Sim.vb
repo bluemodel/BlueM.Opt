@@ -871,7 +871,6 @@ Public MustInherit Class Sim
 
             If IO.Directory.Exists(dir) Then
                 Try
-                    Call FileHelper.purgeReadOnly(dir)
                     IO.Directory.Delete(dir, True)
                 Catch ex As Exception
                     Log.AddMessage(Log.levels.warning, $"Unable to delete temporary simulation directory {dir}: {ex.Message}")
@@ -890,7 +889,6 @@ Public MustInherit Class Sim
 
         If IO.Directory.Exists(Me.TempDir) Then
             Try
-                Call FileHelper.purgeReadOnly(Me.TempDir)
                 IO.Directory.Delete(Me.TempDir, True)
             Catch ex As Exception
                 Log.AddMessage(Log.levels.warning, $"Unable to delete temporary simulation directory '{Me.TempDir}': {ex.Message}")

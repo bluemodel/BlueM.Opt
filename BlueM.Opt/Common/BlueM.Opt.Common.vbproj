@@ -52,7 +52,6 @@
   <ItemGroup>
     <Compile Include="Constants.vb" />
     <Compile Include="Constraintfunction.vb" />
-    <Compile Include="FileHelper.vb" />
     <Compile Include="Individuum\Individuum.vb">
     </Compile>
     <Compile Include="Individuum\Individuum_MetaEvo.vb" />
