@@ -116,11 +116,11 @@
     <EmbeddedResource Include="My Project\TeeChart.licenses" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\source\Algos\SensiPlot\SensiPlot.vbproj">
+    <ProjectReference Include="..\..\source\BlueM.Opt.Algos\SensiPlot\SensiPlot.vbproj">
       <Project>{a9272445-616d-4b4f-acff-de6f5591af63}</Project>
       <Name>SensiPlot</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\source\Common\BlueM.Opt.Common.vbproj">
+    <ProjectReference Include="..\..\source\BlueM.Opt.Common\BlueM.Opt.Common.vbproj">
       <Project>{caa1ce91-0973-4be7-9bd8-16b5d40bc93c}</Project>
       <Name>BlueM.Opt.Common</Name>
     </ProjectReference>

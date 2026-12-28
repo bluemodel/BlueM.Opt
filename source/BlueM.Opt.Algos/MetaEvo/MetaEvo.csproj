@@ -56,23 +56,23 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\Apps\BlueM.Opt.Apps.vbproj">
+    <ProjectReference Include="..\..\BlueM.Opt.Apps\BlueM.Opt.Apps.vbproj">
       <Project>{2DCFE99E-CBFE-4CCC-93E7-A6D628B16DEC}</Project>
       <Name>BlueM.Opt.Apps</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Common\BlueM.Opt.Common.vbproj">
+    <ProjectReference Include="..\..\BlueM.Opt.Common\BlueM.Opt.Common.vbproj">
       <Project>{CAA1CE91-0973-4BE7-9BD8-16B5D40BC93C}</Project>
       <Name>BlueM.Opt.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\Diagramm\BlueM.Opt.Diagramm.vbproj">
+    <ProjectReference Include="..\..\BlueM.Opt.Diagramm\BlueM.Opt.Diagramm.vbproj">
       <Project>{4382061B-F0DF-4D7D-9A09-306C940D19A5}</Project>
       <Name>BlueM.Opt.Diagramm</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\MO_Indicators\MO_Indicators\BlueM.Opt.MO_Indicators.csproj">
+    <ProjectReference Include="..\..\BlueM.Opt.MO_Indicators\BlueM.Opt.MO_Indicators.csproj">
       <Project>{A56DFA12-8680-4C7A-B6BB-406D4D3FE156}</Project>
       <Name>BlueM.Opt.MO_Indicators</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\OptResult\BlueM.Opt.OptResult.vbproj">
+    <ProjectReference Include="..\..\BlueM.Opt.OptResult\BlueM.Opt.OptResult.vbproj">
       <Project>{A7B7B98D-94BE-47DB-954F-BBA2C1F53663}</Project>
       <Name>BlueM.Opt.OptResult</Name>
     </ProjectReference>

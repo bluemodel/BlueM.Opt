@@ -15,8 +15,8 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\source\BlueM.Wave\source\Wave.vbproj" />
-    <ProjectReference Include="..\..\source\Common\BlueM.Opt.Common.vbproj" />
-    <ProjectReference Include="..\..\source\MO_Indicators\MO_Indicators\BlueM.Opt.MO_Indicators.csproj" />
+    <ProjectReference Include="..\..\source\BlueM.Opt.Common\BlueM.Opt.Common.vbproj" />
+    <ProjectReference Include="..\..\source\BlueM.Opt.MO_Indicators\BlueM.Opt.MO_Indicators.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Microsoft.VisualStudio.TestTools.UnitTesting" />

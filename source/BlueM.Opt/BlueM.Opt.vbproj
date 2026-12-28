@@ -55,51 +55,51 @@ Included simulation models:
       <Project>{ce4132a2-2e2f-4f54-b66d-1baa928d499e}</Project>
       <Name>Wave</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Algos\DDS\DDS.csproj">
+    <ProjectReference Include="..\BlueM.Opt.Algos\DDS\DDS.csproj">
       <Project>{9FA5A4C7-3AA9-420C-9F01-9F1683E36A79}</Project>
       <Name>DDS</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Algos\ES\ES.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Algos\ES\ES.vbproj">
       <Project>{58356A07-425E-4C91-ACB8-17B9286C9417}</Project>
       <Name>ES</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Algos\HookeAndJeeves\HookeAndJeeves.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Algos\HookeAndJeeves\HookeAndJeeves.vbproj">
       <Project>{23224EFA-343B-4C13-AE6E-5D1D8A03007D}</Project>
       <Name>HookeAndJeeves</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Algos\IController\IController.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Algos\IController\IController.vbproj">
       <Project>{1DBD183A-A900-4841-88FE-6258FD472C60}</Project>
       <Name>IController</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Algos\MetaEvo\MetaEvo.csproj">
+    <ProjectReference Include="..\BlueM.Opt.Algos\MetaEvo\MetaEvo.csproj">
       <Project>{85403900-E545-4122-B1A0-8C30AE0D0F3C}</Project>
       <Name>MetaEvo</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Algos\SensiPlot\SensiPlot.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Algos\SensiPlot\SensiPlot.vbproj">
       <Project>{A9272445-616D-4B4F-ACFF-DE6F5591AF63}</Project>
       <Name>SensiPlot</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Algos\TSP\TSP.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Algos\TSP\TSP.vbproj">
       <Project>{6FCD5583-4A2A-4298-8A48-D46FAEFC5D7C}</Project>
       <Name>TSP</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Apps\BlueM.Opt.Apps.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Apps\BlueM.Opt.Apps.vbproj">
       <Project>{2DCFE99E-CBFE-4CCC-93E7-A6D628B16DEC}</Project>
       <Name>BlueM.Opt.Apps</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Common\BlueM.Opt.Common.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Common\BlueM.Opt.Common.vbproj">
       <Project>{CAA1CE91-0973-4BE7-9BD8-16B5D40BC93C}</Project>
       <Name>BlueM.Opt.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Diagramm\BlueM.Opt.Diagramm.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.Diagramm\BlueM.Opt.Diagramm.vbproj">
       <Project>{4382061B-F0DF-4D7D-9A09-306C940D19A5}</Project>
       <Name>BlueM.Opt.Diagramm</Name>
     </ProjectReference>
-    <ProjectReference Include="..\MO_Indicators\MO_Indicators\BlueM.Opt.MO_Indicators.csproj">
+    <ProjectReference Include="..\BlueM.Opt.MO_Indicators\BlueM.Opt.MO_Indicators.csproj">
       <Project>{A56DFA12-8680-4C7A-B6BB-406D4D3FE156}</Project>
       <Name>BlueM.Opt.MO_Indicators</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OptResult\BlueM.Opt.OptResult.vbproj">
+    <ProjectReference Include="..\BlueM.Opt.OptResult\BlueM.Opt.OptResult.vbproj">
       <Project>{A7B7B98D-94BE-47DB-954F-BBA2C1F53663}</Project>
       <Name>BlueM.Opt.OptResult</Name>
     </ProjectReference>
@@ -245,6 +245,6 @@ Included simulation models:
     <PostBuildEvent>:: copy license file to output
 COPY /Y "$(SolutionDir)COPYING" "$(OutDir)COPYING"
 :: copy BlueM.Sim assemblies to output
-XCOPY "$(SolutionDir)source\Apps\BlueM\$(Platform)\*" "$(OutDir)BlueM" /Y /S /I</PostBuildEvent>
+XCOPY "$(SolutionDir)source\BlueM.Opt.Apps\BlueM\$(Platform)\*" "$(OutDir)BlueM" /Y /S /I</PostBuildEvent>
   </PropertyGroup>
 </Project>

@@ -3,25 +3,25 @@
     <Platform Name="x64" />
   </Configurations>
   <Folder Name="/BlueM.Opt.Algos/">
-    <Project Path="source/Algos/DDS/DDS.csproj">
+    <Project Path="source/BlueM.Opt.Algos/DDS/DDS.csproj">
       <Platform Project="x64" />
     </Project>
-    <Project Path="source/Algos/ES/ES.vbproj">
+    <Project Path="source/BlueM.Opt.Algos/ES/ES.vbproj">
       <Platform Project="x64" />
     </Project>
-    <Project Path="source/Algos/HookeAndJeeves/HookeAndJeeves.vbproj">
+    <Project Path="source/BlueM.Opt.Algos/HookeAndJeeves/HookeAndJeeves.vbproj">
       <Platform Project="x64" />
     </Project>
-    <Project Path="source/Algos/IController/IController.vbproj">
+    <Project Path="source/BlueM.Opt.Algos/IController/IController.vbproj">
       <Platform Project="x64" />
     </Project>
-    <Project Path="source/Algos/MetaEvo/MetaEvo.csproj">
+    <Project Path="source/BlueM.Opt.Algos/MetaEvo/MetaEvo.csproj">
       <Platform Project="x64" />
     </Project>
-    <Project Path="source/Algos/SensiPlot/SensiPlot.vbproj">
+    <Project Path="source/BlueM.Opt.Algos/SensiPlot/SensiPlot.vbproj">
       <Platform Project="x64" />
     </Project>
-    <Project Path="source/Algos/TSP/TSP.vbproj">
+    <Project Path="source/BlueM.Opt.Algos/TSP/TSP.vbproj">
       <Platform Project="x64" />
     </Project>
   </Folder>
@@ -42,22 +42,22 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
-  <Project Path="source/Apps/BlueM.Opt.Apps.vbproj">
+  <Project Path="source/BlueM.Opt.Apps/BlueM.Opt.Apps.vbproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="source/Common/BlueM.Opt.Common.vbproj">
+  <Project Path="source/BlueM.Opt.Common/BlueM.Opt.Common.vbproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="source/Diagramm/BlueM.Opt.Diagramm.vbproj">
+  <Project Path="source/BlueM.Opt.Diagramm/BlueM.Opt.Diagramm.vbproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="source/Main/BlueM.Opt.vbproj">
+  <Project Path="source/BlueM.Opt/BlueM.Opt.vbproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="source/MO_Indicators/MO_Indicators/BlueM.Opt.MO_Indicators.csproj">
+  <Project Path="source/BlueM.Opt.MO_Indicators/BlueM.Opt.MO_Indicators.csproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="source/OptResult/BlueM.Opt.OptResult.vbproj">
+  <Project Path="source/BlueM.Opt.OptResult/BlueM.Opt.OptResult.vbproj">
     <Platform Project="x64" />
   </Project>
   <Project Path="source/BlueM.Wave/source/Wave.vbproj">

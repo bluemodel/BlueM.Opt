@@ -4,10 +4,10 @@
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">x64</Platform>
     <Platforms>x64</Platforms>
-    <ProjectGuid>{4382061B-F0DF-4D7D-9A09-306C940D19A5}</ProjectGuid>
+    <ProjectGuid>{A9272445-616D-4B4F-ACFF-DE6F5591AF63}</ProjectGuid>
     <OutputType>Library</OutputType>
-    <RootNamespace>BlueM.Opt.Diagramm</RootNamespace>
-    <AssemblyName>BlueM.Opt.Diagramm</AssemblyName>
+    <RootNamespace>BlueM.Opt.Algos.SensiPlot</RootNamespace>
+    <AssemblyName>BlueM.Opt.Algos.SensiPlot</AssemblyName>
     <MyType>Windows</MyType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
@@ -28,7 +28,7 @@
     <DefineDebug>true</DefineDebug>
     <DefineTrace>true</DefineTrace>
     <OutputPath>bin\x64\Debug\</OutputPath>
-    <DocumentationFile>BlueM.Opt.Diagramm.xml</DocumentationFile>
+    <DocumentationFile>BlueM.Opt.Algos.SensiPlot.xml</DocumentationFile>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
     <DebugType>full</DebugType>
     <PlatformTarget>x64</PlatformTarget>
@@ -36,7 +36,7 @@
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
     <DefineTrace>true</DefineTrace>
     <OutputPath>bin\x64\Release\</OutputPath>
-    <DocumentationFile>BlueM.Opt.Diagramm.xml</DocumentationFile>
+    <DocumentationFile>BlueM.Opt.Algos.SensiPlot.xml</DocumentationFile>
     <Optimize>true</Optimize>
     <NoWarn>42016,41999,42017,42018,42019,42032,42036,42020,42021,42022,42353,42354,42355</NoWarn>
     <DebugType>None</DebugType>
@@ -49,28 +49,13 @@
     <Import Include="System" />
     <Import Include="System.Collections" />
     <Import Include="System.Collections.Generic" />
+    <Import Include="System.Data" />
     <Import Include="System.Diagnostics" />
     <Import Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Diagramm.vb">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="CustomPlot.Designer.vb">
-      <DependentUpon>CustomPlot.vb</DependentUpon>
-    </Compile>
-    <Compile Include="CustomPlot.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Hauptdiagramm.vb">
-      <SubType>Component</SubType>
-    </Compile>
-    <Compile Include="Monitor.Designer.vb">
-      <DependentUpon>Monitor.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Monitor.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="ParameterSampler.vb" />
+    <Compile Include="SensiPlotController.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -87,39 +72,12 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <Compile Include="Scatterplot.Designer.vb">
-      <DependentUpon>Scatterplot.vb</DependentUpon>
-    </Compile>
-    <Compile Include="Scatterplot.vb">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="ScatterplotDialog.Designer.vb">
-      <DependentUpon>ScatterplotDialog.vb</DependentUpon>
-    </Compile>
-    <Compile Include="ScatterplotDialog.vb">
-      <SubType>Form</SubType>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="CustomPlot.resx">
-      <DependentUpon>CustomPlot.vb</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Monitor.resx">
-      <DependentUpon>Monitor.vb</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
     <EmbeddedResource Include="My Project\Resources.resx">
       <Generator>VbMyResourcesResXFileCodeGenerator</Generator>
       <LastGenOutput>Resources.Designer.vb</LastGenOutput>
       <CustomToolNamespace>My.Resources</CustomToolNamespace>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Scatterplot.resx">
-      <DependentUpon>Scatterplot.vb</DependentUpon>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <EmbeddedResource Include="ScatterplotDialog.resx">
-      <DependentUpon>ScatterplotDialog.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
   </ItemGroup>
@@ -135,25 +93,32 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\monitor.ico" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Common\BlueM.Opt.Common.vbproj">
+    <ProjectReference Include="..\..\BlueM.Wave\source\Wave.vbproj">
+      <Project>{ce4132a2-2e2f-4f54-b66d-1baa928d499e}</Project>
+      <Name>Wave</Name>
+      <Private>False</Private>
+    </ProjectReference>
+    <ProjectReference Include="..\..\BlueM.Opt.Apps\BlueM.Opt.Apps.vbproj">
+      <Project>{2DCFE99E-CBFE-4CCC-93E7-A6D628B16DEC}</Project>
+      <Name>BlueM.Opt.Apps</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\..\BlueM.Opt.Common\BlueM.Opt.Common.vbproj">
       <Project>{CAA1CE91-0973-4BE7-9BD8-16B5D40BC93C}</Project>
       <Name>BlueM.Opt.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\OptResult\BlueM.Opt.OptResult.vbproj">
-      <Project>{A7B7B98D-94BE-47DB-954F-BBA2C1F53663}</Project>
-      <Name>BlueM.Opt.OptResult</Name>
+    <ProjectReference Include="..\..\BlueM.Opt.Diagramm\BlueM.Opt.Diagramm.vbproj">
+      <Project>{4382061B-F0DF-4D7D-9A09-306C940D19A5}</Project>
+      <Name>BlueM.Opt.Diagramm</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\IController\IController.vbproj">
+      <Project>{1DBD183A-A900-4841-88FE-6258FD472C60}</Project>
+      <Name>IController</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Steema.TeeChart.NET">
       <Version>6.2026.11.11</Version>
     </PackageReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\crosshair.png" />
   </ItemGroup>
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

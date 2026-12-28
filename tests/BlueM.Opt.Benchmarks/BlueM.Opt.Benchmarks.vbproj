@@ -13,8 +13,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\source\BlueM.Wave\source\Wave.vbproj" />
-    <ProjectReference Include="..\..\source\Common\BlueM.Opt.Common.vbproj" />
-    <ProjectReference Include="..\..\source\Apps\BlueM.Opt.Apps.vbproj" />
-    <ProjectReference Include="..\..\source\Algos\ES\ES.vbproj" />
+    <ProjectReference Include="..\..\source\BlueM.Opt.Common\BlueM.Opt.Common.vbproj" />
+    <ProjectReference Include="..\..\source\BlueM.Opt.Apps\BlueM.Opt.Apps.vbproj" />
+    <ProjectReference Include="..\..\source\BlueM.Opt.Algos\ES\ES.vbproj" />
   </ItemGroup>
 </Project>
