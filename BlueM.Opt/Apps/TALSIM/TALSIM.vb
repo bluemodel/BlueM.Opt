@@ -15,6 +15,7 @@
 'You should have received a copy of the GNU General Public License
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
+Imports System.Text.RegularExpressions
 Imports System.Threading
 Imports BlueM.Opt.Common
 
@@ -25,17 +26,17 @@ Imports BlueM.Opt.Common
 Public Class Talsim
     Inherits Sim
 
-    Private exe_path As String
+    Protected exe_path As String
     Public TalsimVersion As String
 
     ''' <summary>
     ''' List of result file extensions to use (e.g. "WEL", "KTR.WEL", "CHLO.WEL", "WBL", etc.)
     ''' </summary>
-    Private ReadOnly resultFiles As List(Of String)
+    Protected ReadOnly resultFiles As List(Of String)
 
     '**** Multithreading ****
-    Dim MyTalsimThreads() As TalsimThread
-    Dim MyThreads() As Thread
+    Private MyTalsimThreads() As TalsimThread
+    Protected MyThreads() As Thread
 
     ''' <summary>
     ''' Alle Dateiendungen (ohne Punkt), die in einem Datensatz vorkommen können
@@ -59,11 +60,7 @@ Public Class Talsim
     ''' Ob die Anwendung Multithreading unterstützt
     ''' </summary>
     ''' <returns>True</returns>
-    Public Overrides ReadOnly Property MultithreadingSupported() As Boolean
-        Get
-            Return True
-        End Get
-    End Property
+    Public Overrides ReadOnly Property MultithreadingSupported As Boolean = True
 
     'Methoden
     '########
@@ -101,10 +98,52 @@ Public Class Talsim
         Me.exe_path = path
 
         'get version info
-        Me.TalsimVersion = Talsim5.getTalsimVersion(exe_path)
+        Me.TalsimVersion = getTalsimVersion(exe_path)
         Log.AddMessage(levels.info, $"Using Talsim.Engine version {Me.TalsimVersion}")
 
     End Sub
+
+    ''' <summary>
+    ''' Get Talsim version information
+    ''' </summary>
+    ''' <param name="talsimEnginePath">Path to the Talsim executable</param>
+    ''' <returns></returns>
+    Friend Shared Function getTalsimVersion(talsimEnginePath As String) As String
+
+        'Dim versionInfo As FileVersionInfo = FileVersionInfo.GetVersionInfo(exePath) ' I wish!
+
+        Dim talsimVersion As String = "unknown"
+
+        Try
+            Dim changelogPath As String = IO.Path.Combine(IO.Path.GetDirectoryName(talsimEnginePath), "TALSIM.CHANGELOG")
+            If Not IO.File.Exists(changelogPath) Then
+                Throw New Exception($"Talsim changelog file {changelogPath} not found!")
+            End If
+            Using strReader As New IO.StreamReader(changelogPath)
+                Dim line As String = strReader.ReadLine()
+                Do
+                    line = strReader.ReadLine()
+                    If line.StartsWith("Version") Then
+                        Dim m As Match = Regex.Match(line, "Version\s+(\d+\.\d+\.\d+(-.+)?)")
+                        If Not m.Success Then
+                            Throw New Exception($"Unable to parse Talsim version info from line {line}!")
+                        End If
+                        talsimVersion = m.Groups(1).Value
+                        Exit Do
+                    End If
+                    If strReader.EndOfStream Then
+                        Throw New Exception("Unable to find Talsim version info in changelog file!")
+                        Exit Do
+                    End If
+                Loop
+            End Using
+        Catch ex As Exception
+            Log.AddMessage(levels.error, $"Error occurred while reading Talsim version info: {ex.Message}")
+        End Try
+
+        Return talsimVersion
+
+    End Function
 
     ''' <summary>
     ''' TALSIM Simulationen vorbereiten

@@ -25,22 +25,14 @@ Imports Microsoft.Data.Sqlite
 ''' </summary>
 ''' <remarks></remarks>
 Public Class Talsim5
-    Inherits Sim
+    Inherits Talsim
 
-    Private exe_path As String
-    Public TalsimVersion As String
     Private scenarioId As Integer
     Private simulationId As Integer
     Private timeseriesPath As String
 
-    ''' <summary>
-    ''' List of result file extensions to use (e.g. "WEL", "KTR.WEL", "CHLO.WEL", "WBL", etc.)
-    ''' </summary>
-    Private ReadOnly resultFiles As List(Of String)
-
     '**** Multithreading ****
-    Dim MyTalsimThreads() As Talsim5Thread
-    Dim MyThreads() As Thread
+    Private MyTalsimThreads() As Talsim5Thread
 
     ''' <summary>
     ''' Class to represent a scenario in a TALSIM5 database
@@ -78,12 +70,6 @@ Public Class Talsim5
     End Property
 
     ''' <summary>
-    ''' Ob die Anwendung Multithreading unterstützt
-    ''' </summary>
-    ''' <returns>True</returns>
-    Public Overrides ReadOnly Property MultithreadingSupported As Boolean = True
-
-    ''' <summary>
     ''' Path to the database file (in the current working directory)
     ''' </summary>
     ''' <returns></returns>
@@ -98,80 +84,8 @@ Public Class Talsim5
     ''' </summary>
     ''' <param name="talsimEnginePath">Optional path to the Talsim executable, if not provided, the default path will be used</param>
     Public Sub New(Optional talsimEnginePath As String = Nothing)
-
-        Call MyBase.New()
-
-        'initialize data structures
-        Me.resultFiles = New List(Of String)
-
-        'set path to Talsim executable
-        If IsNothing(talsimEnginePath) Then
-            'use default path (TALSIM\talsimw64.exe in the application startup directory)
-            talsimEnginePath = IO.Path.Combine(Application.StartupPath(), "TALSIM", "talsimw64.exe")
-        End If
-        Me.SetTalsimEnginePath(talsimEnginePath)
-
+        Call MyBase.New(talsimEnginePath)
     End Sub
-
-    ''' <summary>
-    ''' Set the path to the Talsim executable (Talsim.Engine)
-    ''' </summary>
-    ''' <param name="path">The path to the Talsim executable</param>
-    Public Sub SetTalsimEnginePath(path As String)
-
-        If Not IO.File.Exists(path) Then
-            Throw New Exception($"Talsim.Engine {path} not found!")
-        End If
-
-        Me.exe_path = path
-
-        'get version info
-        Me.TalsimVersion = getTalsimVersion(exe_path)
-        Log.AddMessage(levels.info, $"Using Talsim.Engine version {Me.TalsimVersion}")
-
-    End Sub
-
-    ''' <summary>
-    ''' Get Talsim version information
-    ''' </summary>
-    ''' <param name="talsimEnginePath">Path to the Talsim executable</param>
-    ''' <returns></returns>
-    Friend Shared Function getTalsimVersion(talsimEnginePath As String) As String
-
-        'Dim versionInfo As FileVersionInfo = FileVersionInfo.GetVersionInfo(exePath) ' I wish!
-
-        Dim talsimVersion As String = "unknown"
-
-        Try
-            Dim changelogPath As String = IO.Path.Combine(IO.Path.GetDirectoryName(talsimEnginePath), "TALSIM.CHANGELOG")
-            If Not IO.File.Exists(changelogPath) Then
-                Throw New Exception($"Talsim changelog file {changelogPath} not found!")
-            End If
-            Using strReader As New IO.StreamReader(changelogPath)
-                Dim line As String = strReader.ReadLine()
-                Do
-                    line = strReader.ReadLine()
-                    If line.StartsWith("Version") Then
-                        Dim m As Match = Regex.Match(line, "Version\s+(\d+\.\d+\.\d+(-.+)?)")
-                        If Not m.Success Then
-                            Throw New Exception($"Unable to parse Talsim version info from line {line}!")
-                        End If
-                        talsimVersion = m.Groups(1).Value
-                        Exit Do
-                    End If
-                    If strReader.EndOfStream Then
-                        Throw New Exception("Unable to find Talsim version info in changelog file!")
-                        Exit Do
-                    End If
-                Loop
-            End Using
-        Catch ex As Exception
-            Log.AddMessage(levels.error, $"Error occurred while reading Talsim version info: {ex.Message}")
-        End Try
-
-        Return talsimVersion
-
-    End Function
 
     ''' <summary>
     ''' TALSIM Simulationen vorbereiten
@@ -188,33 +102,6 @@ Public Class Talsim5
             MyTalsimThreads(i).set_is_OK()
         Next
         ReDim MyThreads(n_Threads - 1)
-
-    End Sub
-
-    Public Overrides Sub setProblem(ByRef prob As Problem)
-
-        Call MyBase.setProblem(prob)
-
-        'TALSIM-spezifische Weiterverarbeitung von ZielReihen:
-        Dim objective As ObjectiveFunction
-
-        'Feststellen, welche WEL/WBL-Dateien in Zielfunktionen genutzt werden
-        For Each objective In Me.mProblem.List_ObjectiveFunctions
-            If Not IsNothing(objective.FileExtension) Then
-                Dim fileExtension As String = objective.FileExtension.ToUpper()
-                If Not Me.resultFiles.Contains(fileExtension) Then
-                    Me.resultFiles.Add(fileExtension)
-                End If
-            End If
-        Next
-
-        'Feststellen, welche WEL/WBL-Dateien in Constraints genutzt werden
-        For Each constr As Constraintfunction In Me.mProblem.List_Constraintfunctions
-            Dim fileExtension As String = constr.Datei.ToUpper()
-            If Not Me.resultFiles.Contains(fileExtension) Then
-                Me.resultFiles.Add(fileExtension)
-            End If
-        Next
 
     End Sub
 
@@ -493,52 +380,4 @@ Public Class Talsim5
 
     End Sub
 
-    ''' <summary>
-    ''' Simulationsergebnis lesen
-    ''' </summary>
-    ''' <remarks></remarks>
-    Protected Overrides Sub SIM_Ergebnis_Lesen()
-
-        'Altes Simulationsergebnis löschen
-        Me.SimResult.Clear()
-
-        'Collect required result files and series
-        'TODO: das braucht eigentlich nicht nach jeder Simulation nochmal neu getan zu werden
-        Dim seriesMap As New Dictionary(Of String, List(Of String)) '{file: [series]}
-        For Each fileExtension As String In Me.resultFiles
-            seriesMap.Add(fileExtension, New List(Of String))
-        Next
-        For Each objfunc As ObjectiveFunction In Me.mProblem.List_ObjectiveFunctions
-            If objfunc.GetObjType = ObjectiveFunction.ObjectiveType.Series Or
-                objfunc.GetObjType = ObjectiveFunction.ObjectiveType.ValueFromSeries Then
-                If Not seriesMap(objfunc.FileExtension.ToUpper()).Contains(objfunc.SimResultName) Then
-                    seriesMap(objfunc.FileExtension.ToUpper()).Add(objfunc.SimResultName)
-                End If
-            End If
-        Next
-        For Each constr As Constraintfunction In Me.mProblem.List_Constraintfunctions
-            If Not seriesMap(constr.Datei.ToUpper()).Contains(constr.SimGr) Then
-                seriesMap(constr.Datei.ToUpper()).Add(constr.SimGr)
-            End If
-        Next
-
-        'Read result series from file
-        For Each fileExtension As String In Me.resultFiles
-
-            'get a file instance
-            Dim fileInstance As Wave.TimeSeriesFile = Wave.TimeSeriesFile.getInstance(IO.Path.Combine(Me.WorkDir_Current, Me.Datensatz & "." & fileExtension))
-            'select required series for import
-            For Each series As String In seriesMap(fileExtension)
-                fileInstance.selectSeries(series)
-            Next
-            'read the file
-            fileInstance.readFile()
-            'add time series to SimResults
-            For Each ts As Wave.TimeSeries In fileInstance.TimeSeries.Values
-                Me.SimResult.Series.Add(ts.Title, ts)
-            Next
-        Next
-
-    End Sub
-
-    End Class
+End Class
