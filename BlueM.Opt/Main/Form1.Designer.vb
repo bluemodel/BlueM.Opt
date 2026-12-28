@@ -32,10 +32,11 @@ Partial Class Form1
         Dim ToolStripSeparator8 As ToolStripSeparator
         Dim ToolStripSeparator7 As ToolStripSeparator
         Dim resources As System.ComponentModel.ComponentResourceManager = New System.ComponentModel.ComponentResourceManager(GetType(Form1))
-        Dim Margins2 As Steema.TeeChart.Margins = New Steema.TeeChart.Margins()
+        Dim Margins1 As Steema.TeeChart.Margins = New Steema.TeeChart.Margins()
         ToolTip1 = New ToolTip(components)
         Button_Start = New Button()
         Button_Stop = New Button()
+        Button_TalsimEngine = New Button()
         GroupBox_Anwendung = New GroupBox()
         Button_BrowseDatensatz = New Button()
         ComboBox_Datensatz = New ComboBox()
@@ -134,10 +135,22 @@ Partial Class Form1
         ToolTip1.SetToolTip(Button_Stop, "Abort optimization")
         Button_Stop.UseVisualStyleBackColor = True
         ' 
+        ' Button_TalsimEngine
+        ' 
+        Button_TalsimEngine.Enabled = False
+        Button_TalsimEngine.Location = New Point(169, 23)
+        Button_TalsimEngine.Name = "Button_TalsimEngine"
+        Button_TalsimEngine.Size = New Size(29, 21)
+        Button_TalsimEngine.TabIndex = 15
+        Button_TalsimEngine.Text = "..."
+        ToolTip1.SetToolTip(Button_TalsimEngine, "Select custom Talsim.Engine")
+        Button_TalsimEngine.UseVisualStyleBackColor = True
+        ' 
         ' GroupBox_Anwendung
         ' 
         GroupBox_Anwendung.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
         GroupBox_Anwendung.BackColor = SystemColors.Control
+        GroupBox_Anwendung.Controls.Add(Button_TalsimEngine)
         GroupBox_Anwendung.Controls.Add(Button_BrowseDatensatz)
         GroupBox_Anwendung.Controls.Add(ComboBox_Datensatz)
         GroupBox_Anwendung.Controls.Add(Label_Anwendung)
@@ -168,9 +181,9 @@ Partial Class Form1
         ComboBox_Datensatz.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
         ComboBox_Datensatz.DropDownStyle = ComboBoxStyle.DropDownList
         ComboBox_Datensatz.FormattingEnabled = True
-        ComboBox_Datensatz.Location = New Point(222, 23)
+        ComboBox_Datensatz.Location = New Point(257, 23)
         ComboBox_Datensatz.Name = "ComboBox_Datensatz"
-        ComboBox_Datensatz.Size = New Size(409, 21)
+        ComboBox_Datensatz.Size = New Size(374, 21)
         ComboBox_Datensatz.TabIndex = 13
         ' 
         ' Label_Anwendung
@@ -216,7 +229,7 @@ Partial Class Form1
         ' Label_Datensatz
         ' 
         Label_Datensatz.AutoSize = True
-        Label_Datensatz.Location = New Point(169, 26)
+        Label_Datensatz.Location = New Point(204, 26)
         Label_Datensatz.Name = "Label_Datensatz"
         Label_Datensatz.Size = New Size(47, 13)
         Label_Datensatz.TabIndex = 12
@@ -1345,11 +1358,11 @@ Partial Class Form1
         ' 
         ' 
         ' 
-        Margins2.Bottom = 100
-        Margins2.Left = 100
-        Margins2.Right = 100
-        Margins2.Top = 100
-        Hauptdiagramm1.Printer.Margins = Margins2
+        Margins1.Bottom = 100
+        Margins1.Left = 100
+        Margins1.Right = 100
+        Margins1.Top = 100
+        Hauptdiagramm1.Printer.Margins = Margins1
         Hauptdiagramm1.Size = New Size(575, 628)
         ' 
         ' 
@@ -1683,4 +1696,5 @@ Partial Class Form1
     Private WithEvents ToolStripMenuItem_Help As ToolStripMenuItem
     Private WithEvents ToolStripMenuItem_About As ToolStripMenuItem
     Friend WithEvents ToolStripMenuItem_Changelog As ToolStripMenuItem
+    Friend WithEvents Button_TalsimEngine As Button
 End Class

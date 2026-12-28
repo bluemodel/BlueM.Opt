@@ -5,6 +5,7 @@ Version 3.0.0
 -------------
 NEW:
 * Added new test problems G01 and SingleObjectiveConstraint for testing single objective optimization with constraints
+* Added a button for selecting a custom Talsim.Engine executable for Talsim and Talsim5 #274
 
 CHANGED:
 * Simulations are now carried out in the user's temp directory and deleted when BlueM.Opt is closed (does not affect selected solution folders) #273

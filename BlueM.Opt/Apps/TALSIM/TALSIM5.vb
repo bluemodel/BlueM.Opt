@@ -16,29 +16,22 @@
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
 Imports System.Threading
-Imports Microsoft.Data.Sqlite
 Imports BlueM.Opt.Common
+Imports Microsoft.Data.Sqlite
 
 ''' <summary>
 ''' Class TALSIM5 for carrying out simulations using TALSIM5 (same simulation executable but different dataset format than TALSIM4)
 ''' </summary>
 ''' <remarks></remarks>
 Public Class Talsim5
-    Inherits Sim
+    Inherits Talsim
 
-    Private ReadOnly exe_path As String
     Private scenarioId As Integer
     Private simulationId As Integer
     Private timeseriesPath As String
 
-    ''' <summary>
-    ''' List of result file extensions to use (e.g. "WEL", "KTR.WEL", "CHLO.WEL", "WBL", etc.)
-    ''' </summary>
-    Private ReadOnly resultFiles As List(Of String)
-
     '**** Multithreading ****
-    Dim MyTalsimThreads() As Talsim5Thread
-    Dim MyThreads() As Thread
+    Private MyTalsimThreads() As Talsim5Thread
 
     ''' <summary>
     ''' Class to represent a scenario in a TALSIM5 database
@@ -76,12 +69,6 @@ Public Class Talsim5
     End Property
 
     ''' <summary>
-    ''' Ob die Anwendung Multithreading unterstützt
-    ''' </summary>
-    ''' <returns>True</returns>
-    Public Overrides ReadOnly Property MultithreadingSupported As Boolean = True
-
-    ''' <summary>
     ''' Path to the database file (in the current working directory)
     ''' </summary>
     ''' <returns></returns>
@@ -92,33 +79,11 @@ Public Class Talsim5
     End Property
 
     ''' <summary>
-    ''' Konstruktor
+    ''' Constructor
     ''' </summary>
-    Public Sub New()
-
-        Call MyBase.New()
-
-        'Daten belegen
-        '-------------
-        Me.resultFiles = New List(Of String)
-
-        'Pfad zu talsimw64.exe bestimmen
-        '-------------------------------
-        'attempt to get exe_path from UserSettings
-        exe_path = My.Settings.TALSIM_path
-
-        If Not IO.File.Exists(exe_path) Then
-            'use default location instead
-            exe_path = IO.Path.Combine(Application.StartupPath(), "TALSIM\talsimw64.exe")
-            If My.Settings.TALSIM_path.Trim() <> "" Then
-                MsgBox($"UserSetting for TALSIM_path {My.Settings.TALSIM_path} was not found.{Constants.eol}Using default {exe_path} instead.", MsgBoxStyle.Information)
-            End If
-        End If
-
-        If Not IO.File.Exists(exe_path) Then
-            Throw New Exception(exe_path & " not found!")
-        End If
-
+    ''' <param name="talsimEnginePath">Optional path to the Talsim executable, if not provided, the default path will be used</param>
+    Public Sub New(Optional talsimEnginePath As String = Nothing)
+        Call MyBase.New(talsimEnginePath)
     End Sub
 
     ''' <summary>
@@ -129,40 +94,12 @@ Public Class Talsim5
         Call MyBase.prepareSimulation()
 
         'Thread-Objekte instanzieren
-        Talsim5Thread.exe_path = Me.exe_path
         ReDim MyTalsimThreads(n_Threads - 1)
         For i = 0 To n_Threads - 1
             MyTalsimThreads(i) = New Talsim5Thread(i, -1, "Folder", Datensatz, Me.scenarioId, Me.simulationId, Me.timeseriesPath)
             MyTalsimThreads(i).set_is_OK()
         Next
         ReDim MyThreads(n_Threads - 1)
-
-    End Sub
-
-    Public Overrides Sub setProblem(ByRef prob As Problem)
-
-        Call MyBase.setProblem(prob)
-
-        'TALSIM-spezifische Weiterverarbeitung von ZielReihen:
-        Dim objective As ObjectiveFunction
-
-        'Feststellen, welche WEL/WBL-Dateien in Zielfunktionen genutzt werden
-        For Each objective In Me.mProblem.List_ObjectiveFunctions
-            If Not IsNothing(objective.FileExtension) Then
-                Dim fileExtension As String = objective.FileExtension.ToUpper()
-                If Not Me.resultFiles.Contains(fileExtension) Then
-                    Me.resultFiles.Add(fileExtension)
-                End If
-            End If
-        Next
-
-        'Feststellen, welche WEL/WBL-Dateien in Constraints genutzt werden
-        For Each constr As Constraintfunction In Me.mProblem.List_Constraintfunctions
-            Dim fileExtension As String = constr.Datei.ToUpper()
-            If Not Me.resultFiles.Contains(fileExtension) Then
-                Me.resultFiles.Add(fileExtension)
-            End If
-        Next
 
     End Sub
 
@@ -254,124 +191,65 @@ Public Class Talsim5
 
     End Function
 
+
     ''' <summary>
-    ''' Carry out a simulation (single-threaded)
+    ''' Write the required settings into a new run file
+    ''' This is done for every simulation because the working directory may change
     ''' </summary>
-    ''' <returns></returns>
-    ''' <remarks></remarks>
-    Protected Overrides Function launchSim() As Boolean
+    ''' <param name="runfile">The path to the run file to be written</param>
+    Protected Overrides Sub WriteRunFile(runfile As String)
+        Call Talsim5.WriteRunFileDB(runfile, MyBase.WorkDir_Current, MyBase.Datensatz, Me.DBFile, Me.timeseriesPath, Me.scenarioId, Me.simulationId)
+    End Sub
 
-        Dim filestr As IO.FileStream
-        Dim strread As IO.StreamReader
-        Dim simOK As Boolean
-        Dim isFinished As Boolean
+    ''' <summary>
+    ''' Write a Talsim run file for simulating a database scenario
+    ''' </summary>
+    ''' <param name="runfile">The path to the run file to be written</param>
+    ''' <param name="path">The working directory for the simulation</param>
+    ''' <param name="system">The dataset name for the simulation</param>
+    ''' <param name="dbfile">The path to the database file</param>
+    ''' <param name="timeseriesPath">The path to the timeseries directory</param>
+    ''' <param name="scenarioId">The scenario ID for the simulation</param>
+    ''' <param name="simulationId">The simulation ID for the simulation</param>
+    Friend Shared Sub WriteRunFileDB(runfile As String, path As String, system As String, dbfile As String, timeseriesPath As String, scenarioId As Integer, simulationId As Integer)
 
-        Try
+        'read the template run file
+        Dim runfileTemplate As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim5.run")
+        If Not IO.File.Exists(runfileTemplate) Then
+            Throw New Exception(runfileTemplate & " not found!")
+        End If
+        Dim filestr As New IO.FileStream(runfileTemplate, IO.FileMode.Open, IO.FileAccess.Read)
+        Dim strread As New IO.StreamReader(filestr, Text.Encoding.GetEncoding("iso8859-1"))
+        Dim line As String
+        Dim lines As New List(Of String)
+        Do
+            line = strread.ReadLine()
+            lines.Add(line)
+        Loop Until strread.Peek = -1
+        strread.Close()
+        filestr.Close()
 
-            'write the required settings into a new run file
-            'this is done for every simulation because the workdir may change
-            Dim runfile As String = IO.Path.Combine(IO.Path.GetDirectoryName(exe_path), "talsim5.run")
-            If Not IO.File.Exists(runfile) Then
-                Throw New Exception(runfile & " not found!")
+        'write a new run file
+        Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
+        For Each line In lines
+            If line.StartsWith("Path=") Then
+                line = "Path=" & path
+            ElseIf line.StartsWith("System=") Then
+                line = "System=" & system
+            ElseIf line.StartsWith("DBFile=") Then
+                line = "DBFile=" & dbfile
+            ElseIf line.StartsWith("ZrePath=") Then
+                line = "ZrePath=" & timeseriesPath & "\"
+            ElseIf line.StartsWith("ScenarioId=") Then
+                line = "ScenarioId=" & scenarioId.ToString()
+            ElseIf line.StartsWith("SimulationId=") Then
+                line = "SimulationId=" & simulationId.ToString()
             End If
-            Dim line As String
-            'read the template run file
-            filestr = New IO.FileStream(runfile, IO.FileMode.Open, IO.FileAccess.Read)
-            strread = New IO.StreamReader(filestr, Text.Encoding.GetEncoding("iso8859-1"))
-            Dim lines As New Collections.Generic.List(Of String)
-            Do
-                line = strread.ReadLine()
-                lines.Add(line)
-            Loop Until strread.Peek = -1
-            strread.Close()
-            filestr.Close()
+            strwrite.WriteLine(line)
+        Next
+        strwrite.Close()
 
-            'write a new run file
-            Dim runfilename As String = MyBase.Datensatz & ".run"
-            runfile = IO.Path.Combine(Me.WorkDir_Current, runfilename)
-            Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
-            For Each line In lines
-                If line.StartsWith("Path=") Then
-                    line = "Path=" & MyBase.WorkDir_Current
-                ElseIf line.StartsWith("System=") Then
-                    line = "System=" & MyBase.Datensatz
-                ElseIf line.StartsWith("DBFile=") Then
-                    line = "DBFile=" & Me.DBFile
-                ElseIf line.StartsWith("ZrePath=") Then
-                    line = "ZrePath=" & Me.timeseriesPath & "\"
-                ElseIf line.StartsWith("ScenarioId=") Then
-                    line = "ScenarioId=" & Me.scenarioId.ToString()
-                ElseIf line.StartsWith("SimulationId=") Then
-                    line = "SimulationId=" & Me.simulationId.ToString()
-                End If
-                strwrite.WriteLine(line)
-            Next
-            strwrite.Close()
-
-            'TALSIM starten
-            Dim errfile As String = IO.Path.Combine(Me.WorkDir_Current, Me.Datensatz & ".err")
-            Dim simendfile As String = IO.Path.Combine(Me.WorkDir_Current, Me.Datensatz & ".SIMEND")
-            Dim proc As Process
-            Dim startInfo As New ProcessStartInfo With {
-                .FileName = Me.exe_path,
-                .Arguments = runfile,
-                .UseShellExecute = True,
-                .WindowStyle = ProcessWindowStyle.Hidden,
-                .WorkingDirectory = IO.Path.GetDirectoryName(Me.exe_path)
-            }
-            'start
-            proc = Process.Start(startInfo)
-            'DEBUG: write to log
-            'BlueM.Opt.Log.AddMessage(startInfo.FileName & " " & startInfo.Arguments)
-            'wait until finished
-            Do
-                isFinished = proc.WaitForExit(100)
-                Application.DoEvents()
-            Loop Until isFinished
-            'close the process
-            proc.Close()
-
-            'if .ERR file exists, simulation finished with errors
-            If IO.File.Exists(errfile) Then
-                'read err-file
-                Dim errmsg As String = "TALSIM simulation ended with errors:"
-                filestr = New IO.FileStream(errfile, IO.FileMode.Open, IO.FileAccess.Read)
-                strread = New IO.StreamReader(filestr, Text.Encoding.GetEncoding("iso8859-1"))
-                Do
-                    line = strread.ReadLine()
-                    errmsg &= Constants.eol & line
-                Loop Until strread.Peek = -1
-                strread.Close()
-                filestr.Close()
-
-                Throw New Exception(errmsg)
-            End If
-
-            'if .SIMEND does not exist, simulation aborted prematurely
-            If Not IO.File.Exists(simendfile) Then
-                Throw New Exception("TALSIM simulation aborted prematurely!")
-            End If
-
-            'Simulation erfolgreich
-            simOK = True
-
-        Catch ex As Exception
-
-            'Simulationsfehler aufgetreten
-            Log.AddMessage(Log.levels.error, ex.Message)
-
-            'Simulation nicht erfolgreich
-            simOK = False
-
-        Finally
-
-            'nothing to do
-
-        End Try
-
-        Return simOK
-
-    End Function
+    End Sub
 
     ''' <summary>
     ''' Prüft ob das aktuelle Child mit der ID die oben übergeben wurde fertig ist
@@ -441,52 +319,4 @@ Public Class Talsim5
 
     End Sub
 
-    ''' <summary>
-    ''' Simulationsergebnis lesen
-    ''' </summary>
-    ''' <remarks></remarks>
-    Protected Overrides Sub SIM_Ergebnis_Lesen()
-
-        'Altes Simulationsergebnis löschen
-        Me.SimResult.Clear()
-
-        'Collect required result files and series
-        'TODO: das braucht eigentlich nicht nach jeder Simulation nochmal neu getan zu werden
-        Dim seriesMap As New Dictionary(Of String, List(Of String)) '{file: [series]}
-        For Each fileExtension As String In Me.resultFiles
-            seriesMap.Add(fileExtension, New List(Of String))
-        Next
-        For Each objfunc As ObjectiveFunction In Me.mProblem.List_ObjectiveFunctions
-            If objfunc.GetObjType = ObjectiveFunction.ObjectiveType.Series Or
-                objfunc.GetObjType = ObjectiveFunction.ObjectiveType.ValueFromSeries Then
-                If Not seriesMap(objfunc.FileExtension.ToUpper()).Contains(objfunc.SimResultName) Then
-                    seriesMap(objfunc.FileExtension.ToUpper()).Add(objfunc.SimResultName)
-                End If
-            End If
-        Next
-        For Each constr As Constraintfunction In Me.mProblem.List_Constraintfunctions
-            If Not seriesMap(constr.Datei.ToUpper()).Contains(constr.SimGr) Then
-                seriesMap(constr.Datei.ToUpper()).Add(constr.SimGr)
-            End If
-        Next
-
-        'Read result series from file
-        For Each fileExtension As String In Me.resultFiles
-
-            'get a file instance
-            Dim fileInstance As Wave.TimeSeriesFile = Wave.TimeSeriesFile.getInstance(IO.Path.Combine(Me.WorkDir_Current, Me.Datensatz & "." & fileExtension))
-            'select required series for import
-            For Each series As String In seriesMap(fileExtension)
-                fileInstance.selectSeries(series)
-            Next
-            'read the file
-            fileInstance.readFile()
-            'add time series to SimResults
-            For Each ts As Wave.TimeSeries In fileInstance.TimeSeries.Values
-                Me.SimResult.Series.Add(ts.Title, ts)
-            Next
-        Next
-
-    End Sub
-
-    End Class
+End Class
