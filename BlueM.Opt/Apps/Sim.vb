@@ -22,6 +22,7 @@ Imports BlueM.Opt.Common
 ''' Basisklasse für Simulationsmodelle wie BlueM und Talsim
 ''' </summary>
 Public MustInherit Class Sim
+    Implements IDisposable
 
     'Eigenschaften
     '#############
@@ -147,8 +148,9 @@ Public MustInherit Class Sim
         Me.isPause = False
         Me.isStopped = False
 
-        'define temporary directory for simulations
-        Me.TempDir = IO.Path.Combine(IO.Path.GetTempPath(), "BlueM.Opt")
+        'create temporary directory for simulations
+        Me.TempDir = IO.Path.Combine(IO.Path.GetTempPath(), "BlueM.Opt", IO.Path.GetRandomFileName())
+        IO.Directory.CreateDirectory(Me.TempDir)
         Log.AddMessage(levels.info, $"Temporary directory for simulations set to {Me.TempDir}")
 
     End Sub
@@ -783,15 +785,14 @@ Public MustInherit Class Sim
     ''' Datensätze für Multithreading kopieren
     ''' </summary>
     ''' <returns>True wenn fertig</returns>
-    ''' <remarks>Erstellt im bin-Ordner Verzeichnisse Thread_0 bis Thread_n mit Kopien des Original-Datensatzes</remarks>
+    ''' <remarks>Creates directories Thread_0 to Thread_n in the temp simulation directory with copies of the original dataset</remarks>
     Private Function createSimulationWorkDirs() As Boolean
 
         Dim i As Integer
-        Dim isOK As Boolean
         Dim threadDir As String
 
-        'Alte Thread-Ordner löschen
-        isOK = deleteSimulationWorkDirs()
+        'delete any old temporary simulation work directories if they exist
+        Call deleteSimulationWorkDirs()
 
         'Datensatz in alle Thread-Ordner kopieren
         For i = 0 To Me.n_Threads - 1
@@ -856,11 +857,10 @@ Public MustInherit Class Sim
     End Function
 
     ''' <summary>
-    ''' Delete temporary simulation directories
+    ''' Delete temporary simulation work directories
     ''' </summary>
-    ''' <returns>True when done</returns>
-    ''' <remarks>deletes the folders BlueM.Opt\Thread_0 to Thread_99 in the user's temp directory</remarks>
-    Public Function deleteSimulationWorkDirs() As Boolean
+    ''' <remarks>deletes the folders Thread_0 to Thread_99 in the temp simulation directory</remarks>
+    Public Sub deleteSimulationWorkDirs()
 
         Dim i As Integer
         Dim dir As String
@@ -874,16 +874,30 @@ Public MustInherit Class Sim
                     Call FileHelper.purgeReadOnly(dir)
                     IO.Directory.Delete(dir, True)
                 Catch ex As Exception
-                    Log.AddMessage(Log.levels.warning, $"Unable to delete temporary simulation directory '{dir}': {ex.Message}")
+                    Log.AddMessage(Log.levels.warning, $"Unable to delete temporary simulation directory {dir}: {ex.Message}")
                 End Try
             Else
                 Exit For
             End If
         Next
 
-        Return True
+    End Sub
 
-    End Function
+    ''' <summary>
+    ''' Delete temporary simulation directory
+    ''' </summary>
+    Public Sub deleteSimulationTempDir()
+
+        If IO.Directory.Exists(Me.TempDir) Then
+            Try
+                Call FileHelper.purgeReadOnly(Me.TempDir)
+                IO.Directory.Delete(Me.TempDir, True)
+            Catch ex As Exception
+                Log.AddMessage(Log.levels.warning, $"Unable to delete temporary simulation directory '{Me.TempDir}': {ex.Message}")
+            End Try
+        End If
+
+    End Sub
 
     ''' <summary>
     ''' Gibt den Datensatz Ordner eines Threads zurück
@@ -898,5 +912,13 @@ Public MustInherit Class Sim
         Return dir
 
     End Function
+
+    Public Sub Dispose() Implements IDisposable.Dispose
+        'delete temporary simulation directory
+        Call Me.deleteSimulationTempDir()
+
+        'CA1816: Call GC.SuppressFinalize to prevent derived types that introduce a finalizer from needing to re-implement 'IDisposable' to call it
+        GC.SuppressFinalize(Me)
+    End Sub
 
 End Class

@@ -365,7 +365,7 @@ Partial Public Class Form1
             '-------------------------------------------------------
 
             'Sim1 zerstören
-            Me.Sim1 = Nothing
+            Me.Sim1?.Dispose()
 
             'Start Button deaktivieren
             Me.Button_Start.Enabled = False
@@ -2133,10 +2133,8 @@ Partial Public Class Form1
             e.Cancel = True
         End If
 
-        'Delete any temporary simulation directories
-        If Not IsNothing(Me.Sim1) Then
-            Me.Sim1.deleteSimulationWorkDirs()
-        End If
+        'Clean up Sim
+        Me.Sim1?.Dispose()
     End Sub
 
     ''' <summary>
