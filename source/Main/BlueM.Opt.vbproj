@@ -245,6 +245,6 @@ Included simulation models:
     <PostBuildEvent>:: copy license file to output
 COPY /Y "$(SolutionDir)COPYING" "$(OutDir)COPYING"
 :: copy BlueM.Sim assemblies to output
-XCOPY "$(SolutionDir)BlueM.Opt\Apps\BlueM\$(Platform)\*" "$(OutDir)BlueM" /Y /S /I</PostBuildEvent>
+XCOPY "$(SolutionDir)source\Apps\BlueM\$(Platform)\*" "$(OutDir)BlueM" /Y /S /I</PostBuildEvent>
   </PropertyGroup>
 </Project>

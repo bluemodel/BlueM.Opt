@@ -28,9 +28,9 @@ jobs:
 
       - name: Copy TeeChart license file
         run: |
-          copy ${{ steps.teechart-license.outputs.file }} "BlueM.Opt\Main\My Project\TeeChart.licenses"
+          copy ${{ steps.teechart-license.outputs.file }} "source\Main\My Project\TeeChart.licenses"
           copy ${{ steps.teechart-license.outputs.file }} "BlueM.Wave\source\My Project\TeeChart.licenses"
-          copy ${{ steps.teechart-license.outputs.file }} "BlueM.Opt\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
+          copy ${{ steps.teechart-license.outputs.file }} "source\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
 
       - name: Build BlueM.Opt
         run: dotnet build BlueM.Opt.slnx --configuration Release
@@ -43,5 +43,5 @@ jobs:
         with:
           name: "v${{ steps.version.outputs.full }}"
           draft: true
-          body: "[Full changelog](https://github.com/bluemodel/BlueM.Opt/blob/${{ steps.version.outputs.full }}/BlueM.Opt/Main/CHANGELOG.md)"
+          body: "[Full changelog](https://github.com/bluemodel/BlueM.Opt/blob/${{ steps.version.outputs.full }}/source/Main/CHANGELOG.md)"
           files: BlueM.Opt_${{ steps.version.outputs.full }}_x64.zip
