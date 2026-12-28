@@ -166,37 +166,7 @@ Public Class TalsimThread
     ''' </summary>
     ''' <param name="runfile">The path to the run file to be written</param>
     Protected Overridable Sub WriteRunFile(runfile As String)
-
-        'read the template run file
-        Dim runfileTemplate As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim.run")
-        If Not IO.File.Exists(runfileTemplate) Then
-            Throw New Exception(runfileTemplate & " not found!")
-        End If
-        Dim filestr As New IO.FileStream(runfileTemplate, IO.FileMode.Open, IO.FileAccess.Read)
-        Dim strread As New IO.StreamReader(filestr, Text.Encoding.GetEncoding("iso8859-1"))
-        Dim line As String
-        Dim lines As New List(Of String)
-        Do
-            line = strread.ReadLine()
-            lines.Add(line)
-        Loop Until strread.Peek = -1
-        strread.Close()
-        filestr.Close()
-
-        'write a new run file
-        Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
-        For Each line In lines
-            If line.StartsWith("Path=") Then
-                'update the sim path
-                line = "Path=" & Me.WorkFolder
-            ElseIf line.StartsWith("System=") Then
-                'update the dataset name
-                line = "System=" & Me.DS_Name
-            End If
-            strwrite.WriteLine(line)
-        Next
-        strwrite.Close()
-
+        Call Talsim.WriteRunFileASCII(runfile, Me.WorkFolder, Me.DS_Name)
     End Sub
 
     Public Function get_Thread_ID() As Integer

@@ -199,6 +199,20 @@ Public Class Talsim5
     ''' </summary>
     ''' <param name="runfile">The path to the run file to be written</param>
     Protected Overrides Sub WriteRunFile(runfile As String)
+        Call Talsim5.WriteRunFileDB(runfile, MyBase.WorkDir_Current, MyBase.Datensatz, Me.DBFile, Me.timeseriesPath, Me.scenarioId, Me.simulationId)
+    End Sub
+
+    ''' <summary>
+    ''' Write a Talsim run file for simulating a database scenario
+    ''' </summary>
+    ''' <param name="runfile">The path to the run file to be written</param>
+    ''' <param name="path">The working directory for the simulation</param>
+    ''' <param name="system">The dataset name for the simulation</param>
+    ''' <param name="dbfile">The path to the database file</param>
+    ''' <param name="timeseriesPath">The path to the timeseries directory</param>
+    ''' <param name="scenarioId">The scenario ID for the simulation</param>
+    ''' <param name="simulationId">The simulation ID for the simulation</param>
+    Friend Shared Sub WriteRunFileDB(runfile As String, path As String, system As String, dbfile As String, timeseriesPath As String, scenarioId As Integer, simulationId As Integer)
 
         'read the template run file
         Dim runfileTemplate As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim5.run")
@@ -220,17 +234,17 @@ Public Class Talsim5
         Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
         For Each line In lines
             If line.StartsWith("Path=") Then
-                line = "Path=" & MyBase.WorkDir_Current
+                line = "Path=" & path
             ElseIf line.StartsWith("System=") Then
-                line = "System=" & MyBase.Datensatz
+                line = "System=" & system
             ElseIf line.StartsWith("DBFile=") Then
-                line = "DBFile=" & Me.DBFile
+                line = "DBFile=" & dbfile
             ElseIf line.StartsWith("ZrePath=") Then
-                line = "ZrePath=" & Me.timeseriesPath & "\"
+                line = "ZrePath=" & timeseriesPath & "\"
             ElseIf line.StartsWith("ScenarioId=") Then
-                line = "ScenarioId=" & Me.scenarioId.ToString()
+                line = "ScenarioId=" & scenarioId.ToString()
             ElseIf line.StartsWith("SimulationId=") Then
-                line = "SimulationId=" & Me.simulationId.ToString()
+                line = "SimulationId=" & simulationId.ToString()
             End If
             strwrite.WriteLine(line)
         Next

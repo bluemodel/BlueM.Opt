@@ -51,43 +51,7 @@ Public Class Talsim5Thread
     ''' </summary>
     ''' <param name="runfile">The path to the run file to be written</param>
     Protected Overrides Sub WriteRunFile(runfile As String)
-
-        'read the template run file
-        Dim runfileTemplate As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim5.run")
-        If Not IO.File.Exists(runfileTemplate) Then
-            Throw New Exception(runfileTemplate & " not found!")
-        End If
-        Dim filestr As New IO.FileStream(runfileTemplate, IO.FileMode.Open, IO.FileAccess.Read)
-        Dim strread As New IO.StreamReader(filestr, Text.Encoding.GetEncoding("iso8859-1"))
-        Dim line As String
-        Dim lines As New List(Of String)
-        Do
-            line = strread.ReadLine()
-            lines.Add(line)
-        Loop Until strread.Peek = -1
-        strread.Close()
-        filestr.Close()
-
-        'write a new run file
-        Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
-        For Each line In lines
-            If line.StartsWith("Path=") Then
-                line = "Path=" & Me.WorkFolder
-            ElseIf line.StartsWith("System=") Then
-                line = "System=" & Me.DS_Name
-            ElseIf line.StartsWith("DBFile=") Then
-                line = "DBFile=" & Me.DBFile
-            ElseIf line.StartsWith("ZrePath=") Then
-                line = "ZrePath=" & Me.TimeseriesPath & "\"
-            ElseIf line.StartsWith("ScenarioId=") Then
-                line = "ScenarioId=" & Me.ScenarioId.ToString()
-            ElseIf line.StartsWith("SimulationId=") Then
-                line = "SimulationId=" & Me.SimulationId.ToString()
-            End If
-            strwrite.WriteLine(line)
-        Next
-        strwrite.Close()
-
+        Call Talsim5.WriteRunFileDB(runfile, Me.WorkFolder, Me.DS_Name, Me.DBFile, Me.TimeseriesPath, Me.ScenarioId, Me.SimulationId)
     End Sub
 
 End Class

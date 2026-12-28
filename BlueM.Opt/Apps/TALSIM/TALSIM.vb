@@ -405,7 +405,16 @@ Public Class Talsim
     ''' </summary>
     ''' <param name="runfile">The path to the run file to be written</param>
     Protected Overridable Sub WriteRunFile(runfile As String)
+        Call Talsim.WriteRunFileASCII(runfile, MyBase.WorkDir_Current, MyBase.Datensatz)
+    End Sub
 
+    ''' <summary>
+    ''' Write a Talsim run file for simulating an ASCII dataset
+    ''' </summary>
+    ''' <param name="runfile">The path to the run file to be written</param>
+    ''' <param name="path">The working directory for the simulation</param>
+    ''' <param name="system">The dataset name for the simulation</param>
+    Friend Shared Sub WriteRunFileASCII(runfile As String, path As String, system As String)
         'read the template run file
         Dim runfileTemplate As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim.run")
         If Not IO.File.Exists(runfileTemplate) Then
@@ -427,10 +436,10 @@ Public Class Talsim
         For Each line In lines
             If line.StartsWith("Path=") Then
                 'update the sim path
-                line = "Path=" & MyBase.WorkDir_Current
+                line = "Path=" & path
             ElseIf line.StartsWith("System=") Then
                 'update the dataset name
-                line = "System=" & MyBase.Datensatz
+                line = "System=" & system
             End If
             strwrite.WriteLine(line)
         Next
