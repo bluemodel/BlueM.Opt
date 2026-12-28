@@ -60,7 +60,7 @@
   <Project Path="source/OptResult/BlueM.Opt.OptResult.vbproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="BlueM.Wave/source/Wave.vbproj">
+  <Project Path="source/BlueM.Wave/source/Wave.vbproj">
     <Platform Project="x64" />
   </Project>
 </Solution>

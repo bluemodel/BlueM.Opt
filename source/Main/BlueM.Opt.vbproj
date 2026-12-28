@@ -51,7 +51,7 @@ Included simulation models:
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\BlueM.Wave\source\Wave.vbproj">
+    <ProjectReference Include="..\BlueM.Wave\source\Wave.vbproj">
       <Project>{ce4132a2-2e2f-4f54-b66d-1baa928d499e}</Project>
       <Name>Wave</Name>
     </ProjectReference>

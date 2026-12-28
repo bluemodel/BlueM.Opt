@@ -29,7 +29,7 @@ jobs:
       - name: Copy TeeChart license file
         run: |
           copy ${{ steps.teechart-license.outputs.file }} "source\Main\My Project\TeeChart.licenses"
-          copy ${{ steps.teechart-license.outputs.file }} "BlueM.Wave\source\My Project\TeeChart.licenses"
+          copy ${{ steps.teechart-license.outputs.file }} "source\BlueM.Wave\source\My Project\TeeChart.licenses"
           copy ${{ steps.teechart-license.outputs.file }} "source\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
 
       - name: Build BlueM.Opt

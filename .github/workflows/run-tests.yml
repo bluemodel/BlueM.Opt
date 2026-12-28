@@ -19,7 +19,7 @@ jobs:
       - name: Create empty TeeChart license file
         run: |
           copy /Y nul > "source\Main\My Project\TeeChart.licenses"
-          copy /Y nul > "BlueM.Wave\source\My Project\TeeChart.licenses"
+          copy /Y nul > "source\BlueM.Wave\source\My Project\TeeChart.licenses"
           copy /Y nul > "source\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
         shell: cmd
 
