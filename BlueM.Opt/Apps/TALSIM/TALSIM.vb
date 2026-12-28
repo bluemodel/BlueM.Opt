@@ -26,6 +26,7 @@ Public Class Talsim
     Inherits Sim
 
     Private ReadOnly exe_path As String
+    Public ReadOnly TalsimVersion As String
 
     ''' <summary>
     ''' List of result file extensions to use (e.g. "WEL", "KTR.WEL", "CHLO.WEL", "WBL", etc.)
@@ -68,32 +69,30 @@ Public Class Talsim
     '########
 
     ''' <summary>
-    ''' Konstruktor
+    ''' Constructor
     ''' </summary>
-    Public Sub New()
+    ''' <param name="talsimExePath">Optional path to the Talsim executable, if not provided, the default path will be used</param>
+    Public Sub New(Optional talsimExePath As String = Nothing)
 
         Call MyBase.New()
 
-        'Daten belegen
-        '-------------
+        'initialize data structures
         Me.resultFiles = New List(Of String)
 
-        'Pfad zu talsimw64.exe bestimmen
-        '-------------------------------
-        'attempt to get exe_path from UserSettings
-        exe_path = My.Settings.TALSIM_path
-
-        If Not IO.File.Exists(exe_path) Then
-            'use default location instead
+        'set path to Talsim executable
+        If Not IsNothing(talsimExePath) Then
+            exe_path = talsimExePath
+        Else
+            'use default path (TALSIM\talsimw64.exe in the application startup directory)
             exe_path = IO.Path.Combine(Application.StartupPath(), "TALSIM\talsimw64.exe")
-            If My.Settings.TALSIM_path.Trim() <> "" Then
-                MsgBox($"UserSetting for TALSIM_path {My.Settings.TALSIM_path} was not found.{Constants.eol}Using default {exe_path} instead.", MsgBoxStyle.Information)
-            End If
         End If
 
         If Not IO.File.Exists(exe_path) Then
-            Throw New Exception(exe_path & " not found!")
+            Throw New Exception($"Talsim executable {exe_path} not found!")
         End If
+
+        Me.TalsimVersion = Talsim5.getTalsimVersion(exe_path)
+        Log.AddMessage(levels.info, $"Using Talsim.Engine version {Me.TalsimVersion}")
 
     End Sub
 
@@ -271,7 +270,7 @@ Public Class Talsim
 
             'write the path to the dataset and the dataset name into a new run file
             'this is done for every simulation because the workdir may change
-            Dim runfile As String = IO.Path.Combine(IO.Path.GetDirectoryName(exe_path), "talsim.run")
+            Dim runfile As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim.run")
             If Not IO.File.Exists(runfile) Then
                 Throw New Exception(runfile & " not found!")
             End If

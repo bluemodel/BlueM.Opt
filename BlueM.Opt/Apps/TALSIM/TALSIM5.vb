@@ -15,9 +15,10 @@
 'You should have received a copy of the GNU General Public License
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
+Imports System.Text.RegularExpressions
 Imports System.Threading
-Imports Microsoft.Data.Sqlite
 Imports BlueM.Opt.Common
+Imports Microsoft.Data.Sqlite
 
 ''' <summary>
 ''' Class TALSIM5 for carrying out simulations using TALSIM5 (same simulation executable but different dataset format than TALSIM4)
@@ -27,6 +28,7 @@ Public Class Talsim5
     Inherits Sim
 
     Private ReadOnly exe_path As String
+    Public ReadOnly TalsimVersion As String
     Private scenarioId As Integer
     Private simulationId As Integer
     Private timeseriesPath As String
@@ -92,34 +94,74 @@ Public Class Talsim5
     End Property
 
     ''' <summary>
-    ''' Konstruktor
+    ''' Constructor
     ''' </summary>
-    Public Sub New()
+    ''' <param name="talsimExePath">Optional path to the Talsim executable, if not provided, the default path will be used</param>
+    Public Sub New(Optional talsimExePath As String = Nothing)
 
         Call MyBase.New()
 
-        'Daten belegen
-        '-------------
+        'initialize data structures
         Me.resultFiles = New List(Of String)
 
-        'Pfad zu talsimw64.exe bestimmen
-        '-------------------------------
-        'attempt to get exe_path from UserSettings
-        exe_path = My.Settings.TALSIM_path
-
-        If Not IO.File.Exists(exe_path) Then
-            'use default location instead
+        'set path to Talsim executable
+        If Not IsNothing(talsimExePath) Then
+            exe_path = talsimExePath
+        Else
+            'use default path (TALSIM\talsimw64.exe in the application startup directory)
             exe_path = IO.Path.Combine(Application.StartupPath(), "TALSIM\talsimw64.exe")
-            If My.Settings.TALSIM_path.Trim() <> "" Then
-                MsgBox($"UserSetting for TALSIM_path {My.Settings.TALSIM_path} was not found.{Constants.eol}Using default {exe_path} instead.", MsgBoxStyle.Information)
-            End If
         End If
 
         If Not IO.File.Exists(exe_path) Then
-            Throw New Exception(exe_path & " not found!")
+            Throw New Exception($"Talsim executable {exe_path} not found!")
         End If
+
+        Me.TalsimVersion = getTalsimVersion(exe_path)
+        Log.AddMessage(levels.info, $"Using Talsim version {Me.TalsimVersion}")
 
     End Sub
+
+    ''' <summary>
+    ''' Get Talsim version information
+    ''' </summary>
+    ''' <param name="exePath">Path to the Talsim executable</param>
+    ''' <returns></returns>
+    Friend Shared Function getTalsimVersion(exePath As String) As String
+
+        'Dim versionInfo As FileVersionInfo = FileVersionInfo.GetVersionInfo(exePath) ' I wish!
+
+        Dim talsimVersion As String = "unknown"
+
+        Try
+            Dim changelogPath As String = IO.Path.Combine(IO.Path.GetDirectoryName(exePath), "TALSIM.CHANGELOG")
+            If Not IO.File.Exists(changelogPath) Then
+                Throw New Exception($"Talsim changelog file {changelogPath} not found!")
+            End If
+            Using strReader As New IO.StreamReader(changelogPath)
+                Dim line As String = strReader.ReadLine()
+                Do
+                    line = strReader.ReadLine()
+                    If line.StartsWith("Version") Then
+                        Dim m As Match = Regex.Match(line, "Version\s+(\d+\.\d+\.\d+(-.+)?)")
+                        If Not m.Success Then
+                            Throw New Exception($"Unable to parse Talsim version info from line {line}!")
+                        End If
+                        talsimVersion = m.Groups(1).Value
+                        Exit Do
+                    End If
+                    If strReader.EndOfStream Then
+                        Throw New Exception("Unable to find Talsim version info in changelog file!")
+                        Exit Do
+                    End If
+                Loop
+            End Using
+        Catch ex As Exception
+            Log.AddMessage(levels.error, $"Error occurred while reading Talsim version info: {ex.Message}")
+        End Try
+
+        Return talsimVersion
+
+    End Function
 
     ''' <summary>
     ''' TALSIM Simulationen vorbereiten
@@ -270,7 +312,7 @@ Public Class Talsim5
 
             'write the required settings into a new run file
             'this is done for every simulation because the workdir may change
-            Dim runfile As String = IO.Path.Combine(IO.Path.GetDirectoryName(exe_path), "talsim5.run")
+            Dim runfile As String = IO.Path.Combine(Application.StartupPath, "TALSIM", "talsim5.run")
             If Not IO.File.Exists(runfile) Then
                 Throw New Exception(runfile & " not found!")
             End If

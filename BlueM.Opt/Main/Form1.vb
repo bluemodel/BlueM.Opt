@@ -367,6 +367,9 @@ Partial Public Class Form1
             'Sim1 zerstören
             Me.Sim1?.Dispose()
 
+            'deactivate Talsim engine button
+            Me.Button_TalsimEngine.Enabled = False
+
             'Start Button deaktivieren
             Me.Button_Start.Enabled = False
 
@@ -407,13 +410,33 @@ Partial Public Class Form1
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
                     'Objekt der Klasse Talsim initialisieren
-                    Sim1 = New BlueM.Opt.Apps.Talsim()
+                    If My.Settings.TalsimEnginePath <> "" Then
+                        'use engine stored in user settings
+                        Sim1 = New BlueM.Opt.Apps.Talsim(My.Settings.TalsimEnginePath)
+                    Else
+                        'use default engine
+                        Sim1 = New BlueM.Opt.Apps.Talsim()
+                    End If
+
+                    'update Talsim engine button
+                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim).TalsimVersion}. Click to select different engine.")
+                    Me.Button_TalsimEngine.Enabled = True
 
                 Case ANW_TALSIM5 'Anwendung TALSIM5
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
                     'Objekt der Klasse Talsim5 initialisieren
-                    Sim1 = New BlueM.Opt.Apps.Talsim5()
+                    If My.Settings.TalsimEnginePath <> "" Then
+                        'use engine stored in user settings
+                        Sim1 = New BlueM.Opt.Apps.Talsim5(My.Settings.TalsimEnginePath)
+                    Else
+                        'use default engine
+                        Sim1 = New BlueM.Opt.Apps.Talsim5()
+                    End If
+
+                    'update Talsim engine button
+                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim5).TalsimVersion}. Click to select different engine.")
+                    Me.Button_TalsimEngine.Enabled = True
 
                 Case ANW_TESTPROBLEMS 'Anwendung Testprobleme
                     'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -572,7 +595,7 @@ Partial Public Class Form1
     ''' <summary>
     ''' Arbeitsverzeichnis/Datensatz auswählen (nur Sim-Anwendungen)
     ''' </summary>
-    Private Sub Datensatz_browse(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles Button_BrowseDatensatz.Click
+    Private Sub Datensatz_browse(ByVal sender As Object, ByVal e As EventArgs) Handles Button_BrowseDatensatz.Click
 
         Dim DiagResult As DialogResult
         Dim pfad As String
@@ -2144,4 +2167,31 @@ Partial Public Class Form1
         MyBase.Finalize()
     End Sub
 
+    ''' <summary>
+    ''' Handles button for selecting a Talsim engine clicked.
+    ''' Opens a file open dialog for selecting a Talsim executable and initializes the Sim1 object with the selected engine.
+    ''' </summary>
+    ''' <param name="sender"></param>
+    ''' <param name="e"></param>
+    Private Sub Button_TalsimEngine_Click(sender As Object, e As EventArgs) Handles Button_TalsimEngine.Click
+        Me.OpenFileDialog1.Title = "Select Talsim.Engine"
+        Me.OpenFileDialog1.Filter = "Talsim engine (*.exe)|*.exe"
+        Dim dlgResult As DialogResult = Me.OpenFileDialog1.ShowDialog()
+        If dlgResult = DialogResult.OK Then
+            Dim talsimEnginePath As String = Me.OpenFileDialog1.FileName
+            Select Case Me.Anwendung
+                Case ANW_TALSIM
+                    Me.Sim1 = New BlueM.Opt.Apps.Talsim(talsimEnginePath)
+                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim).TalsimVersion}. Click to select different engine.")
+                Case ANW_TALSIM5
+                    Me.Sim1 = New BlueM.Opt.Apps.Talsim5(talsimEnginePath)
+                    Me.ToolTip1.SetToolTip(Me.Button_TalsimEngine, $"Using Talsim.Engine version {CType(Sim1, BlueM.Opt.Apps.Talsim5).TalsimVersion}. Click to select different engine.")
+                Case Else
+                    Throw New NotImplementedException($"Selecting a Talsim.Engine is not implemented for application type {Me.Anwendung}.")
+            End Select
+            'save user setting for Talsim engine path
+            My.Settings.TalsimEnginePath = talsimEnginePath
+            My.Settings.Save()
+        End If
+    End Sub
 End Class
