@@ -92,6 +92,7 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Steema.TeeChart.NET" Version="6.2026.12.17" />
     <ProjectReference Include="..\..\Apps\BlueM.Opt.Apps.vbproj">
       <Project>{2DCFE99E-CBFE-4CCC-93E7-A6D628B16DEC}</Project>
       <Name>BlueM.Opt.Apps</Name>
