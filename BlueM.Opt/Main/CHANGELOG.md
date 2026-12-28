@@ -7,6 +7,7 @@ NEW:
 * Added new test problems G01 and SingleObjectiveConstraint for testing single objective optimization with constraints
 
 CHANGED:
+* Simulations are now carried out in the user's temp directory and deleted when BlueM.Opt is closed (does not affect selected solution folders) #273
 * Upgraded from .NET Framework 4.8 to .NET 10
 * Updated BlueM.Wave to v3.1.1
  

@@ -74,8 +74,8 @@ Public Class TalsimThread
             filestr.Close()
 
             'write a new run file
-            Dim runfilename As String = $"{Me.DS_Name}_{Me.Thread_ID}.run"
-            runfile = IO.Path.Combine(IO.Path.GetDirectoryName(TalsimThread.exe_path), runfilename)
+            Dim runfilename As String = $"{Me.DS_Name}.run"
+            runfile = IO.Path.Combine(Me.WorkFolder, runfilename)
             Dim strwrite As New IO.StreamWriter(runfile, False, Text.Encoding.GetEncoding("iso8859-1"))
             For Each line In lines
                 If line.StartsWith("Path=") Then
@@ -96,7 +96,7 @@ Public Class TalsimThread
             Dim proc As Process
             Dim startInfo As New ProcessStartInfo With {
                 .FileName = TalsimThread.exe_path,
-                .Arguments = runfilename,
+                .Arguments = runfile,
                 .UseShellExecute = True,
                 .WindowStyle = ProcessWindowStyle.Hidden,
                 .WorkingDirectory = IO.Path.GetDirectoryName(TalsimThread.exe_path)

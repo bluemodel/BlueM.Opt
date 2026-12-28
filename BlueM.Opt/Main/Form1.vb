@@ -2132,6 +2132,11 @@ Partial Public Class Form1
             'FormClosing abbrechen
             e.Cancel = True
         End If
+
+        'Delete any temporary simulation directories
+        If Not IsNothing(Me.Sim1) Then
+            Me.Sim1.deleteSimulationWorkDirs()
+        End If
     End Sub
 
     ''' <summary>
