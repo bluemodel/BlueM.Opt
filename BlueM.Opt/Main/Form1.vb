@@ -2169,7 +2169,8 @@ Partial Public Class Form1
 
     ''' <summary>
     ''' Handles button for selecting a Talsim engine clicked.
-    ''' Opens a file open dialog for selecting a Talsim executable and initializes the Sim1 object with the selected engine.
+    ''' Opens an open file dialog for selecting a Talsim executable and updates the Sim1 object with the selected engine.
+    ''' Also stores the selected engine path in user settings for future use.
     ''' </summary>
     ''' <param name="sender"></param>
     ''' <param name="e"></param>
