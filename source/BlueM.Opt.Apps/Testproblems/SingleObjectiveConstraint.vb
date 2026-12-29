@@ -16,7 +16,7 @@
 'along with this program. If not, see <https://www.gnu.org/licenses/>.
 '
 Imports BlueM.Opt.Common
-Imports BlueM.Opt.Diagramm
+Imports BlueM.Opt.Chart
 
 ''' <summary>
 ''' Single-objective constraint-selection regression problem: minimize x subject to x >= 0.5.
@@ -63,7 +63,7 @@ Public Class SingleObjectiveConstraint
 
     End Sub
 
-    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
+    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
 
         Dim serie As Steema.TeeChart.Styles.Points
         If Not ind.Is_Feasible Then

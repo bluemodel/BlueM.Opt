@@ -68,7 +68,7 @@ Partial Class Form1
         ToolStripMenuItem_Changelog = New ToolStripMenuItem()
         ToolStripMenuItem_About = New ToolStripMenuItem()
         StatusStrip1 = New StatusStrip()
-        Hauptdiagramm1 = New Diagramm.Hauptdiagramm()
+        Hauptdiagramm1 = New BlueM.Opt.Chart.Hauptdiagramm()
         EVO_Opt_Verlauf1 = New EVO_Opt_Verlauf()
         EVO_Einstellungen1 = New EVO_Einstellungen()
         ToolStripSeparator4 = New ToolStripSeparator()

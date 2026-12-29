@@ -52,7 +52,7 @@ Partial Public Class Scatterplot
         '
         Me.ToolStripButton_highlight.CheckOnClick = True
         Me.ToolStripButton_highlight.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image
-        Me.ToolStripButton_highlight.Image = Global.BlueM.Opt.Diagramm.My.Resources.Resources.crosshair
+        Me.ToolStripButton_highlight.Image = Global.BlueM.Opt.Chart.My.Resources.Resources.crosshair
         Me.ToolStripButton_highlight.ImageTransparentColor = System.Drawing.Color.Magenta
         Me.ToolStripButton_highlight.Name = "ToolStripButton_highlight"
         Me.ToolStripButton_highlight.Size = New System.Drawing.Size(23, 22)

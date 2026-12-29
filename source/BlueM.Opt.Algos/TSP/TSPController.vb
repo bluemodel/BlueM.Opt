@@ -30,7 +30,7 @@ Public Class TSPController
         End Get
     End Property
 
-    Private myHauptDiagramm As Diagramm.Hauptdiagramm
+    Private myHauptDiagramm As BlueM.Opt.Chart.Hauptdiagramm
     Private myProblem As Problem
     Private mySettings As Settings
     Private myProgress As Progress
@@ -46,7 +46,7 @@ Public Class TSPController
     ''' <param name="inputProgress"></param>
     ''' <param name="inputHptDiagramm"></param>
     ''' <remarks></remarks>
-    Public Sub Init(ByRef inputProblem As Problem, ByRef inputSettings As Settings, ByRef inputProgress As Progress, ByRef inputHptDiagramm As Diagramm.Hauptdiagramm) Implements IController.Init
+    Public Sub Init(ByRef inputProblem As Problem, ByRef inputSettings As Settings, ByRef inputProgress As Progress, ByRef inputHptDiagramm As BlueM.Opt.Chart.Hauptdiagramm) Implements IController.Init
         Me.myProblem = inputProblem
         Me.mySettings = inputSettings
         Me.myProgress = inputProgress

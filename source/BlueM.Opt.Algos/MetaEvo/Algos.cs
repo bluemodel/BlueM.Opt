@@ -46,10 +46,10 @@ namespace BlueM.Opt.Algos.MetaEvo
         int ChildsPerParent;
         int populationsize;
         int HJ_minimumstepsize;
-        BlueM.Opt.Diagramm.Monitor monitor1;
+        BlueM.Opt.Chart.Monitor monitor1;
         BlueM.Opt.Common.Settings settings;
 
-        public Algos(ref BlueM.Opt.Common.Settings settings_input, int individuum_id_input, ref BlueM.Opt.Diagramm.Monitor monitor_input)
+        public Algos(ref BlueM.Opt.Common.Settings settings_input, int individuum_id_input, ref BlueM.Opt.Chart.Monitor monitor_input)
         {
             individuum_id = individuum_id_input;
             monitor1 = monitor_input;

@@ -35,7 +35,7 @@ Public Class HJController
     Private myProblem As Problem
     Private mySettings As Settings
     Private myProgress As Progress 'TODO: Verlaufsanzeige für H&J
-    Private myHauptDiagramm As Diagramm.Hauptdiagramm
+    Private myHauptDiagramm As BlueM.Opt.Chart.Hauptdiagramm
 
     Private myAppType As ApplicationTypes
     Private WithEvents Sim1 As Apps.Sim
@@ -53,7 +53,7 @@ Public Class HJController
     Public Sub Init(ByRef inputProblem As Problem,
                     ByRef inputSettings As Settings,
                     ByRef inputProgress As Progress,
-                    ByRef inputHptDiagramm As Diagramm.Hauptdiagramm) Implements IController.Init
+                    ByRef inputHptDiagramm As BlueM.Opt.Chart.Hauptdiagramm) Implements IController.Init
 
         Me.myProblem = inputProblem
         Me.mySettings = inputSettings

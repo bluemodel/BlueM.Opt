@@ -87,12 +87,12 @@ Partial Public Class Form1
 
     'Dialoge
     Private WithEvents solutionDialog As SolutionDialog
-    Private WithEvents scatterplot1, scatterplot2 As BlueM.Opt.Diagramm.Scatterplot
-    Private WithEvents customPlot As BlueM.Opt.Diagramm.CustomPlot
+    Private WithEvents scatterplot1, scatterplot2 As BlueM.Opt.Chart.Scatterplot
+    Private WithEvents customPlot As BlueM.Opt.Chart.CustomPlot
 
     'Diagramme
-    Private WithEvents Hauptdiagramm1 As BlueM.Opt.Diagramm.Hauptdiagramm
-    Private WithEvents Monitor1 As BlueM.Opt.Diagramm.Monitor
+    Private WithEvents Hauptdiagramm1 As BlueM.Opt.Chart.Hauptdiagramm
+    Private WithEvents Monitor1 As BlueM.Opt.Chart.Monitor
 
     ''' <summary>
     ''' Form1 laden
@@ -102,7 +102,7 @@ Partial Public Class Form1
         Application.EnableVisualStyles()
 
         'Monitor zuweisen
-        Me.Monitor1 = BlueM.Opt.Diagramm.Monitor.getInstance()
+        Me.Monitor1 = BlueM.Opt.Chart.Monitor.getInstance()
         'Monitor zentrieren
         Me.Monitor1.Location = New Drawing.Point(Me.Location.X + Me.Width / 2 - Me.Monitor1.Width / 2, Me.Location.Y + Me.Height / 2 - Me.Monitor1.Height / 2)
         'Add handler for log messages
@@ -1227,7 +1227,7 @@ Partial Public Class Form1
     Private Sub PrepareDiagramm()
 
         Dim i, j, tmpZielindex() As Integer
-        Dim Achse As BlueM.Opt.Diagramm.Diagramm.Achse
+        Dim Achse As BlueM.Opt.Chart.Diagramm.Achse
         Dim Achsen As New Collection
 
         ReDim tmpZielindex(2)                       'Maximal 3 Achsen
@@ -1421,9 +1421,9 @@ Partial Public Class Form1
 
         'gucken, welches Scatterplot noch frei ist
         If IsNothing(Me.scatterplot1) OrElse Not Me.scatterplot1.Visible Then
-            Me.scatterplot1 = New BlueM.Opt.Diagramm.Scatterplot(Me.mProblem, Sim1.OptResult, Sim1.OptResultRef)
+            Me.scatterplot1 = New BlueM.Opt.Chart.Scatterplot(Me.mProblem, Sim1.OptResult, Sim1.OptResultRef)
         ElseIf IsNothing(Me.scatterplot2) OrElse Not Me.scatterplot2.Visible Then
-            Me.scatterplot2 = New BlueM.Opt.Diagramm.Scatterplot(Me.mProblem, Sim1.OptResult, Sim1.OptResultRef)
+            Me.scatterplot2 = New BlueM.Opt.Chart.Scatterplot(Me.mProblem, Sim1.OptResult, Sim1.OptResultRef)
         Else
             Cursor = Cursors.Default
             MsgBox($"There are already two scatterplot matrices open!{Constants.eol}Please close at least one of them first!", MsgBoxStyle.Information)
@@ -1441,7 +1441,7 @@ Partial Public Class Form1
     Private Sub showCustomPlot(sender As Object, e As EventArgs) Handles ToolStripButton_CustomPlot.Click
 
         If IsNothing(Me.customPlot) Then
-            Me.customPlot = New BlueM.Opt.Diagramm.CustomPlot(Me.mProblem, Sim1.OptResult)
+            Me.customPlot = New BlueM.Opt.Chart.CustomPlot(Me.mProblem, Sim1.OptResult)
         Else
             Me.customPlot.UpdateData(Sim1.OptResult)
 
@@ -1812,7 +1812,7 @@ Partial Public Class Form1
                     'Achsen
                     '------
                     Dim Achsen As New Collection
-                    Dim tmpAchse As BlueM.Opt.Diagramm.Diagramm.Achse
+                    Dim tmpAchse As BlueM.Opt.Chart.Diagramm.Achse
                     tmpAchse.Automatic = True
                     If Me.Hauptdiagramm1.ZielIndexZ = -1 And Me.Hauptdiagramm1.ZielIndexY = -1 Then
                         'Single-objective

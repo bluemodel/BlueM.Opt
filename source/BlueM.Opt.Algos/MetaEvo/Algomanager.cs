@@ -30,7 +30,7 @@ namespace BlueM.Opt.Algos.MetaEvo
         BlueM.Opt.Common.Settings settings;
         public BlueM.Opt.Common.Individuum_MetaEvo[] genpool;
         BlueM.Opt.Common.Individuum_MetaEvo[] wastepool;
-        BlueM.Opt.Diagramm.Monitor monitor1;
+        BlueM.Opt.Chart.Monitor monitor1;
         public Algos algos;
         bool firstrun = true;
         public BlueM.Opt.MO_Indicators.Solutionvolume2 solutionvolume;
@@ -47,7 +47,7 @@ namespace BlueM.Opt.Algos.MetaEvo
         public Algomanager(ref BlueM.Opt.Common.Problem prob_input, ref BlueM.Opt.Common.Settings settings_input, int individuumnumber_input)
         {
             settings = settings_input;
-            monitor1 = BlueM.Opt.Diagramm.Monitor.getInstance();
+            monitor1 = BlueM.Opt.Chart.Monitor.getInstance();
             localausgabe = "";
             localausgabe2 = "";
             localcounter = settings.MetaEvo.NumberResults;

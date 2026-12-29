@@ -32,7 +32,7 @@ namespace BlueM.Opt.Algos.MetaEvo
         MySqlConnection mycon;
         MySqlCommand myCommand;
         MySqlDataReader myReader;
-        BlueM.Opt.Diagramm.Monitor monitor1;
+        BlueM.Opt.Chart.Monitor monitor1;
 
         readonly Network network1;
 
@@ -893,7 +893,7 @@ namespace BlueM.Opt.Algos.MetaEvo
 
         //### Hauptprogramm ### Berechnet eine Generation im Netzwerk
 
-        public bool calculate_by_clients(ref BlueM.Opt.Common.Individuum_MetaEvo[] generation_input, ref BlueM.Opt.Diagramm.Hauptdiagramm hauptdiagramm_input, ref BlueM.Opt.Common.Progress progress_input, ref bool stopped)
+        public bool calculate_by_clients(ref BlueM.Opt.Common.Individuum_MetaEvo[] generation_input, ref BlueM.Opt.Chart.Hauptdiagramm hauptdiagramm_input, ref BlueM.Opt.Common.Progress progress_input, ref bool stopped)
         {
             int individuums_ready = 0;
             int individuums_ready_now = 0;

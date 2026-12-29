@@ -36,8 +36,8 @@ Public Class ESController
     Private myProblem As Problem
     Private mySettings As Settings
     Private myProgress As Progress
-    Private myMonitor As Diagramm.Monitor
-    Private myHauptDiagramm As Diagramm.Hauptdiagramm
+    Private myMonitor As BlueM.Opt.Chart.Monitor
+    Private myHauptDiagramm As BlueM.Opt.Chart.Hauptdiagramm
 
     Private myAppType As ApplicationTypes
     Private WithEvents Sim1 As Apps.Sim
@@ -61,14 +61,14 @@ Public Class ESController
     Public Sub Init(ByRef inputProblem As Problem,
                     ByRef inputSettings As Settings,
                     ByRef inputProgress As Progress,
-                    ByRef inputHptDiagramm As Diagramm.Hauptdiagramm) Implements IController.Init
+                    ByRef inputHptDiagramm As BlueM.Opt.Chart.Hauptdiagramm) Implements IController.Init
 
         Me.myProblem = inputProblem
         Me.mySettings = inputSettings
         Me.myProgress = inputProgress
         Me.myHauptDiagramm = inputHptDiagramm
 
-        Me.myMonitor = Diagramm.Monitor.getInstance()
+        Me.myMonitor = BlueM.Opt.Chart.Monitor.getInstance()
 
     End Sub
 

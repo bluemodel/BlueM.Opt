@@ -73,7 +73,7 @@ Public Class Ackley
     ''' Initializes the diagram for this problem
     ''' </summary>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
+    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
 
         Dim n As Integer
         Dim x, y As Double
@@ -81,7 +81,7 @@ Public Class Ackley
         Dim ArrayY() As Double
         Dim ArrayZ() As Double
         Dim achsen As Collection
-        Dim achse As BlueM.Opt.Diagramm.Diagramm.Achse
+        Dim achse As BlueM.Opt.Chart.Diagramm.Achse
 
         Dim paramMin As Double = -5.0
         Dim paramMax As Double = 5.0
@@ -176,7 +176,7 @@ Public Class Ackley
     ''' <param name="ind">solution</param>
     ''' <param name="ipop">population number (0-based)</param>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
+    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
 
         Dim x As Double = ind.OptParameter(0).RWert
         Dim y As Double = ind.OptParameter(1).RWert

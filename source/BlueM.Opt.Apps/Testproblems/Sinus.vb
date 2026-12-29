@@ -65,7 +65,7 @@ Public Class Sinus
     ''' Initializes the diagram for this problem
     ''' </summary>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
+    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
 
         Dim array_x() As Double
         Dim array_y() As Double
@@ -73,7 +73,7 @@ Public Class Sinus
         Dim Unterteilung_X As Double
         Dim serie As Steema.TeeChart.Styles.Line
         Dim achsen As Collection
-        Dim achse As BlueM.Opt.Diagramm.Diagramm.Achse
+        Dim achse As BlueM.Opt.Chart.Diagramm.Achse
 
         'Achsen vorbereiten
         '------------------
@@ -137,7 +137,7 @@ Public Class Sinus
     ''' <param name="ind">solution</param>
     ''' <param name="ipop">population number (0-based)</param>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Diagramm.Hauptdiagramm)
+    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
 
         Dim array_x() As Double
         Dim array_y() As Double
