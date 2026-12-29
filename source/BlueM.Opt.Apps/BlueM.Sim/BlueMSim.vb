@@ -21,7 +21,7 @@ Imports BlueM.DllAdapter
 
 ''' <summary>
 ''' Klasse BlueMSim
-''' Funktionen zur Kontrolle von BlueMSim
+''' Funktionen zur Kontrolle von BlueM.Sim
 ''' </summary>
 Public Class BlueMSim
     Inherits Sim
@@ -85,7 +85,7 @@ Public Class BlueMSim
 
         'Pfad zu BlueM.DLL bestimmen
         '---------------------------
-        dll_path = IO.Path.Combine(Application.StartupPath(), "BlueM\BlueM.Sim.dll")
+        dll_path = IO.Path.Combine(Application.StartupPath(), "BlueM.Sim", "BlueM.Sim.dll")
 
         If Not IO.File.Exists(dll_path) Then
             Throw New Exception("BlueM.Sim.dll nicht gefunden!")
@@ -226,7 +226,7 @@ Public Class BlueMSim
     End Function
 
     ''' <summary>
-    ''' BlauesModell ausführen (simulieren)
+    ''' BlueM.Sim ausführen (simulieren)
     ''' Startet einen neuen Thread und übergibt ihm die Child ID
     ''' </summary>
     Protected Overrides Function launchSim(ByVal Thread_ID As Integer, ByVal Child_ID As Integer) As Boolean
@@ -247,7 +247,7 @@ Public Class BlueMSim
     End Function
 
     ''' <summary>
-    ''' BlueM ohne Thread ausführen
+    ''' BlueM.Sim ohne Thread ausführen
     ''' </summary>
     Protected Overrides Function launchSim() As Boolean
 

@@ -45,7 +45,7 @@
   <ItemGroup>
     <Reference Include="BlueM.DllAdapter, Version=0.9.7.2489, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>BlueM\x64\BlueM.DllAdapter.dll</HintPath>
+      <HintPath>BlueM.Sim\x64\BlueM.DllAdapter.dll</HintPath>
       <Private>True</Private>
     </Reference>
   </ItemGroup>
@@ -59,8 +59,8 @@
     <Import Include="System.Windows.Forms" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="BlueM\BlueM.vb" />
-    <Compile Include="BlueM\BlueMThread.vb" />
+    <Compile Include="BlueM.Sim\BlueMSim.vb" />
+    <Compile Include="BlueM.Sim\BlueMSimThread.vb" />
     <Compile Include="My Project\AssemblyInfo.vb" />
     <Compile Include="My Project\Application.Designer.vb">
       <AutoGen>True</AutoGen>
@@ -145,10 +145,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="BlueM\x64\BlueM.DllAdapter.dll" />
-    <Content Include="BlueM\x64\BlueM.Sim.dll" />
-    <Content Include="BlueM\x64\BLUEM.SIM_RELEASE-NOTES.txt" />
-    <Content Include="BlueM\x64\libifcoremd.dll" />
+    <Content Include="BlueM.Sim\x64\BlueM.DllAdapter.dll" />
+    <Content Include="BlueM.Sim\x64\BlueM.Sim.dll" />
+    <Content Include="BlueM.Sim\x64\BLUEM.SIM_RELEASE-NOTES.txt" />
+    <Content Include="BlueM.Sim\x64\libifcoremd.dll" />
     <Content Include="TALSIM\sqlite3.dll">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
