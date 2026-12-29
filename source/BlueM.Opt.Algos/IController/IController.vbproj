@@ -100,7 +100,7 @@
       <Project>{CAA1CE91-0973-4BE7-9BD8-16B5D40BC93C}</Project>
       <Name>BlueM.Opt.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\..\BlueM.Opt.Diagramm\BlueM.Opt.Diagramm.vbproj">
+    <ProjectReference Include="..\..\BlueM.Opt.Chart\BlueM.Opt.Diagramm.vbproj">
       <Project>{4382061b-f0df-4d7d-9a09-306c940d19a5}</Project>
       <Name>BlueM.Opt.Diagramm</Name>
     </ProjectReference>

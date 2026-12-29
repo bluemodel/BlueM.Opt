@@ -48,7 +48,7 @@
   <Project Path="source/BlueM.Opt.Common/BlueM.Opt.Common.vbproj">
     <Platform Project="x64" />
   </Project>
-  <Project Path="source/BlueM.Opt.Diagramm/BlueM.Opt.Diagramm.vbproj">
+  <Project Path="source/BlueM.Opt.Chart/BlueM.Opt.Diagramm.vbproj">
     <Platform Project="x64" />
   </Project>
   <Project Path="source/BlueM.Opt/BlueM.Opt.vbproj">
