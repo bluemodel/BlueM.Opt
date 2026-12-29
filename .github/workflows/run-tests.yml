@@ -18,17 +18,17 @@ jobs:
 
       - name: Create empty TeeChart license file
         run: |
-          copy /Y nul > "BlueM.Opt\Main\My Project\TeeChart.licenses"
-          copy /Y nul > "BlueM.Wave\source\My Project\TeeChart.licenses"
-          copy /Y nul > "BlueM.Opt\Tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
+          copy /Y nul > "source\BlueM.Opt\My Project\TeeChart.licenses"
+          copy /Y nul > "source\BlueM.Wave\source\My Project\TeeChart.licenses"
+          copy /Y nul > "tests\SensiPlot_ParameterSampling\My Project\TeeChart.licenses"
         shell: cmd
 
       - name: Build and test BlueM.Opt.Tests
-        run: dotnet test --project BlueM.Opt\Tests\BlueM.Opt.Tests\BlueM.Opt.Tests.vbproj
+        run: dotnet test --project tests\BlueM.Opt.Tests\BlueM.Opt.Tests.vbproj
 
       - name: Upload test results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: test-results
-          path: BlueM.Opt\Tests\BlueM.Opt.Tests\TestResults
+          path: tests\BlueM.Opt.Tests\TestResults
