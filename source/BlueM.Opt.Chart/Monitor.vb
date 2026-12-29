@@ -33,12 +33,12 @@ Partial Public Class Monitor
     Public Event MonitorClosed()
     Public Event MonitorOpened()
 
-    Private _diag As Diagramm
+    Private _diag As Chart
 
     ''' <summary>
     ''' Das Monitordiagramm
     ''' </summary>
-    Public ReadOnly Property Diag As Diagramm
+    Public ReadOnly Property Diag As Chart
         Get
             Return _diag
         End Get

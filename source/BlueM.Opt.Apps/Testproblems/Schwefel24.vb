@@ -61,14 +61,14 @@ Public Class Schwefel24
     ''' Initializes the diagram for this problem
     ''' </summary>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim Ausgangswert As Double
         Dim i As Integer
         Dim X() As Double
         Dim colorline1 As Steema.TeeChart.Tools.ColorLine
         Dim achsen As Collection
-        Dim achse As BlueM.Opt.Chart.Diagramm.Achse
+        Dim achse As BlueM.Opt.Chart.Chart.Achse
 
         'Ausgangswert berechnen
         ReDim X(Me.mAnzOptPara)
@@ -133,7 +133,7 @@ Public Class Schwefel24
     ''' <param name="ind">solution</param>
     ''' <param name="ipop">population number (0-based)</param>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim serie = Diag.getSeriesPoint("Population " & ipop + 1)
         serie.Add(ind.ID, ind.Objectives(0))

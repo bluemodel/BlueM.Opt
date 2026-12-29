@@ -21,8 +21,8 @@ Imports BlueM.Opt.Common
 ''' <summary>
 ''' Diagramm zeigt Lösungen (Individuen) im Lösungsraum an
 ''' </summary>
-Public Class Hauptdiagramm
-    Inherits Diagramm
+Public Class MainChart
+    Inherits Chart
 
     'lokale Referenz auf Settings
     Private mSettings As Settings
@@ -41,7 +41,7 @@ Public Class Hauptdiagramm
     ''' </summary>
     Public Sub DiagInitialise(ByVal Titel As String, ByVal Achsen As Collection, ByRef prob As Problem)
 
-        Dim xachse, yachse, zachse As Diagramm.Achse
+        Dim xachse, yachse, zachse As Chart.Achse
 
         'Problem speichern
         Me.mProblem = prob

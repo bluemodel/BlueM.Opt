@@ -62,13 +62,13 @@ Public Class ZitzlerDebT1
     ''' Initializes the diagram for this problem
     ''' </summary>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim j As Integer
         Dim title As String
         Dim serie As Steema.TeeChart.Styles.Line
         Dim achsen As Collection
-        Dim xachse, yachse As BlueM.Opt.Chart.Diagramm.Achse
+        Dim xachse, yachse As BlueM.Opt.Chart.Chart.Achse
 
         'Achsen
         '------
@@ -135,7 +135,7 @@ Public Class ZitzlerDebT1
     ''' <param name="ind">solution</param>
     ''' <param name="ipop">population number (0-based)</param>
     ''' <param name="Diag">chart</param>
-    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim serie = Diag.getSeriesPoint("Population", "Orange", Steema.TeeChart.Styles.PointerStyles.Circle, 2)
         serie.Add(ind.Objectives(0), ind.Objectives(1))

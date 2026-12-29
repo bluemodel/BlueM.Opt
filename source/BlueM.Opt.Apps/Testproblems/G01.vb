@@ -51,10 +51,10 @@ Public Class G01
 
     End Sub
 
-    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overrides Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim achsen As New Collection()
-        Dim achse As BlueM.Opt.Chart.Diagramm.Achse
+        Dim achse As BlueM.Opt.Chart.Chart.Achse
 
         achse.Title = "Evaluation"
         achse.Automatic = True
@@ -94,7 +94,7 @@ Public Class G01
 
     End Sub
 
-    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim serie As Steema.TeeChart.Styles.Points
         If Not ind.Is_Feasible Then

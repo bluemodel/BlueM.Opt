@@ -46,7 +46,7 @@ namespace BlueM.Opt.Algos.MetaEvo
         BlueM.Opt.Common.Individuum_MetaEvo[] generation;
         BlueM.Opt.Common.Progress progress1;
 
-        BlueM.Opt.Chart.Hauptdiagramm hauptdiagramm1;
+        BlueM.Opt.Chart.MainChart hauptdiagramm1;
 
         Networkmanager networkmanager;
         Algomanager algomanager;
@@ -68,7 +68,7 @@ namespace BlueM.Opt.Algos.MetaEvo
         /// <param name="settings_input">die Einstellungen</param>
         /// <param name="progress1_input">der Verlauf</param>
         /// <param name="hauptdiagramm_input">das Hauptdiagramm</param>
-        public void Init(ref BlueM.Opt.Common.Problem prob_input, ref BlueM.Opt.Common.Settings settings_input, ref BlueM.Opt.Common.Progress progress1_input, ref BlueM.Opt.Chart.Hauptdiagramm hauptdiagramm_input)  
+        public void Init(ref BlueM.Opt.Common.Problem prob_input, ref BlueM.Opt.Common.Settings settings_input, ref BlueM.Opt.Common.Progress progress1_input, ref BlueM.Opt.Chart.MainChart hauptdiagramm_input)  
         {
             //Daten einlesen
             this.prob = prob_input;

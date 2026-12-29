@@ -22,7 +22,7 @@ Imports BlueM.Opt.Common
 ''' Klasse stellt Diagrammfunktionalitäten zur Verfügung
 ''' </summary>
 ''' <remarks>Erweiterung der Klasse Steema.TeeChart.TChart</remarks>
-Public Class Diagramm
+Public Class Chart
     Inherits Steema.TeeChart.TChart
 
     Public Structure Achse

@@ -28,7 +28,7 @@ Partial Public Class Scatterplot
     'Das Problem
     Private ReadOnly mProblem As Problem
 
-    Private Diags(,) As Diagramm
+    Private Diags(,) As Chart
     Private NearestPointTools(,) As Steema.TeeChart.Tools.NearestPoint
     Private dimension As Integer
     Private ReadOnly OptResult, OptResultRef As OptResult.OptResult
@@ -202,7 +202,7 @@ Partial Public Class Scatterplot
             For j = 0 To Me.dimension - 1
 
                 'Neues Diagramm erstellen
-                Me.Diags(i, j) = New Diagramm()
+                Me.Diags(i, j) = New Chart()
                 Me.matrix.Controls.Add(Me.Diags(i, j), i, j)
 
                 With Me.Diags(i, j)
@@ -436,7 +436,7 @@ Partial Public Class Scatterplot
     ''' </summary>
     ''' <param name="diag"></param>
     ''' <param name="e"></param>
-    Private Sub OnChartMouseEnter(diag As Diagramm, e As EventArgs)
+    Private Sub OnChartMouseEnter(diag As Chart, e As EventArgs)
         If Not HighlightingIsActive Then
             Exit Sub
         End If
@@ -458,7 +458,7 @@ Partial Public Class Scatterplot
     ''' </summary>
     ''' <param name="diag"></param>
     ''' <param name="e"></param>
-    Private Sub OnChartMouseLeave(diag As Diagramm, e As EventArgs)
+    Private Sub OnChartMouseLeave(diag As Chart, e As EventArgs)
         If Not HighlightingIsActive Then
             Exit Sub
         End If
@@ -503,7 +503,7 @@ Partial Public Class Scatterplot
             For j = 0 To Me.dimension - 1
 
                 'Neues Diagramm erstellen
-                Me.Diags(i, j) = New Diagramm()
+                Me.Diags(i, j) = New Chart()
                 Me.matrix.Controls.Add(Me.Diags(i, j), i, j)
 
                 With Me.Diags(i, j)

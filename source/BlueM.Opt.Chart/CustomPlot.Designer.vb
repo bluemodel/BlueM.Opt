@@ -28,7 +28,7 @@ Partial Class CustomPlot
         Label1 = New Label()
         Label2 = New Label()
         ComboBox_ObjectiveFunctions = New ComboBox()
-        Diag = New Diagramm()
+        Diag = New Chart()
         SuspendLayout()
         ' 
         ' ComboBox_OptParameters
@@ -1180,5 +1180,5 @@ Partial Class CustomPlot
     Friend WithEvents Label1 As System.Windows.Forms.Label
     Friend WithEvents Label2 As System.Windows.Forms.Label
     Friend WithEvents ComboBox_ObjectiveFunctions As System.Windows.Forms.ComboBox
-    Friend WithEvents Diag As Diagramm
+    Friend WithEvents Diag As Chart
 End Class

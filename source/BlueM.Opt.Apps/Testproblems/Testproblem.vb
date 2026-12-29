@@ -68,11 +68,11 @@ Public MustInherit Class Testproblem
     ''' Initialize the chart for this problem
     ''' </summary>
     ''' <param name="Diag">chart</param>
-    Public Overridable Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overridable Sub InitializeChart(ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim title As String
         Dim achsen As Collection
-        Dim xachse, yachse As BlueM.Opt.Chart.Diagramm.Achse
+        Dim xachse, yachse As BlueM.Opt.Chart.Chart.Achse
 
         title = "Test problem"
 
@@ -114,6 +114,6 @@ Public MustInherit Class Testproblem
     ''' <param name="ind">solution</param>
     ''' <param name="ipop">population number (0-based)</param>
     ''' <param name="Diag">chart</param>
-    Public MustOverride Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public MustOverride Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.MainChart)
 
 End Class

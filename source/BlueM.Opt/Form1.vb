@@ -91,7 +91,7 @@ Partial Public Class Form1
     Private WithEvents customPlot As BlueM.Opt.Chart.CustomPlot
 
     'Diagramme
-    Private WithEvents Hauptdiagramm1 As BlueM.Opt.Chart.Hauptdiagramm
+    Private WithEvents Hauptdiagramm1 As BlueM.Opt.Chart.MainChart
     Private WithEvents Monitor1 As BlueM.Opt.Chart.Monitor
 
     ''' <summary>
@@ -1227,7 +1227,7 @@ Partial Public Class Form1
     Private Sub PrepareDiagramm()
 
         Dim i, j, tmpZielindex() As Integer
-        Dim Achse As BlueM.Opt.Chart.Diagramm.Achse
+        Dim Achse As BlueM.Opt.Chart.Chart.Achse
         Dim Achsen As New Collection
 
         ReDim tmpZielindex(2)                       'Maximal 3 Achsen
@@ -1812,7 +1812,7 @@ Partial Public Class Form1
                     'Achsen
                     '------
                     Dim Achsen As New Collection
-                    Dim tmpAchse As BlueM.Opt.Chart.Diagramm.Achse
+                    Dim tmpAchse As BlueM.Opt.Chart.Chart.Achse
                     tmpAchse.Automatic = True
                     If Me.Hauptdiagramm1.ZielIndexZ = -1 And Me.Hauptdiagramm1.ZielIndexY = -1 Then
                         'Single-objective

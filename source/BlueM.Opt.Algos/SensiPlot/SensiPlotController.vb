@@ -32,14 +32,14 @@ Public Class SensiPlotController
     Private myProblem As Problem
     Private mySettings As Settings
     Private myProgress As Progress
-    Private myHauptDiagramm As BlueM.Opt.Chart.Hauptdiagramm
+    Private myHauptDiagramm As BlueM.Opt.Chart.MainChart
 
     Private myAppType As ApplicationTypes
     Private WithEvents Sim1 As Apps.Sim
 
     Private stopped As Boolean
 
-    Public Sub Init(ByRef inputProblem As Problem, ByRef inputSettings As Settings, ByRef inputProgress As Progress, ByRef inputHptDiagramm As BlueM.Opt.Chart.Hauptdiagramm) Implements IController.Init
+    Public Sub Init(ByRef inputProblem As Problem, ByRef inputSettings As Settings, ByRef inputProgress As Progress, ByRef inputHptDiagramm As BlueM.Opt.Chart.MainChart) Implements IController.Init
         Me.myProblem = inputProblem
         Me.mySettings = inputSettings
         Me.myProgress = inputProgress

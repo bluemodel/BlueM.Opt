@@ -49,7 +49,7 @@ Public Class SingleObjectiveConstraint
 
     End Sub
 
-    Public Overrides Sub InitializeChart(ByRef Diag As Hauptdiagramm)
+    Public Overrides Sub InitializeChart(ByRef Diag As MainChart)
         MyBase.InitializeChart(Diag)
         Diag.Header.Text = "Single-objective constraint-selection regression problem"
         Diag.Axes.Bottom.Automatic = True
@@ -63,7 +63,7 @@ Public Class SingleObjectiveConstraint
 
     End Sub
 
-    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.Hauptdiagramm)
+    Public Overrides Sub PaintSolution(ind As Individuum, ipop As Short, ByRef Diag As BlueM.Opt.Chart.MainChart)
 
         Dim serie As Steema.TeeChart.Styles.Points
         If Not ind.Is_Feasible Then

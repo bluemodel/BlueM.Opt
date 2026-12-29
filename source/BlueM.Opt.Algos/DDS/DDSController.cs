@@ -39,7 +39,7 @@ namespace modelEAU.DDS
         private BlueM.Opt.Common.Problem mProblem;
         private BlueM.Opt.Common.Settings mSettings;
         private BlueM.Opt.Common.Progress mProgress;
-        private BlueM.Opt.Chart.Hauptdiagramm Hauptdiagramm1;
+        private BlueM.Opt.Chart.MainChart Hauptdiagramm1;
         private BlueM.Opt.Apps.Sim Sim1;
         private BlueM.Opt.Apps.Testproblem Testproblem1;
 
@@ -54,7 +54,7 @@ namespace modelEAU.DDS
         /// <param name="inputSettings">die Einstellungen</param>
         /// <param name="inputProgress">der Verlauf</param>
         /// <param name="inputHauptdiagramm">das Hauptdiagramm</param>
-        public void Init(ref BlueM.Opt.Common.Problem inputProblem, ref BlueM.Opt.Common.Settings inputSettings, ref BlueM.Opt.Common.Progress inputProgress, ref BlueM.Opt.Chart.Hauptdiagramm inputHauptdiagramm)
+        public void Init(ref BlueM.Opt.Common.Problem inputProblem, ref BlueM.Opt.Common.Settings inputSettings, ref BlueM.Opt.Common.Progress inputProgress, ref BlueM.Opt.Chart.MainChart inputHauptdiagramm)
         {
             //Objekte übergeben
             this.mProblem = inputProblem;

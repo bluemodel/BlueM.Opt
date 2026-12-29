@@ -37,7 +37,7 @@ Public Interface IController
     Sub Init(ByRef inputProblem As Problem,
              ByRef inputSettings As Settings,
              ByRef inputProgress As Progress,
-             ByRef inputHptDiagramm As BlueM.Opt.Chart.Hauptdiagramm)
+             ByRef inputHptDiagramm As BlueM.Opt.Chart.MainChart)
 
     ''' <summary>
     ''' Initialisiert den Controller für Sim-Anwendungen
