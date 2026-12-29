@@ -1,6 +1,6 @@
 Option Strict Off
 Option Explicit On
-Partial Public Class EVO_Opt_Verlauf
+Partial Public Class ProgressControl
     Inherits System.Windows.Forms.UserControl
 
 #Region "Vom Windows Form-Designer generierter Code "

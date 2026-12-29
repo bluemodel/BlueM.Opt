@@ -69,8 +69,8 @@ Partial Class Form1
         ToolStripMenuItem_About = New ToolStripMenuItem()
         StatusStrip1 = New StatusStrip()
         Hauptdiagramm1 = New BlueM.Opt.Chart.MainChart()
-        EVO_Opt_Verlauf1 = New EVO_Opt_Verlauf()
-        EVO_Einstellungen1 = New EVO_Einstellungen()
+        EVO_Opt_Verlauf1 = New ProgressControl()
+        EVO_Einstellungen1 = New SettingsControl()
         ToolStripSeparator4 = New ToolStripSeparator()
         ToolStripSeparator3 = New ToolStripSeparator()
         ToolStripSeparator5 = New ToolStripSeparator()
@@ -1663,7 +1663,7 @@ Partial Class Form1
 
     Friend WithEvents OpenFileDialog1 As System.Windows.Forms.OpenFileDialog
     Friend WithEvents SaveFileDialog1 As System.Windows.Forms.SaveFileDialog
-    Public WithEvents EVO_Einstellungen1 As BlueM.Opt.EVO_Einstellungen
+    Public WithEvents EVO_Einstellungen1 As BlueM.Opt.SettingsControl
     Private WithEvents Label_Datensatz As System.Windows.Forms.Label
     Private WithEvents GroupBox_Anwendung As System.Windows.Forms.GroupBox
     Private WithEvents ComboBox_Anwendung As System.Windows.Forms.ComboBox
@@ -1684,7 +1684,7 @@ Partial Class Form1
     Private WithEvents ToolStripMenuItem_TChartEdit As System.Windows.Forms.ToolStripMenuItem
     Private WithEvents ToolStripButton_Scatterplot As System.Windows.Forms.ToolStripButton
     Private WithEvents Button_Start As System.Windows.Forms.Button
-    Private WithEvents EVO_Opt_Verlauf1 As BlueM.Opt.EVO_Opt_Verlauf
+    Private WithEvents EVO_Opt_Verlauf1 As BlueM.Opt.ProgressControl
     Private WithEvents ToolStripSplitButton_Settings As System.Windows.Forms.ToolStripSplitButton
     Private WithEvents Button_Stop As System.Windows.Forms.Button
     Private WithEvents ToolStripButton_New As System.Windows.Forms.ToolStripButton

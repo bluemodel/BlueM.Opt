@@ -21,7 +21,7 @@ Imports BlueM.Opt.Common
 ''' Ein Benutzersteuerelement, dass den in einem Progress-Objekt 
 ''' abgebildeten Optimierungsverlauf in GUI-Form wiedergibt
 ''' </summary>
-Partial Public Class EVO_Opt_Verlauf
+Partial Public Class ProgressControl
     Inherits System.Windows.Forms.UserControl
 
     Private WithEvents mProgress As Progress

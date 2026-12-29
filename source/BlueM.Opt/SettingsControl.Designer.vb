@@ -1,5 +1,5 @@
 <Global.Microsoft.VisualBasic.CompilerServices.DesignerGenerated()>
-Partial Class EVO_Einstellungen
+Partial Class SettingsControl
 
     Inherits System.Windows.Forms.UserControl
 

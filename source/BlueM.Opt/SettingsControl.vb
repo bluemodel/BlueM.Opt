@@ -17,7 +17,7 @@
 '
 Imports BlueM.Opt.Common
 
-Public Class EVO_Einstellungen
+Public Class SettingsControl
     Inherits System.Windows.Forms.UserControl
 
     Private mSettings As Settings
